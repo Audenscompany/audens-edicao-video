@@ -36,7 +36,7 @@ Tudo na pasta [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/fol
 | Pasta do Drive | O que tem |
 |---|---|
 | [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) | Um vídeo aprovado por estilo, com o número da [lista](diretrizes/07_estilos_aprovados.md): `NN - Nome do estilo - Cliente.mp4` |
-| [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI) | Faixas com licença para anúncio pago, por clima (`energetica`, `leve`, `fundo_narracao`, `fundo_asmr`, `premium`), e o `catalogo.csv`. Em `CAPCUT/`, as 510 faixas do cache do CapCut por ritmo, com o BPM no nome (só com o OK do Arthur em anúncio pago) |
+| [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI) | Faixas com licença para anúncio pago, por clima (`energetica`, `leve`, `fundo_narracao`, `fundo_asmr`, `premium`), e o `catalogo.csv`. Em `CAPCUT/`, o cache do CapCut por estilo musical, com BPM no nome, e `00 - ★ FAVORITOS DO ARTHUR` com as 63 favoritas dele (só com o OK do Arthur em anúncio pago) |
 | [03 - EFEITOS SONOROS](https://drive.google.com/drive/folders/1QfcO9qbJTaaFydKuDAH2nycT5xmFx6t5) | Os sons dos vídeos aprovados (pop, whoosh, impact, click, riser, typing…); `whatsapp/` tem os do estilo 12 |
 | [04 - FONTES](https://drive.google.com/drive/folders/1lilolMqytjwovoZvKqx0GeJDhV2eTFqm) | As famílias do sistema tipográfico (OFL), para instalar no computador e usar no CapCut |
 

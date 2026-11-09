@@ -30,9 +30,9 @@
 - Sem pedido explícito do Arthur, só música com licença registrada no
   [`musicas/catalogo.csv`](../musicas/catalogo.csv) (licença, comprovante, `usado_em`).
 - O cache de músicas do CapCut só vale dentro do CapCut/TikTok. Usar fora disso é decisão do Arthur, por vídeo,
-  e fica registrada no `copy.md`. As faixas estão no Drive em [02 - MÚSICAS/CAPCUT](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), separadas por ritmo
-  (lenta < 90, média 90–109, animada 110–129, acelerada ≥ 130 BPM, curtos = efeitos) e com o BPM no nome;
-  confira o BPM de ouvido, ele sai pela metade ou pelo dobro em ~1 de cada 7.
+  e fica registrada no `copy.md`. As faixas estão no Drive em [02 - MÚSICAS/CAPCUT](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), uma pasta por estilo
+  musical, com BPM e ritmo no nome; comece por `00 - ★ FAVORITOS DO ARTHUR` (as que ele favoritou). Estilo e BPM são
+  medidos por computador: confira de ouvido, o BPM sai pela metade ou pelo dobro em ~1 de cada 7.
 - Alternativa com licença: trilha gerada no ElevenLabs Music (instrumental). Registre no catálogo.
 - As faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), na pasta do clima. Faixa nova: sobe para a pasta
   do clima **e** ganha linha no `catalogo.csv` (das duas cópias, a do Drive e a do repositório).
