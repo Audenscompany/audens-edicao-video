@@ -23,6 +23,7 @@ Cada elemento tem a própria pasta numerada com:
 | 07 | [Cartão de lista](07_cartao_lista/LEIAME.md) | Variedade do cardápio num cartão escuro ("e ainda tem / DOG DE / ...") | 29/10/2026 · Doguito v1 |
 | 08 | [Ficha de qualidade](08_ficha_qualidade/LEIAME.md) | Diferenciais como itens numerados (rótulo mono + serifa grande + itálico), faixa no topo que acende por item | 31/10/2026 · Cabral ficha de qualidade v2 |
 | 09 | [Teste do hambúrguer](09_teste_hamburguer/LEIAME.md) | Formato de concorrência: 3 perguntas numa lista que se marca, dor em fundo escuro, flash + placar "3/3" + preço + endereço | 09/11/2026 · Alles Burguer concorrência v2 |
+| 10 | [Edição "fome"](10_edicao_fome/LEIAME.md) | Estilo inteiro de desejo/UGC narrado: corte seco ~1 s com zoom alternado, flash em 3 cortes, legenda Inter palavra a palavra, gigante Anton **amarela**, sensação em serifa creme, um preço | 09/11/2026 · Rubi'n Burguer fome v2 |
 
 **Combinações por estilo** (para não misturar linguagens no mesmo vídeo):
 - Editorial / ASMR (calmo): 01, 02.
@@ -31,6 +32,7 @@ Cada elemento tem a própria pasta numerada com:
 - Guia local / cardápio (Anton + mostarda e ketchup): 06, 07 (+ 01 no fechamento).
 - Qualidade / premium (escuro, cor do logo): 08 (+ 01 no fechamento).
 - Concorrência / teste (Anton + Inter, cor do logo e cor de apoio): 09 (+ 01 no fechamento).
+- Desejo / fome (cortes rápidos, Inter + Anton amarelo + Instrument Serif creme): 10 (+ 01 no fechamento).
 
 ## Como adicionar um elemento
 1. Só entra o que foi aprovado num vídeo entregue.

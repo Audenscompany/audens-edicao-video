@@ -1,0 +1,89 @@
+<!--
+  10 · Edição "fome" (estilo completo: legenda palavra a palavra, palavra gigante, sensação em serifa, preço, flash)
+  Aprovado em 09/11/2026 · Rubi'n Burguer fome v2 (exports/rubin/rubin_fome_v2.mp4, projeto rubin-fome).
+  Mudança pedida pelo Arthur ao salvar: o destaque grande (palavra gigante e valor do preço) passa de vermelho para AMARELO VIVO.
+
+  Como usar num projeto HyperFrames 1080x1920:
+  1) copiar as fontes de assets/ para assets/fonts/ do projeto e colar o <style> no <head>;
+  2) colar os blocos dentro do #root, depois do <video id="base">;
+  3) colar as funções no <script> e chamar com os tempos das palavras (narracao_palavras.json, palavra "s" em segundos).
+  O corte com zoom do vídeo base fica em cortes_zoom.py (ffmpeg), não aqui.
+-->
+<style>
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+  @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+
+  :root {
+    --bib-fome-destaque: #ffd400;  /* amarelo vivo: palavra gigante e valor do preço (era #e3261c no Rubi'n) */
+    --bib-fome-serifa: #f3e6c4;    /* creme: sensação e nome do lanche */
+    --bib-fome-texto: #fff;        /* legenda */
+  }
+
+  /* sombras em cima e embaixo: o texto lê em qualquer plano sem caixa */
+  .bib-fome-somT { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: 2;
+                   background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+  .bib-fome-somB { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px; z-index: 2;
+                   background: linear-gradient(0deg, rgba(0,0,0,.6) 10%, rgba(0,0,0,0)); }
+
+  /* legenda: 2 a 4 palavras por vez, centro um pouco abaixo do meio */
+  .bib-fome-leg { position: absolute; left: 0; right: 0; top: 1250px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+  .bib-fome-leg span { font-family: "Inter", sans-serif; font-weight: 800; font-size: 74px; color: var(--bib-fome-texto); letter-spacing: -0.015em;
+                       white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6); }
+  /* sensação: palavra de textura em serifa itálica creme, dentro da legenda (1,45x) ou sozinha (2,3x) */
+  .bib-fome-leg em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.45em; color: var(--bib-fome-serifa);
+                     letter-spacing: 0; line-height: 0.6; }
+  .bib-fome-leg em.bib-fome-so { font-size: 2.3em; }
+
+  /* palavra gigante: ingrediente/gatilho em Anton no topo */
+  .bib-fome-gig { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+  .bib-fome-gig span { font-family: "Anton", sans-serif; font-size: 300px; line-height: 1; color: var(--bib-fome-destaque); letter-spacing: 0.01em;
+                       white-space: nowrap; text-shadow: 0 10px 40px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.45); }
+  .bib-fome-gig.bib-fome-longa span { font-size: 245px; }   /* 7+ letras (CHEDDAR) */
+
+  /* preço: nome em serifa creme + valor gigante no amarelo */
+  .bib-fome-preco { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 4; }
+  .bib-fome-nome { font-family: "Instrument Serif", serif; font-style: italic; font-size: 170px; line-height: 1; color: var(--bib-fome-serifa); opacity: 0;
+                   text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+  .bib-fome-valor { font-family: "Anton", sans-serif; font-size: 270px; line-height: 1; color: var(--bib-fome-destaque); opacity: 0; margin-top: -6px;
+                    text-shadow: 0 10px 40px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.45); }
+  .bib-fome-valor small { font-size: 110px; margin-right: 14px; vertical-align: 0.9em; color: #fff; }
+
+  /* flash branco nos cortes do gancho e na virada para o preço */
+  .bib-fome-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 6; }
+</style>
+
+<!-- blocos (um .bib-fome-leg por trecho de legenda; um .bib-fome-gig por palavra gigante) -->
+<div class="bib-fome-somT"></div><div class="bib-fome-somB"></div>
+<div class="bib-fome-leg" id="l0"><span>duvido você</span></div>
+<div class="bib-fome-leg" id="l1"><span>carne <em>artesanal</em></span></div>
+<div class="bib-fome-leg" id="l2"><span><em class="bib-fome-so">derretendo</em></span></div>
+<div class="bib-fome-gig" id="g1"><span>FOME</span></div>
+<div class="bib-fome-gig bib-fome-longa" id="g2"><span>CHEDDAR</span></div>
+<div class="bib-fome-preco" id="preco"><div class="bib-fome-nome">Nome do Lanche</div><div class="bib-fome-valor"><small>R$</small>22,99</div></div>
+<div class="bib-fome-flash" id="flash"></div>
+<!-- fechamento: card do Instagram da biblioteca 01 em top: 1500px, entra em "clica" -->
+
+<script>
+  // t0/t1 em segundos. Legenda entra 0,03 s antes da palavra e some 0,02 s antes do próximo trecho (corte seco, sem saída animada).
+  function bibFomeLegenda(tl, sel, t0, t1) {
+    tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, Math.max(t0 - 0.03, 0));
+    tl.set(sel, { opacity: 0 }, t1 - 0.02);
+  }
+  // Gigante: entra 0,04 s antes da palavra, descendo de 1,45x (soco), sai encolhendo 0,12 s antes do fim.
+  function bibFomeGigante(tl, sel, t0, t1) {
+    tl.fromTo(sel, { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out", immediateRender: false }, t0 - 0.04);
+    tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, t1 - 0.14);
+  }
+  // Flash: 55 % de branco caindo em 0,14 s, exatamente no corte.
+  function bibFomeFlash(tl, t) {
+    tl.fromTo(".bib-fome-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+  }
+  // Preço: nome sobe em "esse é o [nome]"; valor cai de 1,5x no primeiro número falado; sai subindo antes da próxima frase.
+  function bibFomePreco(tl, tNome, tValor, tSai) {
+    tl.fromTo(".bib-fome-nome", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, tNome - 0.04);
+    tl.fromTo(".bib-fome-valor", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out", immediateRender: false }, tValor - 0.05);
+    tl.to(".bib-fome-preco", { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, tSai - 0.16);
+  }
+</script>

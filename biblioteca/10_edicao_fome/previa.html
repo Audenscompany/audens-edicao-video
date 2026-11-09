@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prévia · Edição fome</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Anton"; src: url("assets/Anton-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+      html, body { margin: 0; background: #1a1a1a; }
+      .stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: #000; cursor: pointer; }
+      .plano { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; }
+
+      :root { --bib-fome-destaque: #ffd400; --bib-fome-serifa: #f3e6c4; --bib-fome-texto: #fff; }
+      .bib-fome-somT { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: 2;
+                       background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+      .bib-fome-somB { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px; z-index: 2;
+                       background: linear-gradient(0deg, rgba(0,0,0,.6) 10%, rgba(0,0,0,0)); }
+      .bib-fome-leg { position: absolute; left: 0; right: 0; top: 1250px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+      .bib-fome-leg span { font-family: "Inter", sans-serif; font-weight: 800; font-size: 74px; color: var(--bib-fome-texto); letter-spacing: -0.015em;
+                           white-space: nowrap; text-shadow: 0 4px 18px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6); }
+      .bib-fome-leg em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.45em; color: var(--bib-fome-serifa);
+                         letter-spacing: 0; line-height: 0.6; }
+      .bib-fome-leg em.bib-fome-so { font-size: 2.3em; }
+      .bib-fome-gig { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+      .bib-fome-gig span { font-family: "Anton", sans-serif; font-size: 300px; line-height: 1; color: var(--bib-fome-destaque); letter-spacing: 0.01em;
+                           white-space: nowrap; text-shadow: 0 10px 40px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.45); }
+      .bib-fome-gig.bib-fome-longa span { font-size: 245px; }
+      .bib-fome-preco { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 4; }
+      .bib-fome-nome { font-family: "Instrument Serif", serif; font-style: italic; font-size: 170px; line-height: 1; color: var(--bib-fome-serifa); opacity: 0;
+                       text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      .bib-fome-valor { font-family: "Anton", sans-serif; font-size: 270px; line-height: 1; color: var(--bib-fome-destaque); opacity: 0; margin-top: -6px;
+                        text-shadow: 0 10px 40px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.45); }
+      .bib-fome-valor small { font-size: 110px; margin-right: 14px; vertical-align: 0.9em; color: #fff; }
+      .bib-fome-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 6; }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="plano" id="p1" style="background-image:url(assets/fundo_01.jpg)"></div>
+      <div class="plano" id="p2" style="background-image:url(assets/fundo_02.jpg)"></div>
+      <div class="plano" id="p3" style="background-image:url(assets/fundo_03.jpg)"></div>
+      <div class="plano" id="p4" style="background-image:url(assets/fundo_04.jpg)"></div>
+      <div class="plano" id="p5" style="background-image:url(assets/fundo_05.jpg)"></div>
+      <div class="plano" id="p6" style="background-image:url(assets/fundo_06.jpg)"></div>
+      <div class="bib-fome-somT"></div><div class="bib-fome-somB"></div>
+      <div class="bib-fome-leg" id="l0"><span>duvido você</span></div>
+      <div class="bib-fome-leg" id="l1"><span>sem ficar com</span></div>
+      <div class="bib-fome-leg" id="l2"><span><em class="bib-fome-so">estalando</em></span></div>
+      <div class="bib-fome-leg" id="l3"><span><em class="bib-fome-so">derretendo</em></span></div>
+      <div class="bib-fome-leg" id="l4"><span>com o pão <em>brioche</em></span></div>
+      <div class="bib-fome-gig" id="g1"><span>FOME</span></div>
+      <div class="bib-fome-gig" id="g2"><span>BACON</span></div>
+      <div class="bib-fome-gig bib-fome-longa" id="g3"><span>CHEDDAR</span></div>
+      <div class="bib-fome-preco" id="preco"><div class="bib-fome-nome">Rubi'n Grill</div><div class="bib-fome-valor"><small>R$</small>22,99</div></div>
+      <div class="bib-fome-flash" id="flash"></div>
+    </div>
+    <script>
+      const st = document.getElementById("stage");
+      const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920); st.style.transform = `scale(${s})`; };
+      addEventListener("resize", fit); fit();
+
+      function bibFomeLegenda(tl, sel, t0, t1) {
+        tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, Math.max(t0 - 0.03, 0));
+        tl.set(sel, { opacity: 0 }, t1 - 0.02);
+      }
+      function bibFomeGigante(tl, sel, t0, t1) {
+        tl.fromTo(sel, { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out", immediateRender: false }, t0 - 0.04);
+        tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, t1 - 0.14);
+      }
+      function bibFomeFlash(tl, t) {
+        tl.fromTo(".bib-fome-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, t);
+      }
+      function bibFomePreco(tl, tNome, tValor, tSai) {
+        tl.fromTo(".bib-fome-nome", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, tNome - 0.04);
+        tl.fromTo(".bib-fome-valor", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out", immediateRender: false }, tValor - 0.05);
+        tl.to(".bib-fome-preco", { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, tSai - 0.16);
+      }
+      // planos: corte seco + zoom lento alternando entrada (1,10 -> 1) e saída (1 -> 1,08)
+      function plano(tl, sel, t0, t1, z0, z1) {
+        tl.set(sel, { opacity: 1, scale: z0 }, t0);
+        tl.to(sel, { scale: z1, duration: t1 - t0, ease: "none" }, t0);
+        tl.set(sel, { opacity: 0 }, t1);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      plano(tl, "#p1", 0, 1.0, 1.14, 1.0);
+      plano(tl, "#p2", 1.0, 2.6, 1.0, 1.10);
+      plano(tl, "#p3", 2.6, 4.0, 1.10, 1.0);
+      plano(tl, "#p4", 4.0, 5.6, 1.0, 1.08);
+      plano(tl, "#p5", 5.6, 6.8, 1.08, 1.0);
+      plano(tl, "#p6", 6.8, 9.0, 1.0, 1.07);
+      bibFomeFlash(tl, 1.0); bibFomeFlash(tl, 6.8);
+      bibFomeLegenda(tl, "#l0", 0.0, 1.0);
+      bibFomeLegenda(tl, "#l1", 1.0, 2.6);
+      bibFomeGigante(tl, "#g1", 1.7, 2.6);
+      bibFomeGigante(tl, "#g2", 2.7, 4.0);
+      bibFomeLegenda(tl, "#l2", 3.2, 4.0);
+      bibFomeGigante(tl, "#g3", 4.1, 5.6);
+      bibFomeLegenda(tl, "#l3", 4.6, 5.6);
+      bibFomeLegenda(tl, "#l4", 5.7, 6.8);
+      bibFomePreco(tl, 6.9, 7.5, 9.0);
+      tl.play();
+      st.addEventListener("click", () => tl.restart());
+    </script>
+  </body>
+</html>
