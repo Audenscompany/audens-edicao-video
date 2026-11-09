@@ -1,0 +1,57 @@
+# Edição de vídeo · Audens
+
+Diretrizes, ferramentas e modelos que usamos para editar anúncios de delivery (hamburgueria, pizzaria, hot dog)
+e os vídeos do YouTube. Tudo aqui saiu de peças reais que foram aprovadas ou reprovadas pelo Arthur: cada regra
+tem um motivo.
+
+O repositório **não tem vídeo nem áudio**. Takes, narrações, músicas e exports ficam no Drive do cliente e na
+máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB).
+
+## Por onde começar
+
+1. Leia [as regras de ouro](diretrizes/01_regras_de_ouro.md): é uma página e evita as reprovações mais comuns.
+2. Siga [o fluxo de produção](diretrizes/02_fluxo_de_producao.md), do briefing à entrega.
+3. Antes de criar qualquer grafismo, abra a [biblioteca de elementos](biblioteca/README.md).
+4. Para escolher o formato, veja [os estilos já aprovados](diretrizes/07_estilos_aprovados.md) e o projeto de cada um.
+
+## O que tem em cada pasta
+
+| Pasta | O que é |
+|---|---|
+| [`diretrizes/`](diretrizes) | As regras do time, em ordem de uso. `originais/` guarda os guias de estilo, narração, fontes e transições. |
+| [`clientes/`](clientes/fichas.md) | Ficha de cada cliente: cidade, Instagram, cardápio, voz permitida, o que já foi feito e o que evitar. |
+| [`biblioteca/`](biblioteca/README.md) | Elementos aprovados (card do Instagram, selos, ficha de qualidade…), prontos para colar no HyperFrames. |
+| [`projetos/`](projetos) | O código de cada peça entregue (scripts de montagem, templates HTML, `copy.md`). Servem de modelo. |
+| [`ferramentas/`](ferramentas/README.md) | Scripts avulsos: nota de take de voz, emenda de trechos, cliente do VoiceStudio, exportação deste repositório. |
+| [`fontes/`](fontes) | As fontes livres (licença OFL) do sistema tipográfico. |
+| [`musicas/`](musicas/LEIAME.md) | Regras de licença, catálogo e detector de batida. As faixas em si não vão para o Git. |
+| [`vozes/`](vozes/catalogo_vozes.md) | Catálogo das vozes clonadas do VoiceStudio (só os IDs e o uso, sem áudio). |
+
+## Ferramentas que cada editor precisa ter
+
+- **ffmpeg** no PATH (montagem, conversão de cor, loudnorm).
+- **Python 3.12** com `numpy`, `faster-whisper` (modelo `large-v3`), `pillow-heif` (fotos HEIC do iPhone) e `demucs` (separar voz do som).
+- **Node 20+** para o [HyperFrames](https://hyperframes.heygen.com) (`npx --yes hyperframes@0.8.212 ...`), que gera os grafismos e o render.
+- **VoiceStudio** (voz local, porta 3900) e/ou **ElevenLabs** para narração. Ver [narração e vozes](diretrizes/04_narracao_e_vozes.md).
+- **Claude Code** é opcional, mas o [`CLAUDE.md`](CLAUDE.md) já ensina as regras do time para ele.
+
+## Como os projetos rodam
+
+Cada pasta em `projetos/` é um projeto HyperFrames. Os scripts esperam os takes em `assets/footage/` (ou
+`takes/`), a narração em `assets/audio/` e as fontes em `assets/fonts/`. Nada disso está no Git: para reabrir
+uma peça, rode o `mezz.sh` do projeto (puxa os takes do Drive em 1080p) ou copie os takes da pasta do cliente,
+copie as fontes de `fontes/` e gere a narração de novo.
+
+Ponto de partida recomendado para uma peça nova: `projetos/doguito-stories/` (três stories com pipeline comum
+em `comum/`) ou `projetos/alles-stories/`.
+
+## Atualizar este repositório
+
+O conteúdo de `projetos/`, `biblioteca/`, `fontes/`, `musicas/`, `vozes/` e `diretrizes/originais/` é copiado da
+pasta de trabalho do Arthur:
+
+```bash
+python ferramentas/exportar_do_edit_v2.py "C:/Users/pes1m/Desktop/edit-v2"
+```
+
+O resto (este README, `diretrizes/`, `clientes/`, `ferramentas/`) é escrito à mão: atualize quando surgir regra nova.

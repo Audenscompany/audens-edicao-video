@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1330px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #fff; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+      :root { --y: #ffc61a; --r: #c9090f; --cinza: #e2dfd8; --tinta: #3f3d39; }
+      #painel { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; background: var(--cinza); }
+      #painel .rot { position: absolute; left: 0; right: 0; top: 238px; text-align: center; font-family: "Anton", sans-serif; font-size: 58px; letter-spacing: .04em; color: var(--tinta); }
+      #painel svg { position: absolute; left: 180px; top: 306px; width: 720px; height: 257px; }
+      #painel svg g { opacity: 0; }
+      .fr { position: absolute; left: 0; right: 0; top: 556px; text-align: center; font-family: "Anton", sans-serif; font-size: 80px; color: var(--tinta); text-transform: uppercase; opacity: 0; }
+      #escuro { position: absolute; left: 0; top: 720px; width: 1080px; height: 1200px; background: #000; opacity: 0; }
+      #vela { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; background: rgba(226,223,216,.72); opacity: 0; }
+      #placar { position: absolute; left: 0; right: 0; top: 658px; display: flex; justify-content: center; }
+      #placar .pl { display: flex; align-items: center; gap: 20px; padding: 12px 36px; border-radius: 18px; background: #111; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-family: "Anton", sans-serif; font-size: 50px; color: #fff; }
+      #placar .pl span.c { color: #9b9890; }
+      #placar .dg { position: relative; width: 56px; height: 84px; overflow: hidden; }
+      #placar .dg b { position: absolute; inset: 0; text-align: center; font-weight: 400; font-size: 76px; line-height: 84px; color: var(--y); opacity: 0; }
+      #placar .zero { font-size: 76px; color: #9b9890; width: 50px; text-align: center; }
+      .gr { position: absolute; left: 60px; right: 60px; top: 1120px; text-align: center; }
+      .gr .an { display: inline-block; padding: 6px 30px 12px; border-radius: 16px; background: rgba(17,17,17,.9); font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--y); font-size: 124px; line-height: 1.08; }
+      .tags { position: absolute; left: 0; right: 0; top: 1130px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; padding: 0 70px; }
+      .tag { display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 14px; background: var(--y); color: #111; font-family: "Anton", sans-serif; font-size: 58px; text-transform: uppercase; opacity: 0; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      #preco { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; }
+      #preco .lb { font-family: "Plex Mono", monospace; font-size: 38px; letter-spacing: .14em; color: #fff; background: #111; padding: 10px 22px; }
+      #preco .vl { margin-top: 14px; padding: 6px 44px 14px; background: var(--r); border: 8px solid var(--y); border-radius: 22px; font-family: "Anton", sans-serif; font-size: 190px; color: #fff; line-height: 1.08; transform-origin: 50% 50%; }
+      #fim3 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+      #fim3 .pl3 { display: inline-block; padding: 16px 44px; border-radius: 20px; background: #111; font-family: "Anton", sans-serif; font-size: 66px; color: #fff; }
+      #fim3 .pl3 b { font-weight: 400; color: var(--y); }
+      #fim3 .lc { margin-top: 20px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 88px; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
+      #topof { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 60%, rgba(0,0,0,0)); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.180" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="20.180" data-track-index="0" muted playsinline></video>
+      <div id="escuro" class="clip" data-start="0" data-duration="13.770" data-track-index="2"></div>
+      <div id="painelbox" class="clip" data-start="0" data-duration="14.170" data-track-index="3" data-layout-allow-overflow style="position:absolute;inset:0"><div id="painel"><div class="rot">DOG COMUM</div><svg id="dg" viewBox="40 76 560 200">
+  <g id="s1" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 150c0-40 40-62 120-62h260c80 0 120 22 120 62" fill="#cfcbc2"/>
+    <rect x="52" y="146" width="536" height="46" rx="23" fill="#a9a59b"/>
+    <path d="M70 196c0 34 40 52 120 52h260c80 0 120-18 120-52z" fill="#cfcbc2"/>
+  </g>
+  <g id="s2" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 150c0-40 40-62 120-62h170l24 30 34-34 30 24 26-20c60 2 96 24 96 62" fill="#cfcbc2"/>
+    <rect x="52" y="146" width="330" height="46" rx="23" fill="#a9a59b"/>
+    <path d="M70 196c0 34 40 52 120 52h170l20-26 30 24 34-30 24 24c52-4 102-22 102-44z" fill="#cfcbc2"/>
+    <path d="M470 120l10 10M520 262l8 8M430 276l6 6"/>
+  </g>
+  <g id="s3" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 190h460l-40 62H130z" fill="#cfcbc2"/>
+    <path d="M250 176l8 8M330 170l6 6M392 180l8 8"/>
+  </g>
+</svg><div id="f1" class="fr">Uma salsicha</div><div id="f2" class="fr">O recheio some</div><div id="f3" class="fr">Acabou aí</div><div id="vela"></div></div></div>
+      <div id="g0" class="clip gr" data-start="0" data-duration="1.850" data-track-index="4"><div class="an" style="font-size:150px">ou Doguito?</div></div>
+      <div id="g1" class="clip gr" data-start="2.970" data-duration="1.000" data-track-index="4"><div class="an">Duas salsichas</div></div>
+      <div id="g2" class="clip tags" data-start="6.130" data-duration="2.980" data-track-index="4"><div id="tg0" class="tag">Vinagrete</div><div id="tg1" class="tag">Milho</div><div id="tg2" class="tag">Ervilha</div><div id="tg3" class="tag">Batata palha</div></div>
+      <div id="g3" class="clip tags" data-start="10.030" data-duration="3.740" data-track-index="4"><div id="th0" class="tag">Alcatra</div><div id="th1" class="tag">Bacon</div><div id="th2" class="tag">Coração</div><div id="th3" class="tag">Na chapa</div></div>
+      <div id="placar" class="clip" data-start="0" data-duration="13.650" data-track-index="6" style="position:absolute;left:0;right:0;top:658px;display:flex;justify-content:center"><div class="pl"><span class="c">COMUM</span><span class="zero">0</span><span class="c">×</span><div class="dg"><b id="p0">0</b><b id="p1">1</b><b id="p2">2</b><b id="p3">3</b></div><span>DOGUITO</span></div></div>
+      <div id="topof" class="clip" data-start="13.770" data-duration="6.410" data-track-index="2"></div>
+      <div id="preco" class="clip" data-start="13.770" data-duration="1.860" data-track-index="5"><div class="lb">DOG TRADICIONAL</div><div class="vl">R$ 27</div></div>
+      <div id="fim3" class="clip" data-start="15.630" data-duration="4.550" data-track-index="5"><div class="pl3">COMUM 0 × <b>3 DOGUITO</b></div><div class="lc">no Taboão, em Rio do Sul</div></div>
+      <div id="card" class="clip" data-start="17.300" data-duration="2.880" data-track-index="7"><div class="bib-ig-row"><div class="bib-ig">
+          <div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div>
+          <div><div class="bib-ig-handle">@doguitohotdogxis</div><div class="bib-ig-sub">peça no link abaixo</div></div>
+        </div></div></div>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.000" data-duration="19.080" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx0" class="clip" src="assets/audio/sfx/click.mp3" data-start="1.950" data-duration="0.2" data-track-index="30" data-volume="0.14"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/click.mp3" data-start="4.070" data-duration="0.2" data-track-index="31" data-volume="0.14"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/click.mp3" data-start="9.210" data-duration="0.2" data-track-index="32" data-volume="0.14"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="13.670" data-duration="0.5" data-track-index="33" data-volume="0.22"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.750" data-duration="0.3" data-track-index="34" data-volume="0.18"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.410" data-duration="0.3" data-track-index="35" data-volume="0.18"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.750" data-duration="0.3" data-track-index="36" data-volume="0.18"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/pop.mp3" data-start="8.310" data-duration="0.3" data-track-index="37" data-volume="0.18"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.750" data-duration="0.3" data-track-index="38" data-volume="0.18"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.330" data-duration="0.3" data-track-index="39" data-volume="0.18"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.050" data-duration="0.3" data-track-index="40" data-volume="0.18"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="13.390" data-duration="0.3" data-track-index="41" data-volume="0.18"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="3.630" data-duration="0.6" data-track-index="42" data-volume="0.13"></audio>
+      <audio id="sx13" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="8.760" data-duration="0.6" data-track-index="43" data-volume="0.13"></audio>
+      <audio id="sx14" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="13.530" data-duration="0.6" data-track-index="44" data-volume="0.13"></audio>
+      <audio id="sx15" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="14.450" data-duration="0.8" data-track-index="45" data-volume="0.22"></audio>
+      <audio id="sx16" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.650" data-duration="0.3" data-track-index="46" data-volume="0.22"></audio>
+      <audio id="sx17" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.320" data-duration="0.37" data-track-index="47" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      function igEntra(at) {
+        tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, at);
+        tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, at);
+      }
+      tl.set("#s1", { opacity: 1 }, 0);
+      tl.set("#s1", { opacity: 0 }, 3.970);
+      tl.set("#s2", { opacity: 1 }, 3.970);
+      tl.fromTo("#dg", { x: -8 }, { x: 0, duration: .22, ease: "elastic.out(1,.35)" }, 3.970);
+      tl.set("#s2", { opacity: 0 }, 9.110);
+      tl.set("#s3", { opacity: 1 }, 9.110);
+      tl.fromTo("#dg", { x: -8 }, { x: 0, duration: .22, ease: "elastic.out(1,.35)" }, 9.110);
+      tl.fromTo("#f1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 1.950);
+      tl.to("#f1", { opacity: 0, duration: .1 }, 2.950);
+      tl.fromTo("#f2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 4.070);
+      tl.to("#f2", { opacity: 0, duration: .1 }, 6.110);
+      tl.fromTo("#f3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 9.210);
+      tl.to("#f3", { opacity: 0, duration: .1 }, 10.010);
+      tl.to("#escuro", { opacity: .62, duration: .14 }, 1.810);
+      tl.to("#vela", { opacity: 0, duration: .14 }, 1.810);
+      tl.to("#escuro", { opacity: .62, duration: .14 }, 3.930);
+      tl.to("#vela", { opacity: 0, duration: .14 }, 3.930);
+      tl.to("#escuro", { opacity: .62, duration: .14 }, 9.070);
+      tl.to("#vela", { opacity: 0, duration: .14 }, 9.070);
+      tl.to("#escuro", { opacity: 0, duration: .12 }, 2.910);
+      tl.to("#vela", { opacity: 1, duration: .12 }, 2.910);
+      tl.to("#escuro", { opacity: 0, duration: .12 }, 6.070);
+      tl.to("#vela", { opacity: 1, duration: .12 }, 6.070);
+      tl.to("#escuro", { opacity: 0, duration: .12 }, 9.970);
+      tl.to("#vela", { opacity: 1, duration: .12 }, 9.970);
+      tl.to("#painel", { y: -760, duration: .4, ease: "power3.in" }, 13.670);
+      tl.fromTo("#g1 .an", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "power4.out" }, 3.070);
+      tl.fromTo("#tg0", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 6.750);
+      tl.fromTo("#tg1", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 7.410);
+      tl.fromTo("#tg2", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 7.750);
+      tl.fromTo("#tg3", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 8.310);
+      tl.fromTo("#th0", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 10.750);
+      tl.fromTo("#th1", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 11.330);
+      tl.fromTo("#th2", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 12.050);
+      tl.fromTo("#th3", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 13.390);
+      tl.set("#p0", { opacity: 1 }, 0);
+      tl.fromTo("#placar .pl", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .3, ease: "back.out(2)" }, 0.5);
+      tl.fromTo("#p0", { yPercent: 0, opacity: 1 }, { yPercent: -100, opacity: 0, duration: .2, ease: "power2.in", immediateRender: false }, 3.530);
+      tl.fromTo("#p1", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .24, ease: "back.out(2)", immediateRender: false }, 3.650);
+      tl.fromTo("#p1", { yPercent: 0, opacity: 1 }, { yPercent: -100, opacity: 0, duration: .2, ease: "power2.in", immediateRender: false }, 8.660);
+      tl.fromTo("#p2", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .24, ease: "back.out(2)", immediateRender: false }, 8.780);
+      tl.fromTo("#p2", { yPercent: 0, opacity: 1 }, { yPercent: -100, opacity: 0, duration: .2, ease: "power2.in", immediateRender: false }, 13.430);
+      tl.fromTo("#p3", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .24, ease: "back.out(2)", immediateRender: false }, 13.550);
+      tl.fromTo("#preco .lb", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .24, ease: "power3.out" }, 13.950);
+      tl.fromTo("#preco .vl", { scale: 1.6, opacity: 0, rotation: -5 }, { scale: 1, opacity: 1, rotation: -2, duration: .28, ease: "power4.out" }, 14.450);
+      tl.fromTo("#fim3 .pl3", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: "back.out(2)" }, 15.650);
+      tl.fromTo("#fim3 .lc", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .26, ease: "power3.out" }, 16.110);
+      igEntra(17.320);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

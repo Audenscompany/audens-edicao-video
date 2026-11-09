@@ -1,0 +1,42 @@
+<!--
+  BIBLIOTECA · 06 · Lista de ingredientes com check
+  Aprovado pelo Arthur em 29/10/2026 (Doguito v1). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes externas: copie também os arquivos de assets/ para o projeto).
+  2. Copie a estrutura para dentro do bloco (<div class="clip layer" ...>) onde o elemento aparece e troque os textos.
+  3. Chame a função no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("assets/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+  .bib-lista { position: absolute; left: 70px; top: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .bib-pill { display: flex; align-items: center; gap: 16px; background: #fff1d6; border-radius: 999px; padding: 12px 34px 12px 14px;
+              box-shadow: 0 10px 30px rgba(0,0,0,.3); transform-origin: 0% 50%; }
+  .bib-pill-ck { width: 52px; height: 52px; border-radius: 50%; background: #ffc21a; display: flex; align-items: center; justify-content: center; }
+  .bib-pill b { font-family: "Inter", sans-serif; font-weight: 800; font-size: 44px; color: #140e0a; letter-spacing: -0.01em; }
+  .bib-pill small { font-family: "Inter", sans-serif; font-weight: 500; font-size: 32px; color: #6b5a48; margin-left: 4px; }
+  .bib-pill.destaque { background: #ffc21a; }
+  .bib-pill.destaque .bib-pill-ck { background: #e2321f; }
+  .bib-pill-extra { font-family: "Instrument Serif", serif; font-style: italic; font-size: 64px; color: #fff1d6; margin-left: 18px;
+                    text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+</style>
+
+<div class="bib-lista">
+  <div class="bib-pill"><div class="bib-pill-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>maionese</b></div>
+  <div class="bib-pill"><div class="bib-pill-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>vinagrete</b><small>tomate e cebola roxa</small></div>
+  <div class="bib-pill"><div class="bib-pill-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>milho</b></div>
+  <div class="bib-pill"><div class="bib-pill-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>ervilha</b></div>
+  <div style="display:flex;align-items:center"><div class="bib-pill destaque"><div class="bib-pill-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>muita batata palha</b></div><span class="bib-pill-extra">crocante</span></div>
+</div>
+
+<script>
+  // cada etiqueta entra da esquerda na hora em que o item é falado; tempos = lista de instantes
+  function bibListaEntra(tl, escopo, tempos) {
+    const pills = document.querySelectorAll(escopo + " .bib-pill");
+    pills.forEach((p, k) => tl.fromTo(p, { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, tempos[k]));
+    const extra = document.querySelector(escopo + " .bib-pill-extra");
+    if (extra && tempos.length > pills.length) tl.fromTo(extra, { opacity: 0, scale: 0.4, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, tempos[pills.length]);
+  }
+  // exemplo: bibListaEntra(tl, "#stage", [0.3, 0.75, 1.2, 1.55, 1.95, 2.45]);
+</script>

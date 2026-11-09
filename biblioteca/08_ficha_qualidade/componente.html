@@ -1,0 +1,103 @@
+<!--
+  BIBLIOTECA · 08 · Ficha de qualidade
+  Aprovado pelo Arthur em 31/10/2026 (Cabral Villa Gourmet, ficha de qualidade v2). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes: copie também os arquivos de assets/ para o projeto).
+     Para outra marca, troque só --bib-ficha-cor (cor do logo) e --bib-ficha-texto.
+  2. A faixa fica num bloco próprio (<div class="clip layer" ...>) que dura a ficha inteira; cada item fica no seu
+     bloco, um depois do outro, no mesmo lugar. Troque os textos.
+  3. Chame as funções no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  @font-face { font-family: "Playfair Display"; src: url("assets/PlayfairDisplay-Black.ttf"); font-weight: 900; }
+  @font-face { font-family: "Instrument Serif"; src: url("assets/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+  @font-face { font-family: "Plex Mono"; src: url("assets/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Plex Mono"; src: url("assets/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+  :root { --bib-ficha-cor: #d9a94a; --bib-ficha-texto: #f6ecd8; --bib-ficha-tinta: #120d08; }
+  /* degradê escuro no topo: o texto respira sem tampar o produto */
+  .bib-ficha-sombra { position: absolute; left: 0; top: 0; width: 1080px; height: 980px;
+                      background: linear-gradient(180deg, rgba(18,13,8,.72) 0%, rgba(18,13,8,.42) 45%, rgba(18,13,8,0) 100%); }
+  .bib-ficha-mono { font-family: "Plex Mono", monospace; font-weight: 600; font-size: 34px; letter-spacing: 0.2em; color: var(--bib-ficha-cor);
+                    text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  /* faixa: título fixo e uma marca por item */
+  .bib-ficha-faixa { position: absolute; left: 70px; top: 150px; width: 940px; display: flex; align-items: center; gap: 22px; }
+  .bib-ficha-faixa .bib-ficha-mono { font-size: 28px; letter-spacing: 0.26em; color: rgba(246,236,216,.85); }
+  .bib-ficha-marcas { flex: 1; display: flex; gap: 10px; }
+  .bib-ficha-marcas i { position: relative; flex: 1; height: 6px; border-radius: 3px; background: rgba(246,236,216,.22); overflow: hidden; }
+  .bib-ficha-marcas b { position: absolute; inset: 0; background: var(--bib-ficha-cor); transform-origin: 0 50%; }
+  /* item */
+  .bib-ficha-item { position: absolute; left: 70px; top: 232px; }
+  .bib-ficha-num { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .bib-ficha-num .bib-ficha-mono { opacity: 0; }
+  .bib-ficha-traco { display: block; width: 90px; height: 3px; background: var(--bib-ficha-cor); transform-origin: 0 50%; }
+  .bib-ficha-mask { overflow: hidden; padding: 0 12px 14px 0; }   /* a linha sobe de dentro da máscara */
+  .bib-ficha-mask > * { display: block; }
+  .bib-ficha-ttl { font-family: "Playfair Display", serif; font-weight: 900; font-size: 132px; line-height: 0.92; color: var(--bib-ficha-texto);
+                   letter-spacing: -0.012em; white-space: nowrap; font-variant-numeric: lining-nums; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+  .bib-ficha-it { font-family: "Instrument Serif", serif; font-style: italic; font-size: 104px; line-height: 0.9; color: var(--bib-ficha-cor);
+                  white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.6); }
+  .bib-ficha-mask + .bib-ficha-mask .bib-ficha-it { margin-top: -10px; }
+  /* opcionais: etiquetas com check e número grande */
+  .bib-ficha-etiquetas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 30px; }
+  .bib-ficha-etiqueta { display: flex; align-items: center; gap: 16px; padding: 12px 30px 12px 12px; border-radius: 999px; opacity: 0;
+                        background: rgba(246,236,216,.94); box-shadow: 0 14px 40px rgba(0,0,0,.35);
+                        font-family: "Plex Mono", monospace; font-weight: 600; font-size: 36px; letter-spacing: 0.02em; color: var(--bib-ficha-tinta); white-space: nowrap; }
+  .bib-ficha-ck { width: 54px; height: 54px; border-radius: 50%; background: var(--bib-ficha-cor); display: flex; align-items: center; justify-content: center; }
+  .bib-ficha-grande { display: flex; align-items: flex-end; gap: 22px; margin-top: 26px; opacity: 0; }
+  .bib-ficha-grande .bib-ficha-n { font-family: "Playfair Display", serif; font-weight: 900; font-size: 250px; line-height: 0.8; color: var(--bib-ficha-cor);
+                                   font-variant-numeric: lining-nums; text-shadow: 0 8px 36px rgba(0,0,0,.5); }
+  .bib-ficha-grande .bib-ficha-mono { font-size: 40px; margin-bottom: 14px; color: var(--bib-ficha-texto); }
+</style>
+
+<!-- faixa (bloco que dura a ficha inteira); uma <i><b></b></i> por item -->
+<div class="bib-ficha-sombra"></div>
+<div class="bib-ficha-faixa">
+  <span class="bib-ficha-mono">Ficha de qualidade</span>
+  <span class="bib-ficha-marcas"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
+</div>
+
+<!-- item (um bloco por item; etiquetas e número grande são opcionais) -->
+<div class="bib-ficha-item">
+  <div class="bib-ficha-num"><span class="bib-ficha-mono">01</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Molho</span></div>
+  <div class="bib-ficha-mask"><span class="bib-ficha-ttl">Artesanal</span></div>
+  <div class="bib-ficha-mask"><span class="bib-ficha-it">em toda pizza</span></div>
+  <div class="bib-ficha-etiquetas">
+    <div class="bib-ficha-etiqueta"><span class="bib-ficha-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#120d08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>requeijão cremoso</div>
+  </div>
+  <div class="bib-ficha-grande"><span class="bib-ficha-n">23</span><span class="bib-ficha-mono">sabores</span></div>
+</div>
+
+<script>
+  // estado inicial pelo GSAP (transform em CSS com escala 0 ou % atrapalha a leitura do GSAP)
+  gsap.set(".bib-ficha-marcas b, .bib-ficha-traco", { scaleX: 0 });
+  gsap.set(".bib-ficha-mask > *", { yPercent: 130 });
+
+  // faixa: entra no primeiro item e sai antes do fechamento
+  function bibFichaFaixa(tl, escopo, at, sai) {
+    tl.fromTo(escopo + " .bib-ficha-faixa", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, at);
+    if (sai !== undefined) tl.to(escopo + " .bib-ficha-faixa", { opacity: 0, duration: 0.2, ease: "power2.in" }, sai);
+  }
+  // acende a marca k (começa em 1) quando o item k entra
+  function bibFichaMarca(tl, escopo, k, at) {
+    tl.to(escopo + ` .bib-ficha-marcas i:nth-child(${k}) b`, { scaleX: 1, duration: 0.5, ease: "expo.out" }, at);
+  }
+  // item: número e traço no começo da frase; cada linha (título, itálico) sobe na sua palavra;
+  // linhas = [instante da 1ª linha, instante da 2ª]; etiquetas = instantes; grande = instante do número
+  function bibFichaItem(tl, escopo, at, linhas, etiquetas = [], grande, sai) {
+    tl.fromTo(escopo + " .bib-ficha-num .bib-ficha-mono", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.06, immediateRender: false }, at);
+    tl.fromTo(escopo + " .bib-ficha-traco", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, at);
+    document.querySelectorAll(escopo + " .bib-ficha-mask > *").forEach((el, k) =>
+      tl.fromTo(el, { yPercent: 130 }, { yPercent: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, linhas[k] ?? at));
+    document.querySelectorAll(escopo + " .bib-ficha-etiqueta").forEach((el, k) =>
+      tl.fromTo(el, { opacity: 0, x: -60, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, etiquetas[k]));
+    if (grande !== undefined)
+      tl.fromTo(escopo + " .bib-ficha-grande", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false }, grande);
+    if (sai !== undefined) tl.to(escopo + " .bib-ficha-item", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, sai);
+  }
+  // exemplo:
+  // bibFichaFaixa(tl, "#ficha", 2.9, 17.0);
+  // bibFichaMarca(tl, "#ficha", 1, 2.9);
+  // bibFichaItem(tl, "#s1", 2.9, [2.95, 4.4], [], undefined, 4.7);
+</script>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1330px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #fff; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+      :root { --y: #ffc61a; --r: #c9090f; }
+      #topo { position: absolute; left: 0; right: 0; top: 0; height: 800px; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.42) 55%, rgba(0,0,0,0)); }
+      .lk { position: absolute; left: 70px; right: 70px; top: 290px; }
+      .lb { font-family: "Plex Mono", monospace; font-weight: 500; font-size: 36px; letter-spacing: .16em; color: var(--y); text-transform: uppercase; }
+      .an { font-family: "Anton", sans-serif; color: #fff; text-transform: uppercase; line-height: 1.02; letter-spacing: .005em; text-shadow: 0 6px 30px rgba(0,0,0,.45); }
+      .it { font-family: "Instrument Serif", serif; font-style: italic; color: #fff; line-height: 1; text-shadow: 0 4px 22px rgba(0,0,0,.6); }
+      .am { color: var(--y); }
+      .selo { position: absolute; right: 70px; top: 660px; width: 196px; height: 196px; border-radius: 50%; background: var(--r); border: 6px solid var(--y);
+              display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+      .selo i { font-family: "Plex Mono", monospace; font-style: normal; font-size: 22px; letter-spacing: .08em; color: #fff; }
+      .selo b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 66px; color: var(--y); line-height: 1.05; }
+      #raio svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #raio line { stroke: var(--y); stroke-width: 4; }
+      #raio circle { fill: var(--y); stroke: #111; stroke-width: 3; }
+      .pl { position: absolute; padding: 12px 24px; border-radius: 12px; background: #111; color: #fff; border: 3px solid var(--y); white-space: nowrap;
+            font-family: "Anton", sans-serif; font-size: 50px; letter-spacing: .02em; box-shadow: 0 10px 26px rgba(0,0,0,.4); }
+      #onze { position: absolute; inset: 0; background: var(--r); overflow: hidden; }
+      #onze .fx { position: absolute; left: -60px; right: -60px; top: 150px; font-family: "Anton", sans-serif; font-size: 118px; line-height: 1.18; color: rgba(255,255,255,.13); white-space: nowrap; }
+      #onze .num { position: absolute; left: 0; right: 0; top: 430px; height: 640px; text-align: center; }
+      #onze .num span { position: absolute; left: 0; right: 0; font-family: "Anton", sans-serif; font-size: 620px; line-height: 1; color: var(--y); opacity: 0; text-shadow: 0 16px 0 rgba(0,0,0,.2); }
+      #onze .sub { position: absolute; left: 0; right: 0; top: 1130px; text-align: center; font-family: "Anton", sans-serif; font-size: 140px; color: #fff; text-transform: uppercase; }
+      #marca .logo { position: absolute; left: 415px; top: 300px; width: 250px; height: 250px; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 16px 40px rgba(0,0,0,.45); background: #fff; }
+      .pil { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+      .pil div { padding: 14px 34px; border-radius: 999px; background: #111; color: #fff; font-family: "Anton", sans-serif; font-size: 58px; letter-spacing: .02em; }
+      .pil div.y { background: var(--y); color: #111; }
+      #wipe { position: absolute; left: 0; top: -100px; width: 1500px; height: 2120px; background: linear-gradient(90deg, var(--r) 0 62%, var(--y) 62% 100%); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.080" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="19.080" data-track-index="0" muted playsinline></video>
+      <div id="topo" class="clip" data-start="0" data-duration="7.600" data-track-index="1"></div>
+      <div id="topo2" class="clip" data-start="11.460" data-duration="7.620" data-track-index="1" style="position:absolute;left:0;right:0;top:0;height:800px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.42) 55%,rgba(0,0,0,0))"></div>
+      <div id="a" class="clip" data-start="0.000" data-duration="1.900" data-track-index="3"><div class="lk"><div class="lb a1">Rio do Sul · SC</div><div class="it a2" style="font-size:132px;margin-top:14px">tem dog,</div><div class="an am a3" style="font-size:172px;margin-top:6px">e tem Doguito</div></div></div>
+      <div id="b" class="clip" data-start="1.900" data-duration="2.280" data-track-index="3"><div class="lk"><div class="lb b1">Aqui o recheio</div><div class="an b2" style="font-size:112px;margin-top:10px">passa pela</div><div class="an am b3" style="font-size:270px;margin-top:-6px">chapa</div><div class="it b4" style="font-size:96px;margin-top:-6px">antes de ir pro pão</div></div></div>
+      <div id="c1" class="clip" data-start="4.180" data-duration="1.000" data-track-index="3"><div class="lk"><div class="lb x1">Recheio 01</div><div class="an x2" style="font-size:260px;margin-top:4px">Bacon</div><div class="it x3" style="font-size:110px;margin-top:-8px">douradinho</div></div><div class="selo"><i>DOG</i><b>R$ 35</b></div></div>
+      <div id="c2" class="clip" data-start="5.180" data-duration="0.960" data-track-index="3"><div class="lk"><div class="lb x1">Recheio 02</div><div class="an x2" style="font-size:240px;margin-top:4px">Alcatra</div><div class="it x3" style="font-size:110px;margin-top:-8px">picadinha</div></div><div class="selo"><i>DOG</i><b>R$ 44</b></div></div>
+      <div id="c3" class="clip" data-start="6.140" data-duration="1.460" data-track-index="3"><div class="lk"><div class="lb x1">Recheio 03</div><div class="an x2" style="font-size:240px;margin-top:24px">Coração</div><div class="it x3" style="font-size:84px;margin-top:-8px">pra quem gosta de verdade</div></div><div class="selo"><i>DOG</i><b>R$ 45</b></div></div>
+      <div id="raio" class="clip" data-start="7.600" data-duration="3.860" data-track-index="3"><div class="lk" style="top:300px"><div class="lb r1" style="color:#fff;background:#111;display:inline-block;padding:8px 18px">Raio-x do dog</div></div><svg viewBox="0 0 1080 1920"><line id="ln0" x1="532" y1="1266" x2="640" y2="1460" /><circle id="pt0" cx="532" cy="1266" r="13" /><line id="ln1" x1="428" y1="1048" x2="150" y2="1150" /><circle id="pt1" cx="428" cy="1048" r="13" /><line id="ln2" x1="338" y1="920" x2="150" y2="730" /><circle id="pt2" cx="338" cy="920" r="13" /><line id="ln3" x1="550" y1="818" x2="820" y2="590" /><circle id="pt3" cx="550" cy="818" r="13" /><line id="ln4" x1="548" y1="654" x2="410" y2="500" /><circle id="pt4" cx="548" cy="654" r="13" /></svg><div id="pl0" class="pl" style="left:560px;top:1430px">2 SALSICHAS</div><div id="pl1" class="pl" style="left:70px;top:1120px">VINAGRETE</div><div id="pl2" class="pl" style="left:70px;top:700px">MILHO</div><div id="pl3" class="pl" style="left:740px;top:560px">ERVILHA</div><div id="pl4" class="pl" style="left:330px;top:470px">BATATA PALHA</div></div>
+      <div id="p" class="clip" data-start="11.460" data-duration="1.800" data-track-index="3"><div class="lk"><div class="lb p1">Aí o pão vai pra</div><div class="an am p2" style="font-size:250px;margin-top:2px">prensa</div><div class="it p3" style="font-size:112px;margin-top:-4px">e fecha tudo</div></div></div>
+      <div id="o" class="clip" data-start="13.260" data-duration="1.500" data-track-index="3"><div id="onze"><div class="fx">ALCATRA · BACON · CORAÇÃO · CALABRESA · CHEDDAR · REQUEIJÃO · FRANGO · OVO · VEGETARIANO · KIDS · FRANGO C/ BACON<br>CORAÇÃO · CALABRESA · CHEDDAR · REQUEIJÃO · FRANGO · OVO · VEGETARIANO · KIDS · FRANGO C/ BACON · ALCATRA · BACON<br>CHEDDAR · REQUEIJÃO · FRANGO · OVO · VEGETARIANO · KIDS · FRANGO C/ BACON · ALCATRA · BACON · CORAÇÃO · CALABRESA<br>FRANGO · OVO · VEGETARIANO · KIDS · FRANGO C/ BACON · ALCATRA · BACON · CORAÇÃO · CALABRESA · CHEDDAR · REQUEIJÃO<br>VEGETARIANO · KIDS · FRANGO C/ BACON · ALCATRA · BACON · CORAÇÃO · CALABRESA · CHEDDAR · REQUEIJÃO · FRANGO · OVO<br>FRANGO C/ BACON · ALCATRA · BACON · CORAÇÃO · CALABRESA · CHEDDAR · REQUEIJÃO · FRANGO · OVO · VEGETARIANO · KIDS</div><div class="num"><span id="n1">1</span><span id="n2">2</span><span id="n3">3</span><span id="n4">4</span><span id="n5">5</span><span id="n6">6</span><span id="n7">7</span><span id="n8">8</span><span id="n9">9</span><span id="n10">10</span><span id="n11">11</span></div><div class="sub">dogs especiais</div></div></div>
+      <div id="marca" class="clip" data-start="14.760" data-duration="1.700" data-track-index="3"><img class="logo" src="assets/img/logo.png" alt="" /><div class="pil m1" style="top:590px"><div>Taboão · Rio do Sul</div></div><div class="pil m2" style="top:700px"><div class="y">Todo dia</div></div></div>
+      <div id="cta" class="clip" data-start="16.460" data-duration="2.620" data-track-index="3"><div class="lk" style="text-align:center"><div class="an t1" style="font-size:118px">escolhe o teu</div><div class="an am t2" style="font-size:236px;margin-top:-4px">recheio</div></div><div class="bib-ig-row"><div class="bib-ig">
+          <div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div>
+          <div><div class="bib-ig-handle">@doguitohotdogxis</div><div class="bib-ig-sub">peça no link abaixo</div></div>
+        </div></div></div>
+      <div id="wipes" class="clip" data-start="0" data-duration="19.080" data-track-index="8" data-layout-allow-overflow style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><div id="wipe"></div></div>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.000" data-duration="17.980" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx0" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="0.810" data-duration="0.9" data-track-index="30" data-volume="0.22"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="2.950" data-duration="0.8" data-track-index="31" data-volume="0.2"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="4.480" data-duration="0.3" data-track-index="32" data-volume="0.22"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="5.480" data-duration="0.3" data-track-index="33" data-volume="0.22"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.440" data-duration="0.3" data-track-index="34" data-volume="0.22"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/click.mp3" data-start="8.160" data-duration="0.2" data-track-index="35" data-volume="0.2"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/click.mp3" data-start="8.980" data-duration="0.2" data-track-index="36" data-volume="0.2"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/click.mp3" data-start="9.600" data-duration="0.2" data-track-index="37" data-volume="0.2"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/click.mp3" data-start="9.920" data-duration="0.2" data-track-index="38" data-volume="0.2"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/click.mp3" data-start="10.560" data-duration="0.2" data-track-index="39" data-volume="0.2"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="12.130" data-duration="0.7" data-track-index="40" data-volume="0.18"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="13.730" data-duration="0.8" data-track-index="41" data-volume="0.24"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="14.820" data-duration="0.8" data-track-index="42" data-volume="0.14"></audio>
+      <audio id="sx13" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.780" data-duration="0.3" data-track-index="43" data-volume="0.2"></audio>
+      <audio id="sx14" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="16.500" data-duration="0.37" data-track-index="44" data-volume="0.3"></audio>
+      <audio id="sx15" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="1.700" data-duration="0.5" data-track-index="45" data-volume="0.2"></audio>
+      <audio id="sx16" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="7.400" data-duration="0.5" data-track-index="46" data-volume="0.2"></audio>
+      <audio id="sx17" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="11.260" data-duration="0.5" data-track-index="47" data-volume="0.2"></audio>
+      <audio id="sx18" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="13.060" data-duration="0.5" data-track-index="48" data-volume="0.2"></audio>
+      <audio id="sx19" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="14.560" data-duration="0.5" data-track-index="49" data-volume="0.2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      function igEntra(at) {
+        tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, at);
+        tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, at);
+      }
+      tl.fromTo("#a .a1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, 0.000);
+      tl.fromTo("#a .a2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, 0.000);
+      tl.fromTo("#a .a3", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 0.810);
+      tl.fromTo("#b .b1", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, 1.950);
+      tl.fromTo("#b .b2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 2.510);
+      tl.fromTo("#b .b3", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 2.950);
+      tl.fromTo("#b .b4", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, ease: "expo.out" }, 3.420);
+      tl.fromTo("#c1 .x2", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 4.210);
+      tl.fromTo("#c1 .x1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 4.180);
+      tl.fromTo("#c1 .x3", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "expo.out" }, 4.400);
+      tl.fromTo("#c1 .selo", { scale: .3, rotation: -30, opacity: 0 }, { scale: 1, rotation: 8, opacity: 1, duration: .36, ease: "back.out(2.2)" }, 4.480);
+      tl.fromTo("#c2 .x2", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 5.210);
+      tl.fromTo("#c2 .x1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 5.180);
+      tl.fromTo("#c2 .x3", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "expo.out" }, 5.400);
+      tl.fromTo("#c2 .selo", { scale: .3, rotation: -30, opacity: 0 }, { scale: 1, rotation: 8, opacity: 1, duration: .36, ease: "back.out(2.2)" }, 5.480);
+      tl.fromTo("#c3 .x2", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 6.170);
+      tl.fromTo("#c3 .x1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18, ease: "expo.out" }, 6.140);
+      tl.fromTo("#c3 .x3", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "expo.out" }, 6.360);
+      tl.fromTo("#c3 .selo", { scale: .3, rotation: -30, opacity: 0 }, { scale: 1, rotation: 8, opacity: 1, duration: .36, ease: "back.out(2.2)" }, 6.440);
+      tl.fromTo("#pt0", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .2, ease: "back.out(3)" }, 8.160);
+      tl.fromTo("#ln0", { opacity: 0 }, { opacity: 1, duration: .12 }, 8.160);
+      tl.fromTo("#pl0", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "back.out(2.4)" }, 8.200);
+      tl.to("#pt0", { attr: { cx: 538, cy: 1268 }, duration: 0.10, ease: "none" }, 8.07);
+      tl.to("#ln0", { attr: { x1: 538, y1: 1268 }, duration: 0.10, ease: "none" }, 8.07);
+      tl.to("#pt0", { attr: { cx: 556, cy: 1272 }, duration: 0.10, ease: "none" }, 8.17);
+      tl.to("#ln0", { attr: { x1: 556, y1: 1272 }, duration: 0.10, ease: "none" }, 8.17);
+      tl.to("#pt0", { attr: { cx: 572, cy: 1272 }, duration: 0.10, ease: "none" }, 8.27);
+      tl.to("#ln0", { attr: { x1: 572, y1: 1272 }, duration: 0.10, ease: "none" }, 8.27);
+      tl.to("#pt0", { attr: { cx: 588, cy: 1270 }, duration: 0.10, ease: "none" }, 8.37);
+      tl.to("#ln0", { attr: { x1: 588, y1: 1270 }, duration: 0.10, ease: "none" }, 8.37);
+      tl.to("#pt0", { attr: { cx: 600, cy: 1272 }, duration: 0.10, ease: "none" }, 8.47);
+      tl.to("#ln0", { attr: { x1: 600, y1: 1272 }, duration: 0.10, ease: "none" }, 8.47);
+      tl.to("#pt0", { attr: { cx: 620, cy: 1276 }, duration: 0.10, ease: "none" }, 8.57);
+      tl.to("#ln0", { attr: { x1: 620, y1: 1276 }, duration: 0.10, ease: "none" }, 8.57);
+      tl.to("#pt0", { attr: { cx: 644, cy: 1280 }, duration: 0.10, ease: "none" }, 8.67);
+      tl.to("#ln0", { attr: { x1: 644, y1: 1280 }, duration: 0.10, ease: "none" }, 8.67);
+      tl.to("#pt0", { attr: { cx: 658, cy: 1278 }, duration: 0.10, ease: "none" }, 8.77);
+      tl.to("#ln0", { attr: { x1: 658, y1: 1278 }, duration: 0.10, ease: "none" }, 8.77);
+      tl.to("#pt0", { attr: { cx: 670, cy: 1268 }, duration: 0.10, ease: "none" }, 8.87);
+      tl.to("#ln0", { attr: { x1: 670, y1: 1268 }, duration: 0.10, ease: "none" }, 8.87);
+      tl.to("#pt0", { attr: { cx: 676, cy: 1264 }, duration: 0.10, ease: "none" }, 8.97);
+      tl.to("#ln0", { attr: { x1: 676, y1: 1264 }, duration: 0.10, ease: "none" }, 8.97);
+      tl.to("#pt0", { attr: { cx: 680, cy: 1260 }, duration: 0.10, ease: "none" }, 9.07);
+      tl.to("#ln0", { attr: { x1: 680, y1: 1260 }, duration: 0.10, ease: "none" }, 9.07);
+      tl.to("#pt0", { attr: { cx: 674, cy: 1258 }, duration: 0.10, ease: "none" }, 9.17);
+      tl.to("#ln0", { attr: { x1: 674, y1: 1258 }, duration: 0.10, ease: "none" }, 9.17);
+      tl.to("#pt0", { attr: { cx: 662, cy: 1262 }, duration: 0.10, ease: "none" }, 9.27);
+      tl.to("#ln0", { attr: { x1: 662, y1: 1262 }, duration: 0.10, ease: "none" }, 9.27);
+      tl.to("#pt0", { attr: { cx: 656, cy: 1264 }, duration: 0.10, ease: "none" }, 9.37);
+      tl.to("#ln0", { attr: { x1: 656, y1: 1264 }, duration: 0.10, ease: "none" }, 9.37);
+      tl.to("#pt0", { attr: { cx: 646, cy: 1258 }, duration: 0.10, ease: "none" }, 9.47);
+      tl.to("#ln0", { attr: { x1: 646, y1: 1258 }, duration: 0.10, ease: "none" }, 9.47);
+      tl.to("#pt0", { attr: { cx: 640, cy: 1252 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#ln0", { attr: { x1: 640, y1: 1252 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#pt0", { attr: { cx: 632, cy: 1250 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#ln0", { attr: { x1: 632, y1: 1250 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#pt0", { attr: { cx: 620, cy: 1250 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#ln0", { attr: { x1: 620, y1: 1250 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#pt0", { attr: { cx: 610, cy: 1248 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#ln0", { attr: { x1: 610, y1: 1248 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#pt0", { attr: { cx: 592, cy: 1238 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#ln0", { attr: { x1: 592, y1: 1238 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#pt0", { attr: { cx: 582, cy: 1226 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#ln0", { attr: { x1: 582, y1: 1226 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#pt0", { attr: { cx: 560, cy: 1218 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#ln0", { attr: { x1: 560, y1: 1218 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#pt0", { attr: { cx: 540, cy: 1212 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#ln0", { attr: { x1: 540, y1: 1212 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#pt0", { attr: { cx: 512, cy: 1202 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#ln0", { attr: { x1: 512, y1: 1202 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#pt0", { attr: { cx: 496, cy: 1200 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#ln0", { attr: { x1: 496, y1: 1200 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#pt0", { attr: { cx: 468, cy: 1200 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#ln0", { attr: { x1: 468, y1: 1200 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#pt0", { attr: { cx: 440, cy: 1196 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#ln0", { attr: { x1: 440, y1: 1196 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#pt0", { attr: { cx: 426, cy: 1190 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#ln0", { attr: { x1: 426, y1: 1190 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#pt0", { attr: { cx: 408, cy: 1180 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#ln0", { attr: { x1: 408, y1: 1180 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#pt0", { attr: { cx: 390, cy: 1176 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#ln0", { attr: { x1: 390, y1: 1176 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#pt0", { attr: { cx: 358, cy: 1170 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#ln0", { attr: { x1: 358, y1: 1170 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#pt0", { attr: { cx: 340, cy: 1170 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#ln0", { attr: { x1: 340, y1: 1170 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#pt0", { attr: { cx: 312, cy: 1168 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.to("#ln0", { attr: { x1: 312, y1: 1168 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.fromTo("#pt1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .2, ease: "back.out(3)" }, 8.980);
+      tl.fromTo("#ln1", { opacity: 0 }, { opacity: 1, duration: .12 }, 8.980);
+      tl.fromTo("#pl1", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "back.out(2.4)" }, 9.020);
+      tl.to("#pt1", { attr: { cx: 436, cy: 1044 }, duration: 0.10, ease: "none" }, 8.97);
+      tl.to("#ln1", { attr: { x1: 436, y1: 1044 }, duration: 0.10, ease: "none" }, 8.97);
+      tl.to("#pt1", { attr: { cx: 440, cy: 1040 }, duration: 0.10, ease: "none" }, 9.07);
+      tl.to("#ln1", { attr: { x1: 440, y1: 1040 }, duration: 0.10, ease: "none" }, 9.07);
+      tl.to("#pt1", { attr: { cx: 434, cy: 1038 }, duration: 0.10, ease: "none" }, 9.17);
+      tl.to("#ln1", { attr: { x1: 434, y1: 1038 }, duration: 0.10, ease: "none" }, 9.17);
+      tl.to("#pt1", { attr: { cx: 422, cy: 1044 }, duration: 0.10, ease: "none" }, 9.27);
+      tl.to("#ln1", { attr: { x1: 422, y1: 1044 }, duration: 0.10, ease: "none" }, 9.27);
+      tl.to("#pt1", { attr: { cx: 416, cy: 1046 }, duration: 0.10, ease: "none" }, 9.37);
+      tl.to("#ln1", { attr: { x1: 416, y1: 1046 }, duration: 0.10, ease: "none" }, 9.37);
+      tl.to("#pt1", { attr: { cx: 408, cy: 1040 }, duration: 0.10, ease: "none" }, 9.47);
+      tl.to("#ln1", { attr: { x1: 408, y1: 1040 }, duration: 0.10, ease: "none" }, 9.47);
+      tl.to("#pt1", { attr: { cx: 404, cy: 1036 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#ln1", { attr: { x1: 404, y1: 1036 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#pt1", { attr: { cx: 396, cy: 1036 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#ln1", { attr: { x1: 396, y1: 1036 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#pt1", { attr: { cx: 384, cy: 1036 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#ln1", { attr: { x1: 384, y1: 1036 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#pt1", { attr: { cx: 374, cy: 1034 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#ln1", { attr: { x1: 374, y1: 1034 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#pt1", { attr: { cx: 356, cy: 1024 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#ln1", { attr: { x1: 356, y1: 1024 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#pt1", { attr: { cx: 346, cy: 1012 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#ln1", { attr: { x1: 346, y1: 1012 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#pt1", { attr: { cx: 324, cy: 1004 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#ln1", { attr: { x1: 324, y1: 1004 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#pt1", { attr: { cx: 304, cy: 998 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#ln1", { attr: { x1: 304, y1: 998 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#pt1", { attr: { cx: 274, cy: 988 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#ln1", { attr: { x1: 274, y1: 988 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#pt1", { attr: { cx: 258, cy: 986 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#ln1", { attr: { x1: 258, y1: 986 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#pt1", { attr: { cx: 232, cy: 986 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#ln1", { attr: { x1: 232, y1: 986 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#pt1", { attr: { cx: 204, cy: 982 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#ln1", { attr: { x1: 204, y1: 982 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#pt1", { attr: { cx: 190, cy: 978 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#ln1", { attr: { x1: 190, y1: 978 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#pt1", { attr: { cx: 172, cy: 970 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#ln1", { attr: { x1: 172, y1: 970 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#pt1", { attr: { cx: 154, cy: 968 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#ln1", { attr: { x1: 154, y1: 968 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#pt1", { attr: { cx: 124, cy: 964 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#ln1", { attr: { x1: 124, y1: 964 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#pt1", { attr: { cx: 108, cy: 966 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#ln1", { attr: { x1: 108, y1: 966 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#pt1", { attr: { cx: 80, cy: 964 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.to("#ln1", { attr: { x1: 80, y1: 964 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.fromTo("#pt2", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .2, ease: "back.out(3)" }, 9.600);
+      tl.fromTo("#ln2", { opacity: 0 }, { opacity: 1, duration: .12 }, 9.600);
+      tl.fromTo("#pl2", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "back.out(2.4)" }, 9.640);
+      tl.to("#pt2", { attr: { cx: 334, cy: 916 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#ln2", { attr: { x1: 334, y1: 916 }, duration: 0.10, ease: "none" }, 9.57);
+      tl.to("#pt2", { attr: { cx: 328, cy: 916 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#ln2", { attr: { x1: 328, y1: 916 }, duration: 0.10, ease: "none" }, 9.67);
+      tl.to("#pt2", { attr: { cx: 316, cy: 916 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#ln2", { attr: { x1: 316, y1: 916 }, duration: 0.10, ease: "none" }, 9.77);
+      tl.to("#pt2", { attr: { cx: 306, cy: 914 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#ln2", { attr: { x1: 306, y1: 914 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#pt2", { attr: { cx: 288, cy: 904 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#ln2", { attr: { x1: 288, y1: 904 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#pt2", { attr: { cx: 278, cy: 892 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#ln2", { attr: { x1: 278, y1: 892 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#pt2", { attr: { cx: 256, cy: 884 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#ln2", { attr: { x1: 256, y1: 884 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#pt2", { attr: { cx: 236, cy: 878 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#ln2", { attr: { x1: 236, y1: 878 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#pt2", { attr: { cx: 208, cy: 868 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#ln2", { attr: { x1: 208, y1: 868 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#pt2", { attr: { cx: 192, cy: 866 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#ln2", { attr: { x1: 192, y1: 866 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#pt2", { attr: { cx: 166, cy: 866 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#ln2", { attr: { x1: 166, y1: 866 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#pt2", { attr: { cx: 138, cy: 862 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#ln2", { attr: { x1: 138, y1: 862 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#pt2", { attr: { cx: 124, cy: 858 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#ln2", { attr: { x1: 124, y1: 858 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#pt2", { attr: { cx: 106, cy: 850 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#ln2", { attr: { x1: 106, y1: 850 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#pt2", { attr: { cx: 88, cy: 848 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#ln2", { attr: { x1: 88, y1: 848 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#pt2", { attr: { cx: 58, cy: 844 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#ln2", { attr: { x1: 58, y1: 844 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#pt2", { attr: { cx: 42, cy: 846 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#ln2", { attr: { x1: 42, y1: 846 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#pt2", { attr: { cx: 14, cy: 846 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.to("#ln2", { attr: { x1: 14, y1: 846 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.fromTo("#pt3", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .2, ease: "back.out(3)" }, 9.920);
+      tl.fromTo("#ln3", { opacity: 0 }, { opacity: 1, duration: .12 }, 9.920);
+      tl.fromTo("#pl3", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "back.out(2.4)" }, 9.960);
+      tl.to("#pt3", { attr: { cx: 540, cy: 816 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#ln3", { attr: { x1: 540, y1: 816 }, duration: 0.10, ease: "none" }, 9.87);
+      tl.to("#pt3", { attr: { cx: 522, cy: 806 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#ln3", { attr: { x1: 522, y1: 806 }, duration: 0.10, ease: "none" }, 9.97);
+      tl.to("#pt3", { attr: { cx: 512, cy: 794 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#ln3", { attr: { x1: 512, y1: 794 }, duration: 0.10, ease: "none" }, 10.07);
+      tl.to("#pt3", { attr: { cx: 490, cy: 786 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#ln3", { attr: { x1: 490, y1: 786 }, duration: 0.10, ease: "none" }, 10.17);
+      tl.to("#pt3", { attr: { cx: 470, cy: 780 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#ln3", { attr: { x1: 470, y1: 780 }, duration: 0.10, ease: "none" }, 10.27);
+      tl.to("#pt3", { attr: { cx: 440, cy: 770 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#ln3", { attr: { x1: 440, y1: 770 }, duration: 0.10, ease: "none" }, 10.37);
+      tl.to("#pt3", { attr: { cx: 424, cy: 768 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#ln3", { attr: { x1: 424, y1: 768 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#pt3", { attr: { cx: 396, cy: 768 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#ln3", { attr: { x1: 396, y1: 768 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#pt3", { attr: { cx: 368, cy: 764 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#ln3", { attr: { x1: 368, y1: 764 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#pt3", { attr: { cx: 354, cy: 760 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#ln3", { attr: { x1: 354, y1: 760 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#pt3", { attr: { cx: 336, cy: 752 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#ln3", { attr: { x1: 336, y1: 752 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#pt3", { attr: { cx: 318, cy: 750 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#ln3", { attr: { x1: 318, y1: 750 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#pt3", { attr: { cx: 288, cy: 748 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#ln3", { attr: { x1: 288, y1: 748 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#pt3", { attr: { cx: 270, cy: 750 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#ln3", { attr: { x1: 270, y1: 750 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#pt3", { attr: { cx: 242, cy: 750 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.to("#ln3", { attr: { x1: 242, y1: 750 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.fromTo("#pt4", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: .2, ease: "back.out(3)" }, 10.560);
+      tl.fromTo("#ln4", { opacity: 0 }, { opacity: 1, duration: .12 }, 10.560);
+      tl.fromTo("#pl4", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "back.out(2.4)" }, 10.600);
+      tl.to("#pt4", { attr: { cx: 530, cy: 652 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#ln4", { attr: { x1: 530, y1: 652 }, duration: 0.10, ease: "none" }, 10.47);
+      tl.to("#pt4", { attr: { cx: 502, cy: 654 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#ln4", { attr: { x1: 502, y1: 654 }, duration: 0.10, ease: "none" }, 10.57);
+      tl.to("#pt4", { attr: { cx: 474, cy: 652 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#ln4", { attr: { x1: 474, y1: 652 }, duration: 0.10, ease: "none" }, 10.67);
+      tl.to("#pt4", { attr: { cx: 460, cy: 648 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#ln4", { attr: { x1: 460, y1: 648 }, duration: 0.10, ease: "none" }, 10.77);
+      tl.to("#pt4", { attr: { cx: 440, cy: 640 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#ln4", { attr: { x1: 440, y1: 640 }, duration: 0.10, ease: "none" }, 10.87);
+      tl.to("#pt4", { attr: { cx: 422, cy: 638 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#ln4", { attr: { x1: 422, y1: 638 }, duration: 0.10, ease: "none" }, 10.97);
+      tl.to("#pt4", { attr: { cx: 390, cy: 636 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#ln4", { attr: { x1: 390, y1: 636 }, duration: 0.10, ease: "none" }, 11.07);
+      tl.to("#pt4", { attr: { cx: 372, cy: 638 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#ln4", { attr: { x1: 372, y1: 638 }, duration: 0.10, ease: "none" }, 11.17);
+      tl.to("#pt4", { attr: { cx: 342, cy: 640 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.to("#ln4", { attr: { x1: 342, y1: 640 }, duration: 0.10, ease: "none" }, 11.27);
+      tl.fromTo("#raio .r1", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, 7.680);
+      tl.fromTo("#p .p1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: "expo.out" }, 11.510);
+      tl.fromTo("#p .p2", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 12.130);
+      tl.fromTo("#p .p3", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 12.600);
+      tl.set("#n1", { opacity: 1 }, 13.280);
+      tl.set("#n1", { opacity: 0 }, 13.325);
+      tl.set("#n2", { opacity: 1 }, 13.325);
+      tl.set("#n2", { opacity: 0 }, 13.370);
+      tl.set("#n3", { opacity: 1 }, 13.370);
+      tl.set("#n3", { opacity: 0 }, 13.415);
+      tl.set("#n4", { opacity: 1 }, 13.415);
+      tl.set("#n4", { opacity: 0 }, 13.460);
+      tl.set("#n5", { opacity: 1 }, 13.460);
+      tl.set("#n5", { opacity: 0 }, 13.505);
+      tl.set("#n6", { opacity: 1 }, 13.505);
+      tl.set("#n6", { opacity: 0 }, 13.550);
+      tl.set("#n7", { opacity: 1 }, 13.550);
+      tl.set("#n7", { opacity: 0 }, 13.595);
+      tl.set("#n8", { opacity: 1 }, 13.595);
+      tl.set("#n8", { opacity: 0 }, 13.640);
+      tl.set("#n9", { opacity: 1 }, 13.640);
+      tl.set("#n9", { opacity: 0 }, 13.685);
+      tl.set("#n10", { opacity: 1 }, 13.685);
+      tl.set("#n10", { opacity: 0 }, 13.730);
+      tl.set("#n11", { opacity: 1 }, 13.730);
+      tl.fromTo("#n11", { scale: 1.25 }, { scale: 1, duration: .3, ease: "power4.out" }, 13.730);
+      tl.fromTo("#onze .fx", { x: -30 }, { x: -210, duration: 1.500, ease: "none" }, 13.260);
+      tl.fromTo("#onze .sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 13.670);
+      tl.fromTo("#marca .logo", { scale: .4, rotation: -60, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .45, ease: "back.out(1.8)" }, 14.820);
+      tl.fromTo("#marca .m1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 15.160);
+      tl.fromTo("#marca .m2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 15.780);
+      tl.fromTo("#cta .t1", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" }, 17.060);
+      tl.fromTo("#cta .t2", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: .26, ease: "power4.out" }, 2.080);
+      igEntra(16.500);
+      tl.set("#wipe", { x: -1800, skewX: -10 }, 0);
+      tl.fromTo("#wipe", { x: -1800, skewX: -10 }, { x: 1400, skewX: -10, duration: .42, ease: "power2.inOut" }, 1.690);
+      tl.fromTo("#wipe", { x: -1800, skewX: -10 }, { x: 1400, skewX: -10, duration: .42, ease: "power2.inOut" }, 7.390);
+      tl.fromTo("#wipe", { x: -1800, skewX: -10 }, { x: 1400, skewX: -10, duration: .42, ease: "power2.inOut" }, 11.250);
+      tl.fromTo("#wipe", { x: -1800, skewX: -10 }, { x: 1400, skewX: -10, duration: .42, ease: "power2.inOut" }, 13.050);
+      tl.fromTo("#wipe", { x: -1800, skewX: -10 }, { x: 1400, skewX: -10, duration: .42, ease: "power2.inOut" }, 14.550);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

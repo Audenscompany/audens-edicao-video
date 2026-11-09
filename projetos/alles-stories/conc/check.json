@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ov\"> is a timeline element that contains nested <div id=\"fadeg\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ov",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\conc\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ov\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 18.715,
+    "samples": [
+      1.04,
+      3.119,
+      5.199,
+      7.278,
+      9.358,
+      11.437,
+      13.516,
+      15.596,
+      17.675
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.04,
+      5.199,
+      9.358,
+      13.516,
+      17.675
+    ],
+    "checked": 15,
+    "passed": 15
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 150
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "c2505671-da73-4881-b8cd-edcb291147fc",
+    "revision": "2b3c03ce-de50-499f-ab8e-90170a2af081",
+    "report": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\conc\\.hyperframes\\artifacts\\checks\\c2505671-da73-4881-b8cd-edcb291147fc.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.212",
+    "updateAvailable": false
+  }
+}

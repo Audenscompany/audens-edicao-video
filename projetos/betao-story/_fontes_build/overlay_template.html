@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+      :root {
+        --red: #e8262d;          /* vermelho do logo Betão */
+        --ink: #111111;
+        --sans: "Inter", "Segoe UI", sans-serif;
+        --mono: "Plex Mono", monospace;
+        --ig: linear-gradient(90deg, #f9ce34, #ee2a7b 55%, #6228d7);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      /* sombra leve só no topo, como no app, para as barras do story aparecerem */
+      #topfade { position: absolute; left: 0; top: 0; width: 1080px; height: 260px; z-index: 10;
+                 background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,0)); }
+
+      /* barras de progresso do story */
+      #bars .row { position: absolute; left: 24px; right: 24px; top: 36px; display: flex; gap: 8px; }
+      #bars .row i { position: relative; flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,.38); overflow: hidden; }
+      #bars .row b { position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; }
+
+      /* figurinha de localização */
+      .loc { position: absolute; display: flex; align-items: center; gap: 12px; padding: 18px 30px 18px 22px; border-radius: 22px;
+             background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); white-space: nowrap; }
+      .loc span { font-family: var(--sans); font-weight: 800; font-size: 44px; letter-spacing: 0.01em; text-transform: uppercase;
+                  background: var(--ig); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+      /* texto estilo "máquina de escrever" do story: letra mono com fundo */
+      .tw { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .tw p { font-family: var(--mono); font-weight: 500; font-size: 52px; line-height: 1.12; color: #fff; padding: 6px 18px;
+              background: rgba(0,0,0,.72); border-radius: 10px; white-space: nowrap; }
+      .tw p span { opacity: 0; }
+
+      /* cartão "aberto desde" */
+      .since { position: absolute; display: flex; flex-direction: column; align-items: center; padding: 26px 54px 30px; border-radius: 34px;
+               background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+      .since small { font-family: var(--sans); font-weight: 700; font-size: 32px; letter-spacing: 0.14em; color: #8a8a8a; text-transform: uppercase; }
+      .since b { font-family: var(--sans); font-weight: 800; font-size: 150px; line-height: 0.95; color: var(--red); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+
+      /* figurinha de slider de emoji */
+      .slider { position: absolute; width: 760px; padding: 34px 44px 44px; border-radius: 34px; background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+      .slider p { font-family: var(--sans); font-weight: 800; font-size: 48px; color: var(--ink); text-align: center; margin-bottom: 34px; }
+      .slider .track { position: relative; height: 18px; border-radius: 9px; background: #e9e9e9; }
+      .slider .fill { position: absolute; left: 0; top: 0; height: 18px; width: 100%; border-radius: 9px; background: var(--ig); transform-origin: 0 50%; }
+      .slider .knob { position: absolute; top: 50%; left: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; }
+
+      /* etiquetas de texto do story (fundo colorido, levemente tortas) */
+      .tags { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      .tag { font-family: var(--sans); font-weight: 800; font-size: 66px; line-height: 1; padding: 16px 30px 18px; border-radius: 16px; white-space: nowrap; opacity: 0; }
+      .tag.w { background: #fff; color: var(--ink); }
+      .tag.r { background: var(--red); color: #fff; }
+
+      /* enquete */
+      .poll { position: absolute; width: 800px; border-radius: 34px; overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,.3); background: #fff; }
+      .poll .q { background: var(--ig); padding: 30px 40px; font-family: var(--sans); font-weight: 800; font-size: 50px; line-height: 1.15; color: #fff; text-align: center; }
+      .poll .op { position: relative; display: flex; align-items: center; justify-content: center; height: 128px; font-family: var(--sans); font-weight: 800;
+                  font-size: 48px; letter-spacing: 0.02em; color: var(--ink); text-transform: uppercase; overflow: hidden; }
+      .poll .op + .op { border-top: 2px solid #ececec; }
+      .poll .op .hi { position: absolute; inset: 0; background: rgba(232,38,45,.14); transform-origin: 0 50%; }
+      .poll .op span { position: relative; }
+      .poll .op .ck { position: relative; margin-left: 18px; width: 52px; height: 52px; border-radius: 50%; background: var(--red);
+                      display: flex; align-items: center; justify-content: center; }
+      .poll .sub { padding: 20px 30px 26px; text-align: center; font-family: var(--mono); font-weight: 500; font-size: 36px; color: #555; border-top: 2px solid #ececec; }
+
+      /* cartão do combo (figurinha estilo "adicione o seu") */
+      .combo { position: absolute; width: 780px; padding: 30px 40px 36px; border-radius: 34px; background: #fff; box-shadow: 0 16px 40px rgba(0,0,0,.3);
+               display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .combo small { font-family: var(--sans); font-weight: 800; font-size: 34px; letter-spacing: 0.16em; text-transform: uppercase;
+                     background: var(--ig); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .combo b { font-family: var(--sans); font-weight: 800; font-size: 76px; line-height: 1.05; color: var(--ink); margin-top: 10px; letter-spacing: -0.02em; }
+      .combo em { display: block; font-style: normal; font-family: var(--sans); font-weight: 800; font-size: 62px; line-height: 1; color: #fff;
+                  background: var(--red); padding: 16px 30px 18px; border-radius: 18px; margin-top: 18px; transform: rotate(2deg); opacity: 0; }
+
+      /* dedo tocando na tela */
+      .tap { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: rgba(255,255,255,.55);
+             border: 4px solid rgba(255,255,255,.9); opacity: 0; }
+
+      /* CTA: card do Instagram (biblioteca 01) */
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.55); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; }
+      .bib-ig-handle { font-family: var(--sans); font-weight: 700; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: var(--sans); font-weight: 500; font-size: 30px; color: rgba(255,255,255,.8); margin-top: 4px; }
+      #cta .fadeb { position: absolute; left: 0; bottom: 0; width: 1080px; height: 760px;
+                    background: linear-gradient(0deg, rgba(11,9,8,.7) 0%, rgba(11,9,8,.3) 60%, rgba(11,9,8,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main_template" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="__DURATION__" data-track-index="0" muted playsinline></video>
+      <div id="topfade" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="1"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.30" data-duration="__VO_DUR__" data-track-index="10" data-volume="1"></audio>
+<!--SFX-->
+
+      <div id="bars" class="clip layer" data-start="0" data-duration="__DURATION__" data-track-index="2" data-track-kind="graphics">
+        <div class="row"><!--BARS--></div>
+      </div>
+
+      <!-- 1 · gancho: localização + texto máquina de escrever -->
+      <div id="g1" class="clip layer" data-start="0" data-duration="__G1_D__" data-track-index="3" data-track-kind="graphics">
+        <div class="loc" style="left:70px; top:300px; transform: rotate(-4deg)">
+          <svg width="44" height="44" viewBox="0 0 24 24"><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#f9ce34"/><stop offset=".55" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs><path fill="url(#gp)" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>São José do Rio Preto</span>
+        </div>
+        <div class="tw" style="top:560px"><p>__TW1__</p></div>
+      </div>
+
+      <!-- 2 · aberto desde 1997 -->
+      <div id="g2" class="clip layer" data-start="__G2_S__" data-duration="__G2_D__" data-track-index="4" data-track-kind="graphics">
+        <div class="since" style="left:290px; top:420px; transform: rotate(3deg)"><small>aberto desde</small><b>1997</b></div>
+      </div>
+
+      <!-- 3 · olha isso: slider de vontade -->
+      <div id="g3" class="clip layer" data-start="__G3_S__" data-duration="__G3_D__" data-track-index="5" data-track-kind="graphics">
+        <div class="slider" style="left:160px; top:380px; transform: rotate(-2deg)">
+          <p>nível de vontade</p>
+          <div class="track"><div class="fill"></div>
+            <svg class="knob" viewBox="0 0 24 24"><path fill="#ff7a00" d="M12 2c1 3.5-1.4 5.2-2.5 7.2C8.2 11.5 8 13 9 14.5c-1.8-.3-3-2-3-4C4.3 12.2 4 14 4 15a8 8 0 0 0 16 0c0-4.5-3.4-7.3-5-9.5-.3 2-1 3-2.2 3.8C13.4 6.8 13.2 4.2 12 2z"/><path fill="#ffd23f" d="M12 22a4.5 4.5 0 0 1-4.5-4.5c0-2 1.6-3.3 2.6-4.6.2 1.2.9 1.9 1.8 2.3.2-1.6.9-2.6 2-3.6.6 1.8 2.6 3.4 2.6 5.9A4.5 4.5 0 0 1 12 22z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 · caseiro / cheddar / bacon -->
+      <div id="g4" class="clip layer" data-start="__G4_S__" data-duration="__G4_D__" data-track-index="6" data-track-kind="graphics">
+        <div class="tags" style="top:340px">
+          <div class="tag w" id="t1" style="transform: rotate(-3deg)">caseiro</div>
+          <div class="tag r" id="t2" style="transform: rotate(2deg)">cheddar derretendo</div>
+          <div class="tag w" id="t3" style="transform: rotate(-2deg)">bacon crocante</div>
+        </div>
+      </div>
+
+      <!-- 5 · enquete do Fora da Curva -->
+      <div id="g5" class="clip layer" data-start="__G5_S__" data-duration="__G5_D__" data-track-index="7" data-track-kind="graphics">
+        <div class="poll" style="left:140px; top:330px">
+          <div class="q">já provou o<br>Fora da Curva?</div>
+          <div class="op" id="opA"><i class="hi"></i><span>sim</span></div>
+          <div class="op" id="opB"><i class="hi"></i><span>ainda não</span><i class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+          <div class="sub">novidade · catupiry empanado</div>
+        </div>
+        <div class="tap" style="left:540px; top:__TAP_Y__px"></div>
+      </div>
+
+      <!-- 6 · horário -->
+      <div id="g6" class="clip layer" data-start="__G6_S__" data-duration="__G6_D__" data-track-index="8" data-track-kind="graphics">
+        <div class="tw" style="top:420px"><p>__TW2__</p><p>__TW3__</p></div>
+      </div>
+
+      <!-- 7 · Combo Betão -->
+      <div id="g7" class="clip layer" data-start="__G7_S__" data-duration="__G7_D__" data-track-index="11" data-track-kind="graphics">
+        <div class="combo" style="left:150px; top:330px; transform: rotate(-3deg)">
+          <small>Combo Betão</small>
+          <b>2 hambúrgueres</b>
+          <em>+ Coca 1L grátis</em>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div id="cta" class="clip layer" data-start="__CTA_S__" data-duration="__CTA_D__" data-track-index="9" data-track-kind="graphics">
+        <div class="fadeb"></div>
+        <div class="bib-ig-row"><div class="bib-ig">
+          <div class="bib-ig-ring"><img src="assets/img/perfil_150.jpg" alt="" /></div>
+          <div><div class="bib-ig-handle">@betaoburguer_</div><div class="bib-ig-sub">peça no link abaixo</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // figurinha entra como no app: cresce do centro com um leve balanço
+      const pop = (sel, t, rot = 0) => tl.fromTo(sel, { scale: 0.3, opacity: 0, rotation: rot - 8 },
+        { scale: 1, opacity: 1, rotation: rot, duration: 0.42, ease: "back.out(2.2)", immediateRender: false }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, scale: 0.85, duration: 0.18, ease: "power2.in" }, t);
+      // máquina de escrever: cada letra aparece no seu instante
+      // o fundo escuro da linha só aparece junto com a primeira letra
+      const type = (sel, t, cps = 26) => {
+        tl.to(sel, { opacity: 1, duration: 0.01 }, t);
+        document.querySelectorAll(sel + " span").forEach((s, k) => tl.to(s, { opacity: 1, duration: 0.01 }, t + k / cps));
+      };
+      gsap.set(".loc, .since, .slider, .poll, .combo, #cta .bib-ig, .tw p", { opacity: 0 });
+      gsap.set(".slider .fill", { scaleX: 0 });
+      gsap.set(".poll .op .hi", { scaleX: 0 });
+      gsap.set(".poll .op .ck", { scale: 0 });
+
+      // barras do story
+//BARS_JS
+
+//TWEENS
+
+      // CTA
+      tl.fromTo("#cta .fadeb", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, __CTA_S__);
+      tl.fromTo("#cta .bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, __CTA_IG__);
+      tl.fromTo("#cta .bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, __CTA_IG__);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

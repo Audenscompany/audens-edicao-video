@@ -1,0 +1,401 @@
+[
+ {
+  "tipo": "nome",
+  "dur": 5,
+  "titulo": "Lucas Siqueira",
+  "apoio": "@lucasramong_",
+  "ig": true,
+  "lado": "esq",
+  "id": "g01",
+  "em": 1.64
+ },
+ {
+  "tipo": "numero",
+  "dur": 5.5,
+  "rotulo": "Aulas de precificação",
+  "valor": "+800 mil",
+  "apoio": "views na 2ª aula · a 1ª passou de 200 mil",
+  "id": "g02",
+  "em": 29.84
+ },
+ {
+  "tipo": "numero",
+  "dur": 5.5,
+  "rotulo": "Faturamento desta cozinha",
+  "valor": "+R$ 300 mil",
+  "apoio": "por mês · hamburgueria e pizzaria",
+  "id": "g03",
+  "em": 51.74
+ },
+ {
+  "tipo": "capitulo",
+  "dur": 4.5,
+  "num": "01",
+  "titulo": "Por que *precificar*",
+  "id": "g04",
+  "em": 78.34
+ },
+ {
+  "tipo": "numero",
+  "dur": 6,
+  "rotulo": "Lucro real no delivery",
+  "valor": "10 a 20%",
+  "apoio": "de margem · 100% de lucro não existe",
+  "id": "g05",
+  "em": 270.14
+ },
+ {
+  "tipo": "lista",
+  "dur": 16,
+  "rotulo": "O preço de venda paga",
+  "w": 560,
+  "itens": [
+   "CMV",
+   "Custo fixo",
+   "Custo variável",
+   "Seu lucro"
+  ],
+  "id": "g06",
+  "em": 288.84,
+  "marcas": [
+   2.0,
+   2.8,
+   4.5,
+   15.4
+  ]
+ },
+ {
+  "tipo": "capitulo",
+  "dur": 4.5,
+  "num": "02",
+  "titulo": "Custo de cada *insumo*",
+  "id": "g07",
+  "em": 331.84
+ },
+ {
+  "tipo": "formula",
+  "dur": 13,
+  "rotulo": "Regra de três · carne",
+  "linhas": [
+   "R$ 26,90 ÷ 1.000 g",
+   "× 150 g",
+   "*Carne* = R$ 4,00"
+  ],
+  "apoio": "preço do quilo ÷ 1.000 × gramas usadas",
+  "id": "g08",
+  "em": 532.933,
+  "marcas": [
+   0.1,
+   1.26,
+   10.76
+  ]
+ },
+ {
+  "tipo": "ficha",
+  "dur": 36,
+  "rotulo": "Ficha técnica · hambúrguer",
+  "w": 540,
+  "y": 96,
+  "itens": [
+   [
+    "Pão",
+    "R$ 1,85"
+   ],
+   [
+    "Carne 150 g",
+    "R$ 4,00"
+   ],
+   [
+    "Bacon 30 g",
+    "R$ 0,80"
+   ],
+   [
+    "Cheddar",
+    "R$ 0,50"
+   ],
+   [
+    "Mussarela 35 g",
+    "R$ 1,25"
+   ],
+   [
+    "Barbecue 10 g",
+    "R$ 0,12"
+   ],
+   [
+    "Molho 20 g",
+    "R$ 0,36"
+   ],
+   [
+    "Tomate 40 g",
+    "R$ 0,40"
+   ],
+   [
+    "Alface 15 g",
+    "R$ 0,23"
+   ],
+   [
+    "Catupiry 40 g",
+    "R$ 1,22"
+   ],
+   [
+    "Acompanhamentos",
+    "R$ 1,00"
+   ],
+   [
+    "Papel acoplado",
+    "R$ 0,10"
+   ]
+  ],
+  "total": [
+   "CMV",
+   "R$ 11,83"
+  ],
+  "id": "g09",
+  "em": 1005.747,
+  "marcas": [
+   2.7,
+   4.4,
+   6.5,
+   8.1,
+   10.5,
+   12.2,
+   15.2,
+   17.7,
+   19.5,
+   21.1,
+   22.9,
+   25.1
+  ],
+  "marca_total": 27.7
+ },
+ {
+  "tipo": "numero",
+  "dur": 6.2,
+  "rotulo": "CMV saudável · 1 carne",
+  "valor": "R$ 10 a 12",
+  "apoio": "dá espaço para promoção",
+  "id": "g10",
+  "em": 1066.547
+ },
+ {
+  "tipo": "capitulo",
+  "dur": 4.5,
+  "num": "03",
+  "titulo": "Markup e *preço de venda*",
+  "id": "g11",
+  "em": 1096.083
+ },
+ {
+  "tipo": "formula",
+  "dur": 11,
+  "rotulo": "Fórmula do markup",
+  "tam": 46,
+  "w": 700,
+  "linhas": [
+   "*Markup* = 100 ÷",
+   "(100 − (CF + CV + ML))"
+  ],
+  "apoio": "CF custo fixo · CV custo variável · ML margem de lucro, em % do faturamento",
+  "id": "g12",
+  "em": 1116.183,
+  "marcas": [
+   0.4,
+   1.2
+  ]
+ },
+ {
+  "tipo": "numero",
+  "dur": 6,
+  "rotulo": "Começando em casa?",
+  "valor": "2,3 a 2,5",
+  "apoio": "markup médio do mercado",
+  "id": "g13",
+  "em": 1143.483
+ },
+ {
+  "tipo": "ficha",
+  "dur": 28,
+  "rotulo": "Sobre o faturamento",
+  "w": 520,
+  "y": 230,
+  "itens": [
+   [
+    "Custo fixo",
+    "30%"
+   ],
+   [
+    "Custo variável",
+    "15%"
+   ],
+   [
+    "Margem de lucro",
+    "20%"
+   ]
+  ],
+  "total": [
+   "Soma",
+   "65%"
+  ],
+  "id": "g14",
+  "em": 1191.883,
+  "marcas": [
+   0.7,
+   6.1,
+   9.5
+  ],
+  "marca_total": 24.5
+ },
+ {
+  "tipo": "numero",
+  "dur": 7,
+  "rotulo": "CMV no máximo",
+  "valor": "35%",
+  "apoio": "do preço de venda · 35 + 65 = 100",
+  "id": "g15",
+  "em": 1228.483
+ },
+ {
+  "tipo": "formula",
+  "dur": 16,
+  "rotulo": "Markup do exemplo",
+  "linhas": [
+   "100 − 65 = 35",
+   "100 ÷ 35",
+   "*Markup* = 2,85"
+  ],
+  "id": "g16",
+  "em": 1244.383,
+  "marcas": [
+   3.7,
+   8.47,
+   11.47
+  ]
+ },
+ {
+  "tipo": "formula",
+  "dur": 33,
+  "rotulo": "Preço de venda = CMV × markup",
+  "w": 700,
+  "linhas": [
+   "R$ 11,83 × 2,85 = *R$ 33,70*",
+   "R$ 11,83 × 2,3 = *R$ 27,20*"
+  ],
+  "apoio": "markup menor, preço mais competitivo",
+  "id": "g17",
+  "em": 1286.053,
+  "marcas": [
+   10.2,
+   28.0
+  ]
+ },
+ {
+  "tipo": "capitulo",
+  "dur": 4.5,
+  "num": "04",
+  "titulo": "Audens *Finance*",
+  "id": "g18",
+  "em": 1424.04
+ },
+ {
+  "tipo": "lista",
+  "dur": 13,
+  "rotulo": "Num sistema só",
+  "w": 560,
+  "itens": [
+   "Precificação",
+   "DRE",
+   "Entradas e saídas",
+   "Lucro do mês"
+  ],
+  "id": "g19",
+  "em": 1436.94,
+  "marcas": [
+   1.2,
+   6.5,
+   8.1,
+   12.1
+  ]
+ },
+ {
+  "tipo": "ficha",
+  "dur": 13,
+  "rotulo": "Combo Argentina",
+  "w": 600,
+  "y": 200,
+  "itens": [
+   [
+    "Sem desconto",
+    "14% de margem"
+   ],
+   [
+    "Com 10% off",
+    "R$ 3,00 de lucro"
+   ],
+   [
+    "Com 15% off",
+    "prejuízo"
+   ]
+  ],
+  "id": "g20",
+  "em": 1750.0,
+  "marcas": [
+   0.4,
+   8.3,
+   11.4
+  ]
+ },
+ {
+  "tipo": "numero",
+  "dur": 8,
+  "rotulo": "O mesmo burger no iFood",
+  "valor": "R$ 65 → R$ 83",
+  "apoio": "abaixo disso, prejuízo",
+  "id": "g21",
+  "em": 1799.3
+ },
+ {
+  "tipo": "capitulo",
+  "dur": 4.5,
+  "num": "05",
+  "titulo": "Caixa pelo *WhatsApp*",
+  "id": "g22",
+  "em": 1828.193
+ },
+ {
+  "tipo": "lista",
+  "dur": 10,
+  "rotulo": "Integra com o cardápio",
+  "w": 520,
+  "itens": [
+   "Cardápio Web",
+   "Brendi",
+   "Saipos (chegando)",
+   "MenuDino"
+  ],
+  "id": "g23",
+  "em": 1912.62,
+  "marcas": [
+   2.4,
+   3.4,
+   5.0,
+   6.6
+  ]
+ },
+ {
+  "tipo": "cta",
+  "dur": 8,
+  "titulo": "Audens Finance",
+  "apoio": "audensfinance.com.br",
+  "id": "g24",
+  "em": 2204.82
+ },
+ {
+  "tipo": "cta",
+  "dur": 8,
+  "titulo": "Audens Finance",
+  "apoio": "audensfinance.com.br",
+  "botao": "Desconto no link",
+  "id": "g26",
+  "em": 2263.0
+ }
+]

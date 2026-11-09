@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prévia · Cartão de lista ("e ainda tem")</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; background: #1a1a1a; }
+      .stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+               background: url("assets/fundo_exemplo.jpg") center / cover; cursor: pointer; }
+      @font-face { font-family: "Anton"; src: url("assets/Anton-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+      .bib-cartao-dim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: rgba(20,14,10,.62); }
+      .bib-cartao { position: absolute; left: 90px; top: 480px; width: 900px; padding: 50px 60px 54px; border-radius: 44px;
+                    background: rgba(20,14,10,.78); border: 3px solid rgba(255,194,26,.55); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      .bib-cartao-hd { font-family: "Inter", sans-serif; font-weight: 600; font-size: 40px; color: #fff; text-align: center; }
+      .bib-cartao-ttl { font-family: "Anton", sans-serif; font-size: 96px; color: #ffc21a; text-align: center; line-height: 1; margin-top: 8px; }
+      .bib-cartao-it { display: flex; align-items: center; gap: 24px; margin-top: 30px; transform-origin: 50% 70%; }
+      .bib-cartao-it i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #e2321f; }
+      .bib-cartao-it span { font-family: "Anton", sans-serif; font-size: 104px; line-height: 1; color: #fff; }
+      .bib-cartao-mais { margin-top: 34px; text-align: center; font-family: "Instrument Serif", serif; font-style: italic; font-size: 64px; color: #fff1d6; }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="bib-cartao-dim"></div>
+      <div class="bib-cartao">
+        <div class="bib-cartao-hd">e ainda tem</div>
+        <div class="bib-cartao-ttl">DOG DE</div>
+        <div class="bib-cartao-it"><i></i><span>ALCATRA</span></div>
+        <div class="bib-cartao-it"><i></i><span>CORAÇÃO</span></div>
+        <div class="bib-cartao-it"><i></i><span>BACON</span></div>
+        <div class="bib-cartao-mais">e mais 8 no cardápio</div>
+      </div>
+    </div>
+    <script>
+      // o fundo escurece, o cartão sobe e cada item bate grande na sua palavra; tempos = instantes dos itens
+      function bibCartaoEntra(tl, escopo, at, tempos, sai) {
+        tl.fromTo(escopo + " .bib-cartao-dim", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, at);
+        tl.fromTo(escopo + " .bib-cartao", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, at + 0.02);
+        document.querySelectorAll(escopo + " .bib-cartao-it").forEach((it, k) =>
+          tl.fromTo(it, { scale: 1.9, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, tempos[k]));
+        const mais = document.querySelector(escopo + " .bib-cartao-mais");
+        if (mais) tl.fromTo(mais, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, tempos[tempos.length - 1] + 0.4);
+        if (sai !== undefined) tl.to(escopo + " .bib-cartao, " + escopo + " .bib-cartao-dim", { opacity: 0, duration: 0.16, ease: "power2.in" }, sai);
+      }
+      // encaixa o quadro 1080x1920 na janela; clique repete a animação
+      const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+                          document.getElementById("stage").style.transform = `scale(${s})`; };
+      fit(); addEventListener("resize", fit);
+      const tl = gsap.timeline();
+      bibCartaoEntra(tl, "#stage", 0.3, [0.8, 1.3, 1.8]);
+      document.getElementById("stage").addEventListener("click", () => tl.restart());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1440px; display: flex; justify-content: center; z-index: 7; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 42px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+      .cap { position: absolute; left: 70px; right: 70px; top: 1300px; text-align: center; opacity: 0; z-index: 3;
+             font-family: "Inter", sans-serif; font-weight: 700; font-size: 66px; line-height: 1.16; letter-spacing: -0.015em; color: #fff;
+             text-shadow: 0 2px 4px rgba(0,0,0,.65), 0 6px 26px rgba(0,0,0,.6); }
+      .cap span { opacity: .55; }
+      .selo { position: absolute; left: 0; right: 0; top: 1270px; text-align: center; opacity: 0; color: #fff; z-index: 3;
+              text-shadow: 0 4px 24px rgba(0,0,0,.55); }
+      .selo small { display: block; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: .22em; }
+      .selo b { display: block; font-family: "Inter", sans-serif; font-weight: 800; font-size: 190px; line-height: 1; letter-spacing: -0.04em; }
+      .selo em { display: block; font-style: normal; font-family: "Inter", sans-serif; font-weight: 600; font-size: 52px; margin-top: -4px; }
+      .faixa { position: absolute; left: 0; right: 0; top: 1130px; height: 600px; opacity: 0; z-index: 2;
+               background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.5) 30%, rgba(0,0,0,.5) 70%, rgba(0,0,0,0)); }
+      .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; opacity: 0; z-index: 1;
+              background: linear-gradient(0deg, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.85" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="16.85" data-track-index="0" muted playsinline></video>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.0" data-duration="14.950" data-track-index="10" data-volume="1"></audio>
+
+      <audio id="sx0" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="12.300" data-duration="0.5" data-track-index="30" data-volume="0.14"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="12.350" data-duration="0.37" data-track-index="31" data-volume="0.24"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.220" data-duration="0.3" data-track-index="32" data-volume="0.22"></audio>
+      <div id="ov" class="clip layer" data-start="0" data-duration="16.85" data-track-index="20">
+        <div class="cap" id="c0"><span id="c0_0">Você</span> <span id="c0_1">é</span> <span id="c0_2">de</span> </div>
+        <div class="cap" id="c1"><span id="c1_0">Rio</span> <span id="c1_1">do</span> <span id="c1_2">Sul</span> </div>
+        <div class="cap" id="c2"><span id="c2_0">Anota</span> <span id="c2_1">essa</span> <span id="c2_2">hamburgueria</span> </div>
+        <div class="cap" id="c3"><span id="c3_0">aqui</span> <span id="c3_1">no</span> <span id="c3_2">Taboão</span> </div>
+        <div class="cap" id="c4"><span id="c4_0">É</span> <span id="c4_1">a</span> <span id="c4_2">Alles</span> <span id="c4_3">Burguer</span> </div>
+        <div class="cap" id="c5"><span id="c5_0">Olha</span> <span id="c5_1">o</span> <span id="c5_2">capricho</span> </div>
+        <div class="cap" id="c6"><span id="c6_0">Pão</span> <span id="c6_1">brioche</span> </div>
+        <div class="cap" id="c7"><span id="c7_0">maionese</span> <span id="c7_1">artesanal</span> <span id="c7_2">e</span> </div>
+        <div class="cap" id="c8"><span id="c8_0">carne</span> <span id="c8_1">de</span> <span id="c8_2">150</span> <span id="c8_3">gramas</span> </div>
+        <div class="cap" id="c9"><span id="c9_0">E</span> <span id="c9_1">o</span> <span id="c9_2">cheddar</span> </div>
+        <div class="cap" id="c10"><span id="c10_0">ainda</span> <span id="c10_1">passa</span> <span id="c10_2">no</span> </div>
+        <div class="cap" id="c11"><span id="c11_0">maçarico</span> </div>
+        <div class="cap" id="c12"><span id="c12_0">Quem</span> <span id="c12_1">nunca</span> <span id="c12_2">pediu</span> </div>
+        <div class="cap" id="c13"><span id="c13_0">já</span> <span id="c13_1">começa</span> <span id="c13_2">com</span> </div>
+        <div class="faixa" id="faixa"></div>
+        <div class="selo" id="selo"><small>QUEM NUNCA PEDIU</small><b>+50</b><em>pontos</em></div>
+        <div class="fade" id="fade"></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil_150.jpg" alt="" /></div>
+        <div><div class="bib-ig-handle">@allesburguer.hamburgueria</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#c0", { opacity: 1 }, -0.040); tl.set("#c0", { opacity: 0 }, 0.350);
+      tl.to("#c0_0", { opacity: 1, duration: 0.08, ease: "none" }, -0.020);
+      tl.to("#c0_1", { opacity: 1, duration: 0.08, ease: "none" }, 0.180);
+      tl.to("#c0_2", { opacity: 1, duration: 0.08, ease: "none" }, 0.260);
+      tl.set("#c1", { opacity: 1 }, 0.360); tl.set("#c1", { opacity: 0 }, 1.090);
+      tl.to("#c1_0", { opacity: 1, duration: 0.08, ease: "none" }, 0.380);
+      tl.to("#c1_1", { opacity: 1, duration: 0.08, ease: "none" }, 0.480);
+      tl.to("#c1_2", { opacity: 1, duration: 0.08, ease: "none" }, 0.600);
+      tl.set("#c2", { opacity: 1 }, 1.100); tl.set("#c2", { opacity: 0 }, 2.170);
+      tl.to("#c2_0", { opacity: 1, duration: 0.08, ease: "none" }, 1.120);
+      tl.to("#c2_1", { opacity: 1, duration: 0.08, ease: "none" }, 1.560);
+      tl.to("#c2_2", { opacity: 1, duration: 0.08, ease: "none" }, 1.680);
+      tl.set("#c3", { opacity: 1 }, 2.180); tl.set("#c3", { opacity: 0 }, 3.010);
+      tl.to("#c3_0", { opacity: 1, duration: 0.08, ease: "none" }, 2.200);
+      tl.to("#c3_1", { opacity: 1, duration: 0.08, ease: "none" }, 2.380);
+      tl.to("#c3_2", { opacity: 1, duration: 0.08, ease: "none" }, 2.500);
+      tl.set("#c4", { opacity: 1 }, 3.020); tl.set("#c4", { opacity: 0 }, 4.050);
+      tl.to("#c4_0", { opacity: 1, duration: 0.08, ease: "none" }, 3.040);
+      tl.to("#c4_1", { opacity: 1, duration: 0.08, ease: "none" }, 3.140);
+      tl.to("#c4_2", { opacity: 1, duration: 0.08, ease: "none" }, 3.260);
+      tl.to("#c4_3", { opacity: 1, duration: 0.08, ease: "none" }, 3.500);
+      tl.set("#c5", { opacity: 1 }, 4.060); tl.set("#c5", { opacity: 0 }, 4.930);
+      tl.to("#c5_0", { opacity: 1, duration: 0.08, ease: "none" }, 4.080);
+      tl.to("#c5_1", { opacity: 1, duration: 0.08, ease: "none" }, 4.300);
+      tl.to("#c5_2", { opacity: 1, duration: 0.08, ease: "none" }, 4.420);
+      tl.set("#c6", { opacity: 1 }, 4.940); tl.set("#c6", { opacity: 0 }, 5.530);
+      tl.to("#c6_0", { opacity: 1, duration: 0.08, ease: "none" }, 4.960);
+      tl.to("#c6_1", { opacity: 1, duration: 0.08, ease: "none" }, 5.140);
+      tl.set("#c7", { opacity: 1 }, 5.540); tl.set("#c7", { opacity: 0 }, 6.450);
+      tl.to("#c7_0", { opacity: 1, duration: 0.08, ease: "none" }, 5.560);
+      tl.to("#c7_1", { opacity: 1, duration: 0.08, ease: "none" }, 5.900);
+      tl.to("#c7_2", { opacity: 1, duration: 0.08, ease: "none" }, 6.380);
+      tl.set("#c8", { opacity: 1 }, 6.460); tl.set("#c8", { opacity: 0 }, 8.030);
+      tl.to("#c8_0", { opacity: 1, duration: 0.08, ease: "none" }, 6.480);
+      tl.to("#c8_1", { opacity: 1, duration: 0.08, ease: "none" }, 6.680);
+      tl.to("#c8_2", { opacity: 1, duration: 0.08, ease: "none" }, 6.820);
+      tl.to("#c8_3", { opacity: 1, duration: 0.08, ease: "none" }, 7.180);
+      tl.set("#c9", { opacity: 1 }, 8.040); tl.set("#c9", { opacity: 0 }, 8.530);
+      tl.to("#c9_0", { opacity: 1, duration: 0.08, ease: "none" }, 8.060);
+      tl.to("#c9_1", { opacity: 1, duration: 0.08, ease: "none" }, 8.180);
+      tl.to("#c9_2", { opacity: 1, duration: 0.08, ease: "none" }, 8.260);
+      tl.set("#c10", { opacity: 1 }, 8.540); tl.set("#c10", { opacity: 0 }, 9.390);
+      tl.to("#c10_0", { opacity: 1, duration: 0.08, ease: "none" }, 8.560);
+      tl.to("#c10_1", { opacity: 1, duration: 0.08, ease: "none" }, 8.860);
+      tl.to("#c10_2", { opacity: 1, duration: 0.08, ease: "none" }, 9.220);
+      tl.set("#c11", { opacity: 1 }, 9.400); tl.set("#c11", { opacity: 0 }, 9.990);
+      tl.to("#c11_0", { opacity: 1, duration: 0.08, ease: "none" }, 9.420);
+      tl.set("#c12", { opacity: 1 }, 10.000); tl.set("#c12", { opacity: 0 }, 10.690);
+      tl.to("#c12_0", { opacity: 1, duration: 0.08, ease: "none" }, 10.020);
+      tl.to("#c12_1", { opacity: 1, duration: 0.08, ease: "none" }, 10.160);
+      tl.to("#c12_2", { opacity: 1, duration: 0.08, ease: "none" }, 10.380);
+      tl.set("#c13", { opacity: 1 }, 10.700); tl.set("#c13", { opacity: 0 }, 11.180);
+      tl.to("#c13_0", { opacity: 1, duration: 0.08, ease: "none" }, 10.720);
+      tl.to("#c13_1", { opacity: 1, duration: 0.08, ease: "none" }, 10.800);
+      tl.to("#c13_2", { opacity: 1, duration: 0.08, ease: "none" }, 11.060);
+      tl.fromTo("#selo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 11.220);
+      tl.to("#selo", { opacity: 0, duration: 0.2 }, 12.050);
+      tl.fromTo("#faixa", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 9.980);
+      tl.to("#faixa", { opacity: 0, duration: 0.2 }, 12.050);
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 12.200);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 12.350);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 12.350);
+      tl.set({}, {}, 16.85);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

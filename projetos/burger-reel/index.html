@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0c0907;
+        --ink: #fffaf2;
+        --accent: #ffc45a;
+        --muted: rgba(255, 250, 242, 0.78);
+        --font-display: "Playfair Display", serif;
+        --font-body: "Inter", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      video.shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+
+      /* Bloco de texto: rótulo mono + título serifado com destaque em itálico */
+      .label {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 20;
+        pointer-events: none;
+      }
+      .scrim {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 980px;
+        background: linear-gradient(
+          180deg,
+          rgba(12, 9, 7, 0.62) 0%,
+          rgba(12, 9, 7, 0.42) 38%,
+          rgba(12, 9, 7, 0) 100%
+        );
+        opacity: 0;
+      }
+      .block {
+        position: absolute;
+        left: 84px;
+        top: 196px;
+        width: 912px;
+      }
+      .block.right { text-align: right; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-family: var(--font-mono);
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+        margin-bottom: 18px;
+      }
+      .block.right .eyebrow { justify-content: flex-end; }
+      .rule {
+        display: block;
+        width: 56px;
+        height: 3px;
+        background: var(--accent);
+        border-radius: 2px;
+        transform-origin: left center;
+      }
+      .block.right .rule { transform-origin: right center; }
+      .title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 118px;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        text-shadow: 0 4px 28px rgba(0, 0, 0, 0.38);
+      }
+      .ln {
+        display: block;
+        overflow: hidden;
+        padding: 0 0.12em 0.14em 0;
+        margin-bottom: -0.12em;
+      }
+      .block.right .ln { padding: 0 0 0.14em 0.12em; }
+      .w { display: inline-block; }
+      .title.sm { font-size: 104px; }
+      .em {
+        font-style: italic;
+        font-weight: 500;
+        color: var(--accent);
+      }
+      .sub {
+        margin-top: 26px;
+        font-family: var(--font-body);
+        font-size: 36px;
+        font-weight: 500;
+        color: var(--muted);
+        text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+        width: 860px;
+      }
+      .pill {
+        font-family: var(--font-body);
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--ink);
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: rgba(18, 13, 9, 0.62);
+        border: 1.5px solid rgba(255, 196, 90, 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-hfr3" id="root" data-composition-id="main" data-start="0" data-duration="28.6333" data-width="1080" data-height="1920">
+      <!-- Montagem: um take por beat, cortes na ação -->
+      <video data-hf-id="hf-z6j6" id="v01" class="clip shot" src="assets/footage/s01.mp4" data-start="0" data-duration="2" data-track-index="0" muted playsinline style="z-index: 1; filter: blur(12px)"></video>
+      <video data-hf-id="hf-ynzh" id="v02" class="clip shot" src="assets/footage/s02.mp4" data-start="2" data-duration="2" data-track-index="0" muted playsinline style="z-index:2"></video>
+      <video data-hf-id="hf-uyht" id="v03" class="clip shot" src="assets/footage/s03.mp4" data-start="4" data-duration="3.3333" data-track-index="0" muted playsinline style="z-index:3"></video>
+      <video data-hf-id="hf-94my" id="v04" class="clip shot" src="assets/footage/s04.mp4" data-start="7.3333" data-duration="3.5" data-track-index="0" muted playsinline style="z-index:4"></video>
+      <video data-hf-id="hf-lasr" id="v05" class="clip shot" src="assets/footage/s05.mp4" data-start="10.8333" data-duration="2.5" data-track-index="0" muted playsinline style="z-index:5"></video>
+      <video data-hf-id="hf-ji2x" id="v06" class="clip shot" src="assets/footage/s06.mp4" data-start="13.3333" data-duration="2.2" data-track-index="0" muted playsinline style="z-index:6"></video>
+      <video data-hf-id="hf-v255" id="v07" class="clip shot" src="assets/footage/s07.mp4" data-start="15.5333" data-duration="2.5" data-track-index="0" muted playsinline style="z-index:7"></video>
+      <video data-hf-id="hf-xwyz" id="v08" class="clip shot" src="assets/footage/s08.mp4" data-start="18.0333" data-duration="2.6" data-track-index="0" muted playsinline style="z-index:8"></video>
+      <video data-hf-id="hf-nzef" id="v09" class="clip shot" src="assets/footage/s09.mp4" data-start="20.6333" data-duration="2" data-track-index="0" muted playsinline style="z-index:9"></video>
+      <video data-hf-id="hf-ckfj" id="v10" class="clip shot" src="assets/footage/s10.mp4" data-start="22.6333" data-duration="6" data-track-index="0" muted playsinline style="z-index:10"></video>
+
+      <!-- Gancho -->
+      <div data-hf-studio-original-inline-translate="" style="translate: 0px 0.001px" data-hf-id="hf-1s6i" id="t01" class="clip label" data-start="0" data-duration="1.95" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-261e" class="scrim">BURGUER DE CHEDDAR</div>
+        <div data-hf-id="hf-rs4b" class="block">
+          <div data-hf-id="hf-j8jm" class="title">
+            <span data-hf-id="hf-smev" class="ln"><span data-hf-id="hf-fyx5" class="w">Camada</span></span>
+            <span data-hf-id="hf-oupj" class="ln"><span data-hf-id="hf-6isj" class="w em">por</span> <span data-hf-id="hf-z3xf" class="w em">camada.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ingredientes -->
+      <div data-hf-id="hf-432p" id="t03" class="clip label" data-start="5.2" data-duration="2.05" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-9weu" class="scrim"></div>
+        <div data-hf-id="hf-qusb" class="block">
+          <div data-hf-id="hf-rk6h" class="eyebrow"><span data-hf-id="hf-6o6j" class="rule"></span><span data-hf-id="hf-5i3g" class="eb">Camada 01</span></div>
+          <div data-hf-id="hf-pzza" class="title">
+            <span data-hf-id="hf-ogei" class="ln"><span data-hf-id="hf-eygp" class="w">Cheddar</span></span>
+            <span data-hf-id="hf-o23h" class="ln"><span data-hf-id="hf-3aeq" class="w em">cremoso.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-yg76" id="t04" class="clip label" data-start="9" data-duration="1.75" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-aapv" class="scrim"></div>
+        <div data-hf-id="hf-qgha" class="block">
+          <div data-hf-id="hf-xl25" class="eyebrow"><span data-hf-id="hf-424r" class="rule"></span><span data-hf-id="hf-4b6d" class="eb">Camada 02</span></div>
+          <div data-hf-id="hf-oxx2" class="title sm">
+            <span data-hf-id="hf-qu8o" class="ln"><span data-hf-id="hf-nj94" class="w">Cebola</span></span>
+            <span data-hf-id="hf-qfxn" class="ln"><span data-hf-id="hf-74ny" class="w em">caramelizada.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-4tlk" id="t05" class="clip label" data-start="11.1" data-duration="2.15" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-ap0w" class="scrim"></div>
+        <div data-hf-id="hf-q269" class="block">
+          <div data-hf-id="hf-yrz8" class="eyebrow"><span data-hf-id="hf-3ntq" class="rule"></span><span data-hf-id="hf-4phe" class="eb">Camada 03</span></div>
+          <div data-hf-id="hf-qeab" class="title">
+            <span data-hf-id="hf-q1mm" class="ln"><span data-hf-id="hf-hqn1" class="w em">Bacon.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-8rok" id="t06" class="clip label" data-start="13.55" data-duration="1.9" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-7wvp" class="scrim"></div>
+        <div data-hf-id="hf-pnv8" class="block">
+          <div data-hf-id="hf-ydo7" class="eyebrow"><span data-hf-id="hf-39ip" class="rule"></span><span data-hf-id="hf-6p0j" class="eb">Camada 04</span></div>
+          <div data-hf-id="hf-qslc" class="title">
+            <span data-hf-id="hf-pnbl" class="ln"><span data-hf-id="hf-o3n2" class="w em">Ketchup.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div data-hf-id="hf-k749" id="t07" class="clip label" data-start="15.8" data-duration="2.15" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-8b6q" class="scrim"></div>
+        <div data-hf-id="hf-zotx" class="block right">
+          <div data-hf-id="hf-zkla" class="eyebrow"><span data-hf-id="hf-z8ul" class="eb">No pão</span><span data-hf-id="hf-2v7o" class="rule"></span></div>
+          <div data-hf-id="hf-o0g5" class="title">
+            <span data-hf-id="hf-sfgs" class="ln"><span data-hf-id="hf-d9op" class="w em">Maionese.</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encerramento -->
+      <div data-hf-id="hf-59tb" id="t10" class="clip label" data-start="23.05" data-duration="5.5833" data-track-index="1" data-track-kind="graphics">
+        <div data-hf-id="hf-8phr" class="scrim"></div>
+        <div data-hf-id="hf-p9k7" class="block">
+          <div data-hf-id="hf-oer6" class="title">
+            <span data-hf-id="hf-s15r" class="ln"><span data-hf-id="hf-ihni" class="w">Tudo</span> <span data-hf-id="hf-z5qa" class="w">isso</span></span>
+            <span data-hf-id="hf-f8at" class="ln"><span data-hf-id="hf-9h4i" class="w em">num</span> <span data-hf-id="hf-ggof" class="w em">burger</span> <span data-hf-id="hf-w4cy" class="w em">só.</span></span>
+          </div>
+          <div data-hf-id="hf-c9cw" class="pills">
+            <span data-hf-id="hf-ezzr" class="pill">Cheddar cremoso</span>
+            <span data-hf-id="hf-rrv6" class="pill">Cebola caramelizada</span>
+            <span data-hf-id="hf-wdbr" class="pill">Bacon</span>
+            <span data-hf-id="hf-mfgy" class="pill">Ketchup</span>
+            <span data-hf-id="hf-hjg3" class="pill">Maionese</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Entrada: palavras sobem para dentro da máscara com desfoque; saída curta por desfoque e fade.
+      function label(id, start, end, opts = {}) {
+        const q = (s) => `#${id} ${s}`;
+        const words = document.querySelectorAll(q(".w"));
+        tl.fromTo(q(".scrim"), { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, start);
+        if (document.querySelector(q(".rule"))) {
+          tl.fromTo(q(".rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, start + 0.02);
+          tl.fromTo(q(".eb"), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, start + 0.06);
+        }
+        tl.fromTo(
+          words,
+          { yPercent: 105, opacity: 0, filter: "blur(8px)" },
+          { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.62, ease: "expo.out", stagger: 0.085 },
+          start + 0.1
+        );
+        if (opts.pills) {
+          tl.fromTo(q(".pill"), { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", stagger: 0.07 }, start + 0.75);
+        }
+        if (opts.exit !== false) {
+          const out = end - 0.24;
+          tl.to(q(".block"), { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, out);
+          tl.to(q(".scrim"), { opacity: 0, duration: 0.22, ease: "power2.in" }, out);
+        }
+      }
+
+      label("t01", 0.0, 1.95);
+      label("t03", 5.2, 7.25);
+      label("t04", 9.0, 10.75);
+      label("t05", 11.1, 13.25);
+      label("t06", 13.55, 15.45);
+      label("t07", 15.8, 17.95);
+      label("t10", 23.05, 28.6333, { pills: true, exit: false });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

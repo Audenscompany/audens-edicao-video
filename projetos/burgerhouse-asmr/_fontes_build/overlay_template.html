@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+      :root {
+        --ink: #0b0908;
+        --white: #ffffff;
+        --cream: #f7ead0;
+        --serif: "Instrument Serif", serif;
+        --sans: "Inter", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .fadeb { position: absolute; left: 0; bottom: 0; width: 1080px; height: 820px; opacity: 0;
+               background: linear-gradient(0deg, rgba(11,9,8,.82) 0%, rgba(11,9,8,.45) 55%, rgba(11,9,8,0) 100%); }
+      .fadet { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; opacity: 0;
+               background: linear-gradient(180deg, rgba(11,9,8,.75) 0%, rgba(11,9,8,.35) 60%, rgba(11,9,8,0) 100%); }
+
+      /* selo "som ligado" */
+      #som .pill { position: absolute; left: 0; width: 1080px; top: 900px; display: flex; justify-content: center; }
+      #som .pill div { display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 22px; border-radius: 999px;
+                       background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.35); font-family: var(--sans);
+                       font-weight: 600; font-size: 36px; letter-spacing: 0.04em; color: var(--white); }
+
+      /* sussurros */
+      .wh { top: 1240px; font-family: var(--serif); font-style: italic; font-size: 92px; line-height: 1; color: var(--cream);
+            text-shadow: 0 3px 20px rgba(0,0,0,.7); }
+
+      /* oferta */
+      #prim .lab { top: 170px; font-family: var(--sans); font-weight: 600; font-size: 34px; letter-spacing: 0.32em; color: var(--cream); }
+      #prim .big { top: 220px; font-family: var(--serif); font-style: italic; font-size: 170px; line-height: 1; color: var(--white);
+                   text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+      .offer .n { top: 1290px; font-family: var(--serif); font-style: italic; font-size: 260px; line-height: 1; color: var(--cream);
+                  text-shadow: 0 8px 36px rgba(0,0,0,.55); }
+      .offer .l { top: 1560px; font-family: var(--sans); font-weight: 600; font-size: 44px; color: var(--white); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+      .offer .s { top: 1630px; font-family: var(--sans); font-weight: 500; font-size: 34px; color: rgba(255,255,255,.82); text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+
+      /* CTA */
+      #cta .brand { top: 190px; font-family: var(--serif); font-style: italic; font-size: 150px; line-height: 1; color: var(--white);
+                    text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+      #cta .where { top: 350px; font-family: var(--sans); font-weight: 600; font-size: 32px; letter-spacing: 0.28em; color: var(--cream); }
+      #cta .igrow { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; }
+      #cta .ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                 background: rgba(11,9,8,.55); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      #cta .ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                   background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      #cta .ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; }
+      #cta .handle { font-family: var(--sans); font-weight: 700; font-size: 50px; color: var(--white); letter-spacing: -0.01em; }
+      #cta .sub { font-family: var(--sans); font-weight: 500; font-size: 30px; color: rgba(255,255,255,.8); margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main_template" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="__DURATION__" data-track-index="0" muted playsinline></video>
+
+      <audio id="asmr" class="clip" src="assets/audio/asmr.wav" data-start="0" data-duration="__DURATION__" data-track-index="10" data-volume="1"></audio>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="__VO_START__" data-duration="__VO_DUR__" data-track-index="11" data-volume="1"></audio>
+      <audio id="sx_5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="{{S:cinco:0:-0.02}}" data-duration="0.37" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sx_50" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="__T_50__" data-duration="0.37" data-track-index="13" data-volume="0.22"></audio>
+      <audio id="sx_ig" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="__T_PRESS__" data-duration="0.37" data-track-index="14" data-volume="0.24"></audio>
+
+      <div id="som" class="clip layer" data-start="0.15" data-duration="2.05" data-track-index="2" data-track-kind="graphics">
+        <div class="pill"><div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          som ligado</div></div>
+      </div>
+
+      <div id="wh1" class="clip layer" data-start="__WH1_S__" data-duration="__WH1_D__" data-track-index="2" data-track-kind="graphics">
+        <div class="center wh">escuta isso.</div>
+      </div>
+      <div id="wh2" class="clip layer" data-start="__WH2_S__" data-duration="__WH2_D__" data-track-index="2" data-track-kind="graphics">
+        <div class="center wh">você ainda não provou?</div>
+      </div>
+
+      <div id="prim" class="clip layer" data-start="__prim_s__" data-duration="__prim_d__" data-track-index="3" data-track-kind="graphics">
+        <div class="fadet"></div>
+        <div class="center lab">É A SUA PRIMEIRA VEZ NA</div>
+        <div class="center big">Burger House?</div>
+      </div>
+
+      <div id="o5" class="clip layer offer" data-start="__o5_s__" data-duration="__o5_d__" data-track-index="4" data-track-kind="graphics">
+        <div class="fadeb"></div>
+        <div class="center n">R$5</div>
+        <div class="center l">de desconto no 1º pedido</div>
+      </div>
+
+      <div id="o50" class="clip layer offer" data-start="__o50_s__" data-duration="__o50_d__" data-track-index="4" data-track-kind="graphics">
+        <div class="fadeb"></div>
+        <div class="center n">+50</div>
+        <div class="center l">pontos de fidelidade</div>
+        <div class="center s">pra trocar por produtos e descontos</div>
+      </div>
+
+      <div id="cta" class="clip layer" data-start="__cta_s__" data-duration="__cta_d__" data-track-index="5" data-track-kind="graphics">
+        <div class="fadet"></div>
+        <div class="fadeb"></div>
+        <div class="center brand">Burger House</div>
+        <div class="center where">DELIVERY EM AVARÉ</div>
+        <div class="igrow"><div class="ig">
+          <div class="ring"><img src="assets/img/perfil_150.jpg" alt="" /></div>
+          <div><div class="handle">@burgerhouseavare</div><div class="sub">peça no link abaixo</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const soft = (sel, at, d = 0.5) =>
+        tl.fromTo(sel, { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "expo.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, at);
+      const shade = (sel, at) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, at);
+
+      soft("#som .pill div", 0.15, 0.4);
+      out("#som .pill div", 1.95);
+      soft("#wh1 .wh", __WH1_S__, 0.7);
+      out("#wh1 .wh", __WH1_OUT__);
+      soft("#wh2 .wh", __WH2_S__, 0.7);
+      out("#wh2 .wh", __WH2_OUT__);
+
+      shade("#prim .fadet", __prim_s__);
+      soft("#prim .lab", {{S:é:0:-0.02}}, 0.4);
+      soft("#prim .big", {{S:burger:0:-0.08}}, 0.6);
+      out("#prim .lab, #prim .big, #prim .fadet", __prim_out__);
+
+      shade("#o5 .fadeb", __o5_s__);
+      soft("#o5 .n", {{S:cinco:0:-0.06}}, 0.55);
+      soft("#o5 .l", {{S:cinco:0:0.18}}, 0.4);  // o bloco do R$5 dura ~1,3 s: o rótulo entra junto
+      out("#o5 .n, #o5 .l, #o5 .fadeb", __o5_out__);
+
+      shade("#o50 .fadeb", __o50_s__);
+      soft("#o50 .n", __T_50__, 0.55);
+      soft("#o50 .l", {{S:pontos:0:-0.04}}, 0.45);
+      soft("#o50 .s", {{S:fidelidade:0:0.05}}, 0.45);
+      out("#o50 .n, #o50 .l, #o50 .s, #o50 .fadeb", __o50_out__);
+
+      shade("#cta .fadet", __cta_s__);
+      shade("#cta .fadeb", __cta_s__);
+      soft("#cta .brand", __cta_s__ + 0.05, 0.6);
+      soft("#cta .where", __cta_s__ + 0.3, 0.45);
+      const btnAt = {{S:clica:0:0}};
+      tl.fromTo("#cta .ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, btnAt);
+      tl.fromTo("#cta .ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, btnAt);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

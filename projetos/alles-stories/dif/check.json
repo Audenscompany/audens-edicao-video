@@ -1,0 +1,383 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ov\"> is a timeline element that contains nested <div id=\"abre\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ov",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\dif\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ov\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"main\", a tween on attr of #r_queijo ends at 6.820 s, 0.250 s after a later tween on attr ends at 6.570 s. For that tail the earlier tween takes attr back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 5.970 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "21.98",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 6.569999999999999
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 11.115,
+        "selector": "#fogo > b:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 71.14,
+          "top": 1225.98,
+          "right": 1008.84,
+          "bottom": 1584.81,
+          "width": 937.7,
+          "height": 358.83
+        },
+        "containerSelector": "#fogo > em:nth-of-type(1)",
+        "text": "MAÇARICO",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 71.14,
+          "y": 1225.98,
+          "width": 937.7,
+          "height": 358.83
+        },
+        "firstSeen": 11.115,
+        "lastSeen": 11.614,
+        "occurrences": 5,
+        "heldMs": 499.00000000000057,
+        "times": [
+          11.115,
+          11.24,
+          11.365,
+          11.49,
+          11.614
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 11.115,
+        "selector": "#fogo > small:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 351,
+          "top": 1270,
+          "right": 729,
+          "bottom": 1309,
+          "width": 378,
+          "height": 39
+        },
+        "containerSelector": "#fogo > b:nth-of-type(1)",
+        "text": "O TOQUE DA CASA",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351,
+          "y": 1270,
+          "width": 378,
+          "height": 39
+        },
+        "firstSeen": 11.115,
+        "lastSeen": 11.115,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.115
+        ]
+      }
+    ],
+    "duration": 21.98,
+    "samples": [
+      1.221,
+      3.663,
+      6.106,
+      8.548,
+      10.99,
+      13.432,
+      15.874,
+      18.317,
+      20.759
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.79:1; WCAG AA requires 3:1.",
+        "text": "03 · QUEIJO",
+        "fg": "rgb(246,184,28)",
+        "bg": "rgb(111,112,111)",
+        "ratio": 2.79,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(247,194,59)",
+        "large": true,
+        "selector": "div > div > div:nth-of-type(5) > small",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 650,
+          "y": 1535.0548095703125,
+          "width": 340,
+          "height": 33
+        },
+        "time": 6.106,
+        "times": [
+          6.106
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.221,
+      6.106,
+      10.99,
+      15.874,
+      20.759
+    ],
+    "checked": 22,
+    "passed": 21
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"01 · PÃO\" at 25 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · PÃO",
+        "selector": "#t_pao > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 50,
+          "y": 290.75,
+          "width": 136,
+          "height": 33
+        },
+        "time": 2.373,
+        "times": [
+          2.373,
+          3.622,
+          5.995,
+          6.869,
+          8.492
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 7.118,
+        "elements": [
+          {
+            "selector": "#t_pao > small:nth-of-type(1)",
+            "text": "01 · PÃO",
+            "fontPx": 25,
+            "time": 2.373,
+            "seconds": 7.118
+          },
+          {
+            "selector": "#t_carne > small:nth-of-type(1)",
+            "text": "02 · CARNE",
+            "fontPx": 25,
+            "time": 3.622,
+            "seconds": 5.869
+          },
+          {
+            "selector": "#t_queijo > small:nth-of-type(1)",
+            "text": "03 · QUEIJO",
+            "fontPx": 25,
+            "time": 5.995,
+            "seconds": 3.496
+          },
+          {
+            "selector": "#t_salada > small:nth-of-type(1)",
+            "text": "04 · BACON",
+            "fontPx": 25,
+            "time": 6.869,
+            "seconds": 2.622
+          },
+          {
+            "selector": "#t_maio > small:nth-of-type(1)",
+            "text": "05 · MAIONESE",
+            "fontPx": 25,
+            "time": 8.492,
+            "seconds": 0.999
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Alles Burguer\" (2 words) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Alles Burguer",
+        "selector": "#lista > li:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348,
+          "y": 347.1,
+          "width": 290.64,
+          "height": 54
+        },
+        "time": 11.802,
+        "words": 2,
+        "seconds": 0.203,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Supreme\" (1 word) is on screen 0.37 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Supreme",
+        "selector": "#lista > li:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348,
+          "y": 553.46,
+          "width": 193.36,
+          "height": 50.539999999999964
+        },
+        "time": 12.341,
+        "words": 1,
+        "seconds": 0.366,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Grillkäse\" (1 word) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Grillkäse",
+        "selector": "#lista > li:nth-of-type(10)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348,
+          "y": 568.27,
+          "width": 188.83000000000004,
+          "height": 35.73000000000002
+        },
+        "time": 12.84,
+        "words": 1,
+        "seconds": 0.266,
+        "floorSeconds": 0.4
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"hambúrguer de graça\" (3 words) is on screen 0.90 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "hambúrguer de graça",
+        "selector": "#ch3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 299.81,
+          "y": 658.91,
+          "width": 480.36000000000007,
+          "height": 56.17999999999995
+        },
+        "time": 15.306,
+        "words": 3,
+        "seconds": 0.897,
+        "floorSeconds": 1.05
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "ba989be7-c8f4-4697-a88b-d51c518564c5",
+    "revision": "a3e81f0b-eb2f-418a-861b-4fa994dfd47a",
+    "report": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\dif\\.hyperframes\\artifacts\\checks\\ba989be7-c8f4-4697-a88b-d51c518564c5.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.212",
+    "updateAvailable": false
+  }
+}

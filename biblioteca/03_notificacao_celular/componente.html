@@ -1,0 +1,38 @@
+<!--
+  BIBLIOTECA · 03 · Notificação do celular
+  Aprovado pelo Arthur em 30/10/2026 (Burger House UGC cliente novo v2). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes externas: copie também os arquivos de assets/ para o projeto).
+  2. Copie a estrutura para dentro do bloco (<div class="clip layer" ...>) onde o elemento aparece e troque os textos.
+  3. Chame a função no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  .bib-notif { position: absolute; left: 50px; width: 980px; top: 110px; display: flex; gap: 24px; align-items: center;
+                background: rgba(250,250,250,.97); border-radius: 40px; padding: 26px 30px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .bib-notif-app { flex: none; width: 104px; height: 104px; border-radius: 26px; background: var(--bib-notif-cor, #e5322a);
+                   display: flex; align-items: center; justify-content: center; }
+  .bib-notif-hd { display: flex; justify-content: space-between; font-family: "Inter", sans-serif; font-weight: 600; font-size: 30px; color: #6b6b6b; }
+  .bib-notif-tt { font-family: "Inter", sans-serif; font-weight: 800; font-size: 42px; color: #111; margin-top: 4px; }
+  .bib-notif-tt b { color: var(--bib-notif-cor, #e5322a); }
+  .bib-notif-tx { font-family: "Inter", sans-serif; font-weight: 500; font-size: 36px; color: #333; margin-top: 2px; }
+</style>
+
+<div class="bib-notif">
+  <div class="bib-notif-app"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3.5 14h17"/><path d="M4 17.5h16a0 0 0 0 1 0 0 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></div>
+  <div style="flex:1">
+    <div class="bib-notif-hd"><span>BURGER HOUSE</span><span>agora</span></div>
+    <div class="bib-notif-tt">Você ganhou <b>+50 pontos</b></div>
+    <div class="bib-notif-tx">Troque por produtos e descontos</div>
+  </div>
+</div>
+
+<script>
+  // desce do topo com leve rebote (0,5 s), fica e sobe de volta
+  function bibNotifEntra(tl, escopo, at, sai) {
+    tl.fromTo(escopo + " .bib-notif", { y: -320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }, at);
+    if (sai !== undefined) tl.to(escopo + " .bib-notif", { y: -320, opacity: 0, duration: 0.3, ease: "power3.in" }, sai);
+  }
+  // exemplo: bibNotifEntra(tl, "#stage", 0.3);
+</script>

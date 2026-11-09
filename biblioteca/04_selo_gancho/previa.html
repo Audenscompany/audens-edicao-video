@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prévia · Selo de gancho (marca-texto)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; background: #1a1a1a; }
+      .stage { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+               background: url("assets/fundo_exemplo.jpg") center / cover; cursor: pointer; }
+      .bib-gancho-row { position: absolute; left: 0; width: 1080px; top: 200px; display: flex; justify-content: center; }
+      .bib-gancho { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 46px; letter-spacing: 0.02em; color: #111;
+                    background: var(--bib-gancho-cor, #ffe45c); padding: 14px 30px; border-radius: 16px; transform: rotate(-2deg);
+                    box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    </style>
+  </head>
+  <body>
+    <div class="stage" id="stage">
+      <div class="bib-gancho-row"><div class="bib-gancho">PRA QUEM NUNCA PEDIU</div></div>
+    </div>
+    <script>
+      // estoura do centro girando e assenta levemente inclinado
+      function bibGanchoEntra(tl, escopo, at, sai) {
+        tl.fromTo(escopo + " .bib-gancho", { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.35, ease: "back.out(2.4)" }, at);
+        if (sai !== undefined) tl.to(escopo + " .bib-gancho", { opacity: 0, y: -20, duration: 0.16, ease: "power2.in" }, sai);
+      }
+      // encaixa o quadro 1080x1920 na janela; clique repete a animação
+      const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+                          document.getElementById("stage").style.transform = `scale(${s})`; };
+      fit(); addEventListener("resize", fit);
+      const tl = gsap.timeline();
+      bibGanchoEntra(tl, "#stage", 0.3);
+      document.getElementById("stage").addEventListener("click", () => tl.restart());
+    </script>
+  </body>
+</html>

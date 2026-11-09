@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Black.ttf"); font-weight: 900; font-style: normal; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+      
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      :root { --bib-ficha-cor: #f28a1a; --bib-ficha-texto: #fbf3e4; --bib-ficha-tinta: #120d08; }
+      .bloco { position: absolute; inset: 0; z-index: 3; }
+      .bib-ficha-sombra { z-index: 2; opacity: 0; height: 1000px;
+                          background: linear-gradient(180deg, rgba(12,9,6,.80) 0%, rgba(12,9,6,.50) 42%, rgba(12,9,6,0) 100%); }
+      .bib-ficha-mono { font-family: "Plex Mono", monospace; font-weight: 600; font-size: 34px; letter-spacing: 0.2em; color: var(--bib-ficha-cor);
+                        text-transform: uppercase; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+      .bib-ficha-faixa { position: absolute; left: 70px; top: 150px; width: 940px; display: flex; align-items: center; gap: 22px; z-index: 3; opacity: 0; }
+      .bib-ficha-faixa .bib-ficha-mono { font-size: 28px; letter-spacing: 0.26em; color: rgba(251,243,228,.88); }
+      .bib-ficha-marcas { flex: 1; display: flex; gap: 10px; }
+      .bib-ficha-marcas i { position: relative; flex: 1; height: 6px; border-radius: 3px; background: rgba(251,243,228,.24); overflow: hidden; }
+      .bib-ficha-marcas b { position: absolute; inset: 0; background: var(--bib-ficha-cor); transform-origin: 0 50%; }
+      .bib-ficha-item { position: absolute; left: 70px; top: 232px; }
+      .bib-ficha-num { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+      .bib-ficha-num .bib-ficha-mono { opacity: 0; }
+      .bib-ficha-traco { display: block; width: 90px; height: 3px; background: var(--bib-ficha-cor); transform-origin: 0 50%; }
+      .bib-ficha-mask { overflow: hidden; padding: 0 12px 14px 0; }
+      .bib-ficha-mask > * { display: block; }
+      .bib-ficha-ttl { font-family: "Playfair Display", serif; font-weight: 900; font-size: 132px; line-height: 0.92; color: var(--bib-ficha-texto);
+                       letter-spacing: -0.012em; white-space: nowrap; font-variant-numeric: lining-nums; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+      .bib-ficha-it { font-family: "Instrument Serif", serif; font-style: italic; font-size: 104px; line-height: 0.9; color: var(--bib-ficha-cor);
+                      white-space: nowrap; text-shadow: 0 4px 22px rgba(0,0,0,.65); }
+      .bib-ficha-mask + .bib-ficha-mask .bib-ficha-it { margin-top: -10px; }
+      .bib-ficha-etiquetas { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 30px; }
+      .bib-ficha-etiqueta { display: flex; align-items: center; gap: 16px; padding: 12px 30px 12px 12px; border-radius: 999px; opacity: 0;
+                            background: rgba(251,243,228,.95); box-shadow: 0 14px 40px rgba(0,0,0,.35);
+                            font-family: "Plex Mono", monospace; font-weight: 600; font-size: 36px; letter-spacing: 0.02em; color: var(--bib-ficha-tinta); white-space: nowrap; }
+      .bib-ficha-ck { width: 54px; height: 54px; border-radius: 50%; background: var(--bib-ficha-cor); display: flex; align-items: center; justify-content: center; }
+      .bib-ficha-grande { display: flex; align-items: flex-end; gap: 22px; margin-top: 22px; opacity: 0; }
+      .bib-ficha-grande .bib-ficha-n { font-family: "Playfair Display", serif; font-weight: 900; font-size: 230px; line-height: 0.8; color: var(--bib-ficha-cor);
+                                       font-variant-numeric: lining-nums; text-shadow: 0 8px 36px rgba(0,0,0,.55); }
+      .bib-ficha-grande .bib-ficha-mono { font-size: 44px; margin-bottom: 16px; color: var(--bib-ficha-texto); }
+
+      .pilula { position: absolute; left: 0; right: 0; top: 170px; display: flex; justify-content: center; z-index: 3; opacity: 0; }
+      .pilula span { display: flex; align-items: center; gap: 16px; background: #fbf3e4; color: #120d08; font-family: "Inter", sans-serif; font-weight: 800;
+                     font-size: 46px; padding: 18px 36px 18px 26px; border-radius: 999px; box-shadow: 0 16px 40px rgba(0,0,0,.45); white-space: nowrap; }
+      .pilula svg { width: 46px; height: 46px; }
+
+      #fadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 2; opacity: 0;
+               background: linear-gradient(0deg, rgba(10,8,6,.85) 30%, rgba(10,8,6,0)); }
+      #casa { position: absolute; left: 0; right: 0; top: 190px; text-align: center; z-index: 3; }
+      #casa small { display: block; opacity: 0; font-size: 30px; letter-spacing: .3em; color: #fbf3e4; }
+      #casa .nome { display: block; font-family: "Instrument Serif", serif; font-style: italic; font-size: 150px; line-height: 1; color: var(--bib-ficha-cor);
+                    text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; z-index: 3; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.600" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="28.600" data-track-index="0" muted playsinline></video>
+
+        <div class="bib-ficha-sombra" id="sombra" style="position:absolute;left:0;top:0;width:1080px"></div>
+        <div class="bloco" id="hook"><div class="bib-ficha-item"><div class="bib-ficha-num"><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Padre Bernardo · GO</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Hambúrguer</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">artesanal</span></div><div class="bib-ficha-etiquetas"><div class="bib-ficha-etiqueta"><span class="bib-ficha-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#120d08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>na hora, direto na chapa</div></div></div></div>
+        <div class="bib-ficha-faixa" id="faixa">
+          <span class="bib-ficha-mono">Ficha de qualidade</span>
+          <span class="bib-ficha-marcas"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
+        </div>
+        <div class="bloco" id="s1"><div class="bib-ficha-item"><div class="bib-ficha-num"><span class="bib-ficha-mono">01</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Carne</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Artesanal</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">120 gramas</span></div><div class="bib-ficha-etiquetas"><div class="bib-ficha-etiqueta"><span class="bib-ficha-ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#120d08" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>selada na chapa quente</div></div></div></div>
+        <div class="bloco" id="s2"><div class="bib-ficha-item"><div class="bib-ficha-num"><span class="bib-ficha-mono">02</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Bacon</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Bacon</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">tostando do lado</span></div></div></div>
+        <div class="bloco" id="s3"><div class="bib-ficha-item"><div class="bib-ficha-num"><span class="bib-ficha-mono">03</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Cheddar</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Cheddar</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">derretendo na carne</span></div></div></div>
+        <div class="bloco" id="s4"><div class="bib-ficha-item"><div class="bib-ficha-num"><span class="bib-ficha-mono">04</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Pão</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Brioche</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">selado na chapa</span></div></div></div>
+        <div class="bloco" id="s5"><div class="bib-ficha-item"><div class="bib-ficha-num"><span class="bib-ficha-mono">05</span><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Molho</span></div><div class="bib-ficha-mask"><span class="bib-ficha-ttl">Maionese</span></div><div class="bib-ficha-mask"><span class="bib-ficha-it">grill e picles</span></div></div></div>
+        <div class="bloco" id="s6"><div class="bib-ficha-item">
+          <div class="bib-ficha-num"><i class="bib-ficha-traco"></i><span class="bib-ficha-mono">Esse é o</span></div>
+          <div class="bib-ficha-mask"><span class="bib-ficha-ttl">Rubi'n Grill</span></div>
+          <div class="bib-ficha-grande"><span class="bib-ficha-mono">R$</span><span class="bib-ficha-n">22,99</span></div>
+        </div></div>
+        <div class="pilula" id="p1"><span><svg viewBox="0 0 24 24" fill="none" stroke="#e3261c" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Todo dia, a partir das 18h</span></div>
+        <div class="pilula" id="p2"><span><svg viewBox="0 0 24 24"><path fill="#e3261c" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"/></svg>Entrega em Padre Bernardo</span></div>
+        <div id="fadeB"></div>
+        <div id="casa"><small class="bib-ficha-mono">Delivery em Padre Bernardo</small><div class="bib-ficha-mask" style="padding:0 0 14px"><span class="nome">Rubi'n Burguer</span></div></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div><div><div class="bib-ig-handle">@rubinburguer</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+
+        <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="25.998" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="2.180" data-duration="0.6" data-track-index="30" data-volume="0.2"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="4.060" data-duration="0.6" data-track-index="31" data-volume="0.12"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="4.180" data-duration="0.6" data-track-index="32" data-volume="0.26"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="6.860" data-duration="0.6" data-track-index="33" data-volume="0.2"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.480" data-duration="0.6" data-track-index="34" data-volume="0.26"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="10.480" data-duration="0.6" data-track-index="35" data-volume="0.26"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="12.700" data-duration="0.6" data-track-index="36" data-volume="0.26"></audio>
+        <audio id="sx7" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="14.900" data-duration="0.6" data-track-index="37" data-volume="0.26"></audio>
+        <audio id="sx8" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="18.080" data-duration="0.6" data-track-index="38" data-volume="0.12"></audio>
+        <audio id="sx9" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="19.320" data-duration="0.6" data-track-index="39" data-volume="0.2"></audio>
+        <audio id="sx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="20.560" data-duration="0.6" data-track-index="40" data-volume="0.18"></audio>
+        <audio id="sx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="22.610" data-duration="0.6" data-track-index="41" data-volume="0.18"></audio>
+        <audio id="sx12" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="24.330" data-duration="0.6" data-track-index="42" data-volume="0.24"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(".bib-ficha-marcas b, .bib-ficha-traco", { scaleX: 0 });
+      gsap.set(".bib-ficha-mask > *", { yPercent: 130 });
+      const sai = (s, at, d = 0.18) => tl.to(s, { opacity: 0, y: -24, duration: d, ease: "power2.in" }, at);
+      function item(esc, at, linhas, etiq) {
+        tl.fromTo(esc + " .bib-ficha-num .bib-ficha-mono", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.06, immediateRender: false }, at);
+        tl.fromTo(esc + " .bib-ficha-traco", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, at);
+        document.querySelectorAll(esc + " .bib-ficha-mask > *").forEach((el, k) =>
+          tl.fromTo(el, { yPercent: 130 }, { yPercent: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, linhas[k] ?? at));
+        if (etiq !== undefined)
+          tl.fromTo(esc + " .bib-ficha-etiqueta", { opacity: 0, x: -60, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, etiq);
+      }
+      const marca = (k, at) => tl.to(`#faixa .bib-ficha-marcas i:nth-child(${k}) b`, { scaleX: 1, duration: 0.5, ease: "expo.out" }, at);
+
+      // gancho: já na tela no quadro 0
+      tl.set("#sombra", { opacity: 1 }, 0);
+      tl.set("#hook .bib-ficha-num .bib-ficha-mono, #hook .bib-ficha-traco", { opacity: 1, scaleX: 1 }, 0);
+      tl.set("#hook .bib-ficha-ttl", { yPercent: 0 }, 0);
+      tl.fromTo("#hook .bib-ficha-ttl", { scale: 1.05 }, { scale: 1, duration: 0.5, ease: "expo.out", transformOrigin: "0 50%" }, 0);
+      tl.fromTo("#hook .bib-ficha-it", { yPercent: 130 }, { yPercent: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 1.56);
+      tl.fromTo("#hook .bib-ficha-etiqueta", { opacity: 0, x: -60, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 2.18);
+      sai("#hook", 4.00);
+
+      // ficha: um item por diferencial, sempre no mesmo lugar
+      tl.fromTo("#faixa", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 4.18);
+      marca(1, 4.18); item("#s1", 4.18, [5.02, 5.62], 6.82); sai("#s1", 8.30);
+      marca(2, 8.48); item("#s2", 8.48, [8.76, 9.06]); sai("#s2", 10.30);
+      marca(3, 10.48); item("#s3", 10.48, [10.48, 10.88]); sai("#s3", 12.52);
+      marca(4, 12.70); item("#s4", 12.70, [12.70, 13.18]); sai("#s4", 14.72);
+      marca(5, 14.90); item("#s5", 14.90, [14.86, 15.73]); sai("#s5", 18.02);
+      sai("#faixa", 18.02);
+
+      // nome e preço no corte do lanche
+      item("#s6", 18.20, [18.20]);
+      tl.fromTo("#s6 .bib-ficha-grande", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false, transformOrigin: "0 100%" }, 19.32);
+      sai("#s6", 20.40); tl.to("#sombra", { opacity: 0.55, duration: 0.2 }, 20.40);
+
+      // horário (letreiro) e entrega
+      for (const [p, a, b] of [["#p1", 20.56, 22.45], ["#p2", 22.61, 24.17]]) {
+        tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, a);
+        tl.fromTo(p + " span", { scale: 0.8 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, a);
+        tl.to(p, { opacity: 0, duration: 0.16, ease: "power2.in" }, b);
+      }
+
+      // fechamento: nome da casa em cima, card do Instagram embaixo
+      tl.to("#sombra", { opacity: 1, duration: 0.2 }, 24.33);
+      tl.to("#fadeB", { opacity: 1, duration: 0.3 }, 24.33);
+      tl.fromTo("#casa small", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 24.33);
+      tl.fromTo("#casa .nome", { yPercent: 130 }, { yPercent: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, 24.41);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 24.33);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 24.33);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

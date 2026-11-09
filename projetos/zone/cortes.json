@@ -1,0 +1,53 @@
+{
+ "duracao": 54.267,
+ "trechos": [
+  {
+   "src0": 49.3,
+   "src1": 57.3,
+   "t0": 0.0,
+   "fechado": false
+  },
+  {
+   "src0": 57.63,
+   "src1": 68.763,
+   "t0": 8.0,
+   "fechado": true
+  },
+  {
+   "src0": 69.53,
+   "src1": 74.397,
+   "t0": 19.133,
+   "fechado": false
+  },
+  {
+   "src0": 74.74,
+   "src1": 80.673,
+   "t0": 24.0,
+   "fechado": true
+  },
+  {
+   "src0": 80.92,
+   "src1": 83.153,
+   "t0": 29.933,
+   "fechado": false
+  },
+  {
+   "src0": 83.47,
+   "src1": 88.303,
+   "t0": 32.167,
+   "fechado": true
+  },
+  {
+   "src0": 88.56,
+   "src1": 93.66,
+   "t0": 37.0,
+   "fechado": false
+  },
+  {
+   "src0": 93.87,
+   "src1": 106.037,
+   "t0": 42.1,
+   "fechado": true
+  }
+ ]
+}

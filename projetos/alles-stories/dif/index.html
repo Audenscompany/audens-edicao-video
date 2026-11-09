@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1440px; display: flex; justify-content: center; z-index: 7; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 42px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+      @font-face { font-family: "Playfair"; src: url("assets/fonts/PlayfairDisplay-Black.ttf"); font-weight: 900; }
+      @font-face { font-family: "Instrument"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      :root { --ouro: #f6b81c; --creme: #fff1d6; }
+      .lock { position: absolute; left: 0; right: 0; top: 300px; text-align: center; color: #fff; z-index: 6; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      .lock small, .lock b, .lock em { opacity: 0; }
+      #sig { opacity: 0; } #sig small, #sig b, #sig em { opacity: 1; }
+      .lock small { display: block; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: .24em; color: #ffd24a; margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+      .lock b { display: block; font-family: "Playfair", serif; font-weight: 900; font-size: 118px; line-height: 1.02; letter-spacing: -0.01em; }
+      .lock em { display: block; font-family: "Instrument", serif; font-style: italic; font-size: 76px; line-height: 1; color: var(--creme); margin-top: 2px; }
+      #sig { top: 300px; }
+      #sig em { font-size: 58px; margin-top: 10px; }
+      .veu { position: absolute; inset: 0; opacity: 0; z-index: 2;
+             background: linear-gradient(180deg, rgba(0,0,0,.66) 0, rgba(0,0,0,.42) 26%, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 74%, rgba(0,0,0,.72) 84%, rgba(0,0,0,.78) 100%); }
+      #fios { position: absolute; left: 0; top: 0; z-index: 3; overflow: visible; }
+      #fios line { stroke: var(--ouro); stroke-width: 3.5; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+      #fios .dot { fill: var(--ouro); stroke: #fff; stroke-width: 3; opacity: 0; }
+      #fios .ring { fill: none; stroke: var(--ouro); stroke-width: 3; opacity: 0; }
+      .tag { position: absolute; width: 340px; opacity: 0; color: #fff; z-index: 5; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+      .tag small { display: block; font-family: "Plex Mono", monospace; font-size: 25px; letter-spacing: .08em; color: var(--ouro); margin-bottom: 6px; }
+      .tag b { display: block; font-family: "Playfair", serif; font-weight: 900; font-size: 58px; line-height: 1.02; }
+      .tag em { display: block; font-family: "Instrument", serif; font-style: italic; font-size: 46px; line-height: 1; color: var(--creme); }
+      .fadef { position: absolute; left: 0; right: 0; top: 1180px; height: 560px; opacity: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.62) 34%, rgba(0,0,0,.62) 72%, rgba(0,0,0,0)); }
+      .fogo { position: absolute; left: 0; right: 0; top: 1270px; text-align: center; color: #fff; z-index: 6; text-shadow: 0 6px 30px rgba(0,0,0,.65); }
+      .fogo small { display: block; font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: .24em; color: var(--ouro); opacity: 0; }
+      .fogo b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 176px; line-height: 1.1; letter-spacing: .01em; opacity: 0; }
+      .fogo em { display: block; margin-top: 10px; font-family: "Instrument", serif; font-style: italic; font-size: 68px; line-height: 1; color: var(--creme); opacity: 0; }
+      .menu { position: absolute; left: 70px; right: 70px; top: 300px; display: flex; align-items: flex-start; gap: 36px; opacity: 0; z-index: 6; color: #fff;
+              padding: 34px 40px; border-radius: 30px; background: rgba(11,9,8,.72); border: 2px solid rgba(246,184,28,.55); }
+      .menu .num b { display: block; font-family: "Playfair", serif; font-weight: 900; font-size: 170px; line-height: .95; color: var(--ouro); }
+      .menu .num em { display: block; width: 200px; font-family: "Instrument", serif; font-style: italic; font-size: 46px; line-height: 1; color: var(--creme); }
+      .janela { flex: 1; height: 268px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+      .janela ul { list-style: none; }
+      .janela li { font-family: "Inter", sans-serif; font-weight: 700; font-size: 44px; line-height: 80px; white-space: nowrap; }
+      .pts { position: absolute; left: 0; right: 0; top: 300px; text-align: center; z-index: 6; }
+      .regra { display: inline-flex; align-items: center; gap: 22px; padding: 22px 40px; border-radius: 24px; background: var(--ouro); opacity: 0;
+               font-family: "Anton", sans-serif; font-size: 74px; line-height: 1; color: #1a0f05; }
+      .regra i { display: block; width: 58px; height: 6px; background: #1a0f05; }
+      .chip { display: block; width: max-content; margin: 18px auto 0; padding: 14px 32px; border-radius: 999px; opacity: 0;
+              background: rgba(11,9,8,.72); border: 2px solid rgba(255,255,255,.3); color: #fff;
+              font-family: "Inter", sans-serif; font-weight: 700; font-size: 44px; }
+      .chip.ouro { background: #a81e1e; border-color: var(--ouro); }
+      .fade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; opacity: 0; z-index: 1;
+              background: linear-gradient(180deg, rgba(0,0,0,.6) 0, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 66%, rgba(0,0,0,.65) 100%); }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.98" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="21.98" data-track-index="0" muted playsinline></video>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.0" data-duration="19.980" data-track-index="10" data-volume="1"></audio>
+
+      <audio id="sx0" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="0.900" data-duration="0.5" data-track-index="30" data-volume="0.14"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="2.130" data-duration="0.37" data-track-index="31" data-volume="0.2"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="3.430" data-duration="0.37" data-track-index="32" data-volume="0.2"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="5.770" data-duration="0.37" data-track-index="33" data-volume="0.2"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="6.650" data-duration="0.37" data-track-index="34" data-volume="0.2"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.290" data-duration="0.37" data-track-index="35" data-volume="0.2"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="11.080" data-duration="0.9" data-track-index="36" data-volume="0.2"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="11.740" data-duration="0.5" data-track-index="37" data-volume="0.14"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/pop.mp3" data-start="14.470" data-duration="0.3" data-track-index="38" data-volume="0.18"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/pop.mp3" data-start="14.770" data-duration="0.3" data-track-index="39" data-volume="0.18"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.260" data-duration="0.3" data-track-index="40" data-volume="0.18"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="16.300" data-duration="0.5" data-track-index="41" data-volume="0.14"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="18.550" data-duration="0.37" data-track-index="42" data-volume="0.24"></audio>
+      <div id="ov" class="clip layer" data-start="0" data-duration="21.98" data-track-index="20">
+        <div class="lock" id="abre"><small>ANATOMIA DE UM ALLES</small><b>Se explica</b><em>em camadas.</em></div>
+        <div class="veu" id="veu"></div>
+        <svg id="fios" viewBox="0 0 1080 1920" width="1080" height="1920"><line id="l_pao" x1="200" y1="462" x2="462" y2="596" pathLength="1"/><circle id="d_pao" class="dot" cx="462" cy="596" r="11"/><circle id="r_pao" class="ring" cx="462" cy="596" r="11"/><line id="l_carne" x1="235" y1="1525" x2="401" y2="1185" pathLength="1"/><circle id="d_carne" class="dot" cx="401" cy="1185" r="11"/><circle id="r_carne" class="ring" cx="401" cy="1185" r="11"/><line id="l_queijo" x1="800" y1="1525" x2="541" y2="1178" pathLength="1"/><circle id="d_queijo" class="dot" cx="541" cy="1178" r="11"/><circle id="r_queijo" class="ring" cx="541" cy="1178" r="11"/><line id="l_salada" x1="880" y1="462" x2="515" y2="981" pathLength="1"/><circle id="d_salada" class="dot" cx="515" cy="981" r="11"/><circle id="r_salada" class="ring" cx="515" cy="981" r="11"/><line id="l_maio" x1="540" y1="462" x2="487" y2="887" pathLength="1"/><circle id="d_maio" class="dot" cx="487" cy="887" r="11"/><circle id="r_maio" class="ring" cx="487" cy="887" r="11"/></svg>
+        <div class="tag" id="t_pao" style="left:50px;top:290px"><small>01 · PÃO</small><b>Brioche</b><em>macio</em></div>
+        <div class="tag" id="t_carne" style="left:50px;top:1535px"><small>02 · CARNE</small><b>150 g</b><em>bovina</em></div>
+        <div class="tag" id="t_queijo" style="left:650px;top:1535px"><small>03 · QUEIJO</small><b>Derretendo</b></div>
+        <div class="tag" id="t_salada" style="left:720px;top:290px"><small>04 · BACON</small><b>Tomate e</b><em>cebola roxa</em></div>
+        <div class="tag" id="t_maio" style="left:390px;top:290px"><small>05 · MAIONESE</small><b>Artesanal</b><em>no pão</em></div>
+        <div class="fadef" id="fadef"></div>
+        <div class="fogo" id="fogo"><small>O TOQUE DA CASA</small><b>MAÇARICO</b><em>no cheddar cremoso</em></div>
+        <div class="menu" id="menu"><div class="num"><b>10</b><em>burgers no cardápio</em></div><div class="janela"><ul id="lista"><li>Alles Burguer</li><li>Alles Salada</li><li>Especial BBQ</li><li>Alles Blumenau</li><li>Combustão</li><li>Supreme</li><li>Chicken</li><li>Chicken Especial</li><li>Vegetariano</li><li>Grillkäse</li></ul></div></div>
+        <div class="pts" id="pts"><div class="regra"><span>R$ 1</span><i></i><span>1 ponto</span></div><div class="chip" id="ch1">desconto</div><div class="chip" id="ch2">frete grátis</div><div class="chip ouro" id="ch3">hambúrguer de graça</div></div>
+        <div class="fade" id="fade"></div>
+        <div class="lock" id="sig"><small>TABOÃO · RIO DO SUL</small><b>Alles Burguer</b><em>todo dia, das 17h30 às 23h</em></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil_150.jpg" alt="" /></div>
+        <div><div class="bib-ig-handle">@allesburguer.hamburgueria</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#abre small", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 0.1);
+      tl.fromTo("#abre b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 0.920);
+      tl.fromTo("#abre em", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 1.310);
+      tl.to("#abre", { opacity: 0, duration: 0.15 }, 1.980);
+      tl.set("#l_pao, #d_pao", { opacity: 1 }, 2.130);
+      tl.fromTo("#l_pao", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, 2.130);
+      tl.fromTo("#r_pao", { opacity: .9, attr: { r: 11 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out", immediateRender: false }, 2.330);
+      tl.to("#l_pao", { attr: { x2: 438, y2: 643 }, duration: 4.690, ease: "none" }, 2.130);
+      tl.to("#d_pao, #r_pao", { attr: { cx: 438, cy: 643 }, duration: 4.690, ease: "none" }, 2.130);
+      tl.to("#l_pao", { attr: { x2: 452, y2: 617 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.to("#d_pao, #r_pao", { attr: { cx: 452, cy: 617 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.fromTo("#t_pao", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 2.210);
+      tl.set("#l_carne, #d_carne", { opacity: 1 }, 3.430);
+      tl.fromTo("#l_carne", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, 3.430);
+      tl.fromTo("#r_carne", { opacity: .9, attr: { r: 11 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out", immediateRender: false }, 3.630);
+      tl.to("#l_carne", { attr: { x2: 180, y2: 1202 }, duration: 3.390, ease: "none" }, 3.430);
+      tl.to("#d_carne, #r_carne", { attr: { cx: 180, cy: 1202 }, duration: 3.390, ease: "none" }, 3.430);
+      tl.to("#l_carne", { attr: { x2: 350, y2: 1188 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.to("#d_carne, #r_carne", { attr: { cx: 350, cy: 1188 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.fromTo("#t_carne", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 3.510);
+      tl.set("#l_queijo, #d_queijo", { opacity: 1 }, 5.770);
+      tl.fromTo("#l_queijo", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, 5.770);
+      tl.fromTo("#r_queijo", { opacity: .9, attr: { r: 11 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out", immediateRender: false }, 5.970);
+      tl.to("#l_queijo", { attr: { x2: 484, y2: 1209 }, duration: 1.050, ease: "none" }, 5.770);
+      tl.to("#d_queijo, #r_queijo", { attr: { cx: 484, cy: 1209 }, duration: 1.050, ease: "none" }, 5.770);
+      tl.to("#l_queijo", { attr: { x2: 626, y2: 1131 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.to("#d_queijo, #r_queijo", { attr: { cx: 626, cy: 1131 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.fromTo("#t_queijo", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 5.850);
+      tl.set("#l_salada, #d_salada", { opacity: 1 }, 6.650);
+      tl.fromTo("#l_salada", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, 6.650);
+      tl.fromTo("#r_salada", { opacity: .9, attr: { r: 11 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out", immediateRender: false }, 6.850);
+      tl.to("#l_salada", { attr: { x2: 508, y2: 982 }, duration: 0.170, ease: "none" }, 6.650);
+      tl.to("#d_salada, #r_salada", { attr: { cx: 508, cy: 982 }, duration: 0.170, ease: "none" }, 6.650);
+      tl.to("#l_salada", { attr: { x2: 612, y2: 963 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.to("#d_salada, #r_salada", { attr: { cx: 612, cy: 963 }, duration: 2.600, ease: "none" }, 6.820);
+      tl.fromTo("#t_salada", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 6.730);
+      tl.set("#l_maio, #d_maio", { opacity: 1 }, 8.290);
+      tl.fromTo("#l_maio", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", immediateRender: false }, 8.290);
+      tl.fromTo("#r_maio", { opacity: .9, attr: { r: 11 } }, { opacity: 0, attr: { r: 46 }, duration: 0.6, ease: "power2.out", immediateRender: false }, 8.490);
+      tl.to("#l_maio", { attr: { x2: 532, y2: 884 }, duration: 1.130, ease: "none" }, 8.290);
+      tl.to("#d_maio, #r_maio", { attr: { cx: 532, cy: 884 }, duration: 1.130, ease: "none" }, 8.290);
+      tl.fromTo("#t_maio", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "expo.out", immediateRender: false }, 8.370);
+      tl.fromTo("#veu", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 2.120);
+      tl.to("#veu, #fios, .tag", { opacity: 0, duration: 0.12 }, 9.420);
+      tl.fromTo("#fogo small, #fogo em", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 9.540);
+      tl.fromTo("#fogo b", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out", immediateRender: false }, 11.080);
+      tl.fromTo("#fadef", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 9.540);
+      tl.to("#fogo, #fadef", { opacity: 0, duration: 0.12 }, 11.600);
+      tl.fromTo("#menu", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, 11.740);
+      tl.fromTo("#lista", { y: 0 }, { y: -560, duration: 1.420, ease: "power1.inOut", immediateRender: false }, 11.740);
+      tl.to("#menu", { opacity: 0, duration: 0.12 }, 13.040);
+      tl.fromTo("#pts .regra", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out", immediateRender: false }, 13.160);
+      tl.fromTo("#ch1", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 14.470);
+      tl.fromTo("#ch2", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 14.770);
+      tl.fromTo("#ch3", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, 15.260);
+      tl.to("#pts", { opacity: 0, duration: 0.12 }, 16.160);
+      tl.fromTo("#sig", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 16.300);
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, 16.300);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 18.550);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 18.550);
+      tl.set({}, {}, 21.98);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

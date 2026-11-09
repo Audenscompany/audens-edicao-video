@@ -1,0 +1,35 @@
+<!--
+  BIBLIOTECA · 05 · Selos de oferta empilhados
+  Aprovado pelo Arthur em 30/10/2026 (Burger House depoimento v3). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes externas: copie também os arquivos de assets/ para o projeto).
+  2. Copie a estrutura para dentro do bloco (<div class="clip layer" ...>) onde o elemento aparece e troque os textos.
+  3. Chame a função no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  .bib-oferta { position: absolute; left: 0; width: 1080px; top: 300px; display: flex; flex-direction: column; align-items: center; }
+  .bib-oferta-tag { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.06em; color: #0d0b0a;
+                    background: var(--bib-oferta-cor, #ffd21f); padding: 10px 26px; border-radius: 12px; border: 5px solid #0d0b0a; transform: rotate(-3deg); }
+  .bib-oferta-tag.baixo { margin-top: 14px; transform: rotate(2deg); }
+  .bib-oferta-num { margin-top: 18px; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 210px; line-height: 0.9; color: #fff;
+                    -webkit-text-stroke: 18px #0d0b0a; paint-order: stroke fill; text-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .bib-oferta-num em { font-style: normal; color: var(--bib-oferta-cor, #ffd21f); }
+</style>
+
+<div class="bib-oferta">
+  <div class="bib-oferta-tag">FIDELIDADE</div>
+  <div class="bib-oferta-num"><em>+50</em></div>
+  <div class="bib-oferta-tag baixo">PONTOS PRA TROCAR</div>
+</div>
+
+<script>
+  // etiquetas caem com rebote (uma depois da outra) e o número bate grande e assenta
+  function bibOfertaEntra(tl, escopo, at, sai) {
+    tl.fromTo(escopo + " .bib-oferta-tag", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2.6)", stagger: 0.25 }, at);
+    tl.fromTo(escopo + " .bib-oferta-num", { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power4.out" }, at);
+    if (sai !== undefined) tl.to(escopo + " .bib-oferta", { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, sai);
+  }
+  // exemplo: bibOfertaEntra(tl, "#stage", 0.3);
+</script>

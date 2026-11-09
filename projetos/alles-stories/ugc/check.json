@@ -1,0 +1,460 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"ov\"> is a timeline element that contains nested <div id=\"c0\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#ov",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\ugc\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"ov\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0.374,
+        "selector": "#c0_0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 386.75,
+          "top": 1298,
+          "right": 546.67,
+          "bottom": 1378,
+          "width": 159.92,
+          "height": 80
+        },
+        "containerSelector": "#c1_0",
+        "text": "Você",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.75,
+          "y": 1298,
+          "width": 159.92,
+          "height": 80
+        },
+        "firstSeen": 0.374,
+        "lastSeen": 0.374,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.374
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0.374,
+        "selector": "#c0_1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 561.31,
+          "top": 1298,
+          "right": 599.64,
+          "bottom": 1378,
+          "width": 38.33,
+          "height": 80
+        },
+        "containerSelector": "#c1_1",
+        "text": "é",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 561.31,
+          "y": 1298,
+          "width": 38.33,
+          "height": 80
+        },
+        "firstSeen": 0.374,
+        "lastSeen": 0.374,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.374
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0.374,
+        "selector": "#c0_2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 614.28,
+          "top": 1298,
+          "right": 693.23,
+          "bottom": 1378,
+          "width": 78.95,
+          "height": 80
+        },
+        "containerSelector": "#c1_2",
+        "text": "de",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 614.28,
+          "y": 1298,
+          "width": 78.95,
+          "height": 80
+        },
+        "firstSeen": 0.374,
+        "lastSeen": 0.374,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.374
+        ]
+      }
+    ],
+    "duration": 16.85,
+    "samples": [
+      0.936,
+      2.808,
+      4.681,
+      6.553,
+      8.425,
+      10.297,
+      12.169,
+      14.042,
+      15.914
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.39:1; WCAG AA requires 3:1.",
+        "text": "QUEM NUNCA PEDIU",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(212,155,123)",
+        "ratio": 2.39,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(87,87,87)",
+        "large": true,
+        "selector": "div > div > div:nth-of-type(15) > small",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 1270,
+          "width": 1080,
+          "height": 39
+        },
+        "time": 12.169,
+        "times": [
+          12.169
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.936,
+      4.681,
+      8.425,
+      12.169,
+      15.914
+    ],
+    "checked": 14,
+    "passed": 13
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Você é de\" (3 words) is on screen 0.37 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Você é de",
+        "selector": "#c0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.75,
+          "y": 1298,
+          "width": 306.48,
+          "height": 80
+        },
+        "time": 0.039,
+        "words": 3,
+        "seconds": 0.366,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Rio do Sul\" (3 words) is on screen 0.73 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Rio do Sul",
+        "selector": "#c1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 386.31,
+          "y": 1298,
+          "width": 307.38000000000005,
+          "height": 80
+        },
+        "time": 0.374,
+        "words": 3,
+        "seconds": 0.734,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"aqui no Taboão\" (3 words) is on screen 0.83 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "aqui no Taboão",
+        "selector": "#c3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 301.53,
+          "y": 1298,
+          "width": 476.94000000000005,
+          "height": 80
+        },
+        "time": 2.2,
+        "words": 3,
+        "seconds": 0.835,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"É a Alles Burguer\" (4 words) is on screen 1.04 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "É a Alles Burguer",
+        "selector": "#c4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 275.58,
+          "y": 1298,
+          "width": 528.8300000000002,
+          "height": 80
+        },
+        "time": 3.035,
+        "words": 4,
+        "seconds": 1.037,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Olha o capricho\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Olha o capricho",
+        "selector": "#c5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 295.05,
+          "y": 1298,
+          "width": 489.90000000000003,
+          "height": 80
+        },
+        "time": 4.072,
+        "words": 3,
+        "seconds": 0.866,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"maionese artesanal e\" (3 words) is on screen 0.90 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "maionese artesanal e",
+        "selector": "#c7",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 206.84,
+          "y": 1298,
+          "width": 666.3,
+          "height": 80
+        },
+        "time": 5.57,
+        "words": 3,
+        "seconds": 0.897,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"E o cheddar\" (3 words) is on screen 0.46 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "E o cheddar",
+        "selector": "#c9",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 355.69,
+          "y": 1298,
+          "width": 368.60999999999996,
+          "height": 80
+        },
+        "time": 8.074,
+        "words": 3,
+        "seconds": 0.46,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ainda passa no\" (3 words) is on screen 0.83 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ainda passa no",
+        "selector": "#c10",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 305.48,
+          "y": 1298,
+          "width": 469.02,
+          "height": 80
+        },
+        "time": 8.573,
+        "words": 3,
+        "seconds": 0.827,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Quem nunca pediu\" (3 words) is on screen 0.70 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Quem nunca pediu",
+        "selector": "#c12",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 245.03,
+          "y": 1298,
+          "width": 589.9200000000001,
+          "height": 80
+        },
+        "time": 10.001,
+        "words": 3,
+        "seconds": 0.702,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"já começa com\" (3 words) is on screen 0.50 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "já começa com",
+        "selector": "#c13",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 304.59,
+          "y": 1298,
+          "width": 470.8200000000001,
+          "height": 80
+        },
+        "time": 10.703,
+        "words": 3,
+        "seconds": 0.499,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"QUEM NUNCA PEDIU\" (3 words) is on screen 0.87 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "QUEM NUNCA PEDIU",
+        "selector": "#selo > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 343.19,
+          "y": 1273.33,
+          "width": 393.60999999999996,
+          "height": 39
+        },
+        "time": 11.272,
+        "words": 3,
+        "seconds": 0.866,
+        "floorSeconds": 1.05
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 135
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "c0bc7a4e-e4a5-48b8-a761-9f58dc65192b",
+    "revision": "f6c6de6e-c739-45d0-9f68-31be8d405144",
+    "report": "C:\\Users\\pes1m\\Desktop\\edit-v2\\elementos_do_projeto\\alles-stories\\ugc\\.hyperframes\\artifacts\\checks\\c0bc7a4e-e4a5-48b8-a761-9f58dc65192b.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.8.212",
+    "updateAvailable": false
+  }
+}

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --black: #0b0a09;
+        --yellow: #ffc20e;
+        --white: #ffffff;
+        --font: "Montserrat", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--black); font-family: var(--font); }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .stroke { -webkit-text-stroke: 10px rgba(11,10,9,.82); paint-order: stroke fill; }
+      .glow { filter: drop-shadow(0 8px 24px rgba(0,0,0,.45)); }
+      .scrim-top, .scrim-bot { position: absolute; left: 0; width: 1080px; opacity: 0; }
+      .scrim-top { top: 0; height: 820px; background: linear-gradient(180deg, rgba(11,10,9,.66) 0%, rgba(11,10,9,.32) 55%, rgba(11,10,9,0) 100%); }
+      #bot-scrim { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; z-index: 15;
+                   background: linear-gradient(0deg, rgba(11,10,9,.55) 0%, rgba(11,10,9,.32) 45%, rgba(11,10,9,0) 100%); }
+
+      /* ---------- Abertura ---------- */
+      #hook .kicker { position: absolute; left: 0; width: 1080px; top: 262px; display: flex; justify-content: center; }
+      #hook .kicker span { background: var(--black); color: var(--yellow); font-weight: 800; font-size: 30px; letter-spacing: .2em;
+                           padding: 12px 22px 12px 28px; border-radius: 999px; border: 2px solid var(--yellow); }
+      #hook .bar { position: absolute; left: 0; width: 1080px; top: 350px; display: flex; justify-content: center; }
+      #hook .bar .box { position: relative; padding: 6px 30px 10px; }
+      #hook .bar .fill { position: absolute; inset: 0; background: var(--yellow); border-radius: 14px; transform-origin: 0% 50%; }
+      #hook .bar .txt { position: relative; font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: -0.035em; color: var(--black); display: flex; gap: 26px; }
+      #hook .bar .txt span { display: inline-block; }
+      #hook .sub { position: absolute; left: 0; width: 1080px; top: 512px; text-align: center; font-weight: 900; font-size: 66px; letter-spacing: -0.02em; color: var(--white); }
+      #hook .sub span { display: inline-block; }
+
+      /* ---------- Selo 30% ---------- */
+      #promo .seal { position: absolute; left: 330px; top: 268px; width: 420px; height: 420px; }
+      #promo .seal svg { position: absolute; inset: 0; }
+      #promo .seal .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--black); }
+      #promo .num { font-weight: 900; font-size: 148px; line-height: .9; letter-spacing: -0.05em; }
+      #promo .off { font-weight: 900; font-size: 58px; line-height: 1; letter-spacing: .04em; margin-top: 2px; }
+      #promo .note { position: absolute; left: 0; width: 1080px; top: 712px; text-align: center; font-weight: 900; font-size: 46px; color: var(--white); letter-spacing: -0.01em; }
+
+      /* ---------- Etiquetas de ingrediente ---------- */
+      .tag { position: absolute; left: 80px; top: 1130px; }
+      .tag .idx { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+      .tag .idx b { width: 66px; height: 66px; border-radius: 50%; background: var(--black); border: 3px solid var(--yellow); color: var(--yellow);
+                    font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+      .tag .idx i { display: block; width: 0; height: 4px; background: var(--yellow); border-radius: 2px; }
+      .tag .lbl { position: relative; display: inline-block; padding: 10px 24px 14px; }
+      .tag .lbl .fill { position: absolute; inset: 0; background: var(--yellow); border-radius: 12px; transform-origin: 0% 50%; }
+      .tag .lbl span { position: relative; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -0.025em; color: var(--black); text-transform: uppercase; }
+      .tag .two { margin-top: 14px; font-weight: 800; font-size: 48px; color: var(--white); letter-spacing: -0.01em; text-transform: uppercase; }
+
+      /* ---------- Datas ---------- */
+      #dates .row { position: absolute; left: 0; width: 1080px; top: 300px; display: flex; justify-content: center; gap: 28px; }
+      .day { width: 230px; height: 262px; border-radius: 26px; background: rgba(255,255,255,.96); overflow: hidden;
+             display: flex; flex-direction: column; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.42); }
+      .day .wd { width: 100%; background: var(--black); color: var(--yellow); text-align: center; font-weight: 900; font-size: 34px; letter-spacing: .14em; padding: 14px 0 10px 8px; }
+      .day .dn { font-weight: 900; font-size: 140px; line-height: 1.12; letter-spacing: -0.05em; color: var(--black); }
+      .day .mark { position: absolute; }
+      #dates .mes { position: absolute; left: 0; width: 1080px; top: 596px; text-align: center; font-weight: 900; font-size: 50px; letter-spacing: .3em; color: var(--white); padding-left: .3em; }
+
+      /* ---------- Encerramento ---------- */
+      #endcard .bar { position: absolute; left: 0; width: 1080px; top: 262px; display: flex; justify-content: center; }
+      #endcard .bar .box { position: relative; padding: 6px 24px 10px; }
+      #endcard .bar .fill { position: absolute; inset: 0; background: var(--yellow); border-radius: 12px; transform-origin: 0% 50%; }
+      #endcard .bar .txt { position: relative; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -0.02em; color: var(--black); }
+      #endcard .big { position: absolute; left: 0; width: 1080px; top: 350px; display: flex; justify-content: center; align-items: baseline; gap: 16px; }
+      #endcard .big .n { font-weight: 900; font-size: 150px; line-height: .9; letter-spacing: -0.05em; color: var(--yellow); }
+      #endcard .big .o { font-weight: 900; font-size: 84px; line-height: .9; letter-spacing: -0.02em; color: var(--white); }
+      #endcard .sub { position: absolute; left: 0; width: 1080px; top: 496px; text-align: center; font-weight: 800; font-size: 34px; letter-spacing: .12em; color: var(--white); padding-left: .12em; }
+
+      #cta .pill { position: absolute; left: 0; width: 1080px; top: 1392px; display: flex; justify-content: center; }
+      #cta .pill .p { display: flex; align-items: center; gap: 18px; background: var(--white); border-radius: 999px; padding: 14px 34px 14px 16px;
+                      box-shadow: 0 16px 44px rgba(0,0,0,.45); }
+      #cta .pill .at { width: 66px; height: 66px; border-radius: 50%; background: var(--yellow); display: flex; align-items: center; justify-content: center;
+                       font-weight: 900; font-size: 40px; color: var(--black); }
+      #cta .pill .t { font-weight: 900; font-size: 40px; letter-spacing: -0.01em; color: var(--black); text-transform: uppercase; }
+
+      #sign .row { position: absolute; left: 0; width: 1080px; top: 1392px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+      #sign img { width: 92px; height: 92px; border-radius: 50%; box-shadow: 0 0 0 4px var(--yellow), 0 10px 30px rgba(0,0,0,.5); }
+      #sign .handle { font-weight: 900; font-size: 42px; color: var(--white); letter-spacing: -0.01em; }
+      #sign .when { font-weight: 800; font-size: 28px; color: var(--yellow); letter-spacing: .08em; margin-top: 4px; text-transform: uppercase; }
+
+      /* ---------- Legendas ---------- */
+      .cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 30; pointer-events: none; }
+      .cap p { position: absolute; left: 70px; right: 70px; top: 1160px; text-align: center; font-weight: 900; font-size: 70px;
+               line-height: 1.16; letter-spacing: -0.02em; color: var(--white); text-transform: uppercase; }
+      .cw { position: relative; display: inline-block; margin: 0 6px; }
+      .cw .hl { position: absolute; left: -12px; right: -12px; top: 2px; bottom: -4px; background: var(--yellow); border-radius: 10px; transform-origin: 0% 50%; }
+      .cw .tx { position: relative; -webkit-text-stroke: var(--sk, 10px) rgba(11,10,9,.82); paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main_template_v3" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base_v2.mp4" data-start="0" data-duration="__DURATION__" data-track-index="0" muted playsinline></video>
+      <div id="bot-scrim" class="clip" data-start="0" data-duration="__DURATION__" data-track-index="10"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/narracao_v2.wav" data-start="0.30" data-duration="20.36" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx_whoosh1" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="2.16" data-duration="0.6" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="sfx_hit" class="clip" src="assets/audio/sfx/impacto.mp3" data-start="4.66" data-duration="2.1" data-track-index="13" data-volume="0.24"></audio>
+      <audio id="sfx_pop1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.24" data-duration="0.7" data-track-index="14" data-volume="0.16"></audio>
+      <audio id="sfx_pop2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="9.04" data-duration="0.7" data-track-index="15" data-volume="0.16"></audio>
+      <audio id="sfx_pop3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.64" data-duration="0.7" data-track-index="16" data-volume="0.16"></audio>
+      <audio id="sfx_pop4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.36" data-duration="0.7" data-track-index="17" data-volume="0.16"></audio>
+      <audio id="sfx_whoosh2" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="13.98" data-duration="0.6" data-track-index="18" data-volume="0.22"></audio>
+      <audio id="sfx_hit2" class="clip" src="assets/audio/sfx/impacto.mp3" data-start="16.90" data-duration="2.1" data-track-index="19" data-volume="0.16"></audio>
+
+      <!-- Abertura -->
+      <div id="hook" class="clip layer" data-start="0" data-duration="3.0" data-track-index="1" data-track-kind="graphics">
+        <div class="scrim-top"></div>
+        <div class="kicker"><span>28 · 29 · 30 DE OUTUBRO</span></div>
+        <div class="bar glow"><div class="box"><div class="fill"></div><div class="txt"><span>BLACK</span><span>WEEK</span></div></div></div>
+        <div class="sub stroke"><span>NA TURCO</span></div>
+      </div>
+
+      <!-- Selo 30% -->
+      <div id="promo" class="clip layer" data-start="4.50" data-duration="1.42" data-track-index="1" data-track-kind="graphics">
+        <div class="scrim-top"></div>
+        <div class="seal glow">
+          <svg viewBox="0 0 420 420" aria-hidden="true"><path class="burst" fill="#ffc20e" d="__BURST__" /><circle cx="210" cy="210" r="158" fill="none" stroke="#0b0a09" stroke-width="5" stroke-dasharray="8 12" /></svg>
+          <div class="in"><div class="num"><span id="pctNum">0</span>%</div><div class="off">OFF</div></div>
+        </div>
+        <div class="note stroke">EM TODOS OS HAMBÚRGUERES</div>
+      </div>
+
+      <!-- Ingredientes -->
+      <div id="tag1" class="clip layer" data-start="7.16" data-duration="1.84" data-track-index="2" data-track-kind="graphics">
+        <div class="tag glow"><div class="idx"><b>01</b><i></i></div><div class="lbl"><div class="fill"></div><span>Abacaxi grelhado</span></div><div class="two stroke">passado no mel</div></div>
+      </div>
+      <div id="tag2" class="clip layer" data-start="9.00" data-duration="1.60" data-track-index="2" data-track-kind="graphics">
+        <div class="tag glow"><div class="idx"><b>02</b><i></i></div><div class="lbl"><div class="fill"></div><span>Queijo tostado</span></div><div class="two stroke">na chapa</div></div>
+      </div>
+      <div id="tag3" class="clip layer" data-start="10.60" data-duration="1.72" data-track-index="2" data-track-kind="graphics">
+        <div class="tag glow"><div class="idx"><b>03</b><i></i></div><div class="lbl"><div class="fill"></div><span>Bacon</span></div><div class="two stroke">+ carne com queijo derretido</div></div>
+      </div>
+      <div id="tag4" class="clip layer" data-start="12.32" data-duration="1.18" data-track-index="2" data-track-kind="graphics">
+        <div class="tag glow"><div class="idx"><b>04</b><i></i></div><div class="lbl"><div class="fill"></div><span>Pão selado</span></div><div class="two stroke">na manteiga</div></div>
+      </div>
+
+      <!-- Datas -->
+      <div id="dates" class="clip layer" data-start="14.40" data-duration="2.56" data-track-index="1" data-track-kind="graphics">
+        <div class="scrim-top"></div>
+        <div class="row">
+          <div class="day" id="d28"><div class="wd">QUA</div><div class="dn">28</div></div>
+          <div class="day" id="d29"><div class="wd">QUI</div><div class="dn">29</div></div>
+          <div class="day" id="d30"><div class="wd">SEX</div><div class="dn">30</div></div>
+        </div>
+        <div class="mes stroke">OUTUBRO</div>
+      </div>
+
+      <!-- Encerramento -->
+      <div id="endcard" class="clip layer" data-start="17.00" data-duration="5.1667" data-track-index="3" data-track-kind="graphics">
+        <div class="scrim-top"></div>
+        <div class="bar glow"><div class="box"><div class="fill"></div><div class="txt">BLACK WEEK</div></div></div>
+        <div class="big stroke"><span class="n">30%</span><span class="o">OFF</span></div>
+        <div class="sub stroke">EM TODOS OS HAMBÚRGUERES</div>
+      </div>
+      <div id="cta" class="clip layer" data-start="18.62" data-duration="1.46" data-track-index="4" data-track-kind="graphics">
+        <div class="pill"><div class="p"><div class="at">@</div><div class="t">Marca quem vai com você</div></div></div>
+      </div>
+      <div id="sign" class="clip layer" data-start="20.08" data-duration="2.0867" data-track-index="4" data-track-kind="graphics">
+        <div class="row"><img src="assets/img/logo_turco_perfil.jpg" alt="Turco" />
+          <div><div class="handle stroke">@turco.hamburgueria</div><div class="when">Qua a sex · a partir das 18h</div></div></div>
+      </div>
+
+      <!-- Legendas -->
+<!--CAPTIONS-->
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(".cw .hl", { scaleX: 0 });
+      const scrim = (sel, at, out) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, at);
+        if (out) tl.to(sel, { opacity: 0, duration: 0.2, ease: "power2.in" }, out);
+      };
+      const wipe = (sel, at, d = 0.32) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "expo.out" }, at);
+      const rise = (sel, at, stagger = 0.06) =>
+        tl.fromTo(sel, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "expo.out", stagger }, at);
+      const pop = (sel, at, from = 0.5) =>
+        tl.fromTo(sel, { scale: from, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.9)" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, y: -18, duration: 0.16, ease: "power3.in" }, at);
+
+      // Abertura — kicker, faixa amarela varre e as palavras sobem por dentro dela
+      scrim("#hook .scrim-top", 0, 2.8);
+      pop("#hook .kicker span", 0.04, 0.7);
+      wipe("#hook .bar .fill", 0.14, 0.42);
+      tl.fromTo("#hook .bar .txt span", { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.42, ease: "expo.out", stagger: 0.1 }, 0.26);
+      rise("#hook .sub span", 0.62);
+      out("#hook .kicker, #hook .bar, #hook .sub", 2.82);
+
+      // Selo 30% — gira e assenta, número conta 0 → 30 junto com a fala (30 em 4.76 s)
+      scrim("#promo .scrim-top", 4.5, 5.74);
+      tl.fromTo("#promo .seal", { scale: 0.2, rotation: -120, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 4.52);
+      const counter = { v: 0 };
+      tl.to(counter, { v: 30, duration: 0.3, ease: "power2.out", onUpdate: () => { document.getElementById("pctNum").textContent = Math.round(counter.v); } }, 4.48);
+      rise("#promo .note", 4.86);
+      tl.to("#promo .seal, #promo .note", { opacity: 0, scale: 0.9, duration: 0.16, ease: "power3.in" }, 5.74);
+
+      // Etiquetas numeradas dos ingredientes
+      const tag = (id, t0, t1, two) => {
+        pop(`#${id} .idx b`, t0 + 0.02, 0.4);
+        tl.fromTo(`#${id} .idx i`, { width: 0 }, { width: 120, duration: 0.4, ease: "expo.out" }, t0 + 0.08);
+        wipe(`#${id} .lbl .fill`, t0 + 0.06, 0.34);
+        tl.fromTo(`#${id} .lbl span`, { xPercent: -8, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, t0 + 0.16);
+        tl.fromTo(`#${id} .two`, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, two);
+        tl.to(`#${id} .tag`, { opacity: 0, x: -30, duration: 0.14, ease: "power3.in" }, t1 - 0.15);
+      };
+      tag("tag1", 7.16, 9.00, 8.24);
+      tag("tag2", 9.00, 10.60, 9.62);
+      tag("tag3", 10.60, 12.32, 11.08);
+      tag("tag4", 12.32, 13.50, 12.86);
+
+      // Datas — cada card entra quando o número é falado (28 → 14.74, 29 → 15.54, 30 → 16.18)
+      scrim("#dates .scrim-top", 14.4, 16.82);
+      [["#d28", 14.70], ["#d29", 15.50], ["#d30", 16.14]].forEach(([sel, t]) => {
+        tl.fromTo(sel, { y: -80, rotationX: 70, opacity: 0, transformPerspective: 800 },
+          { y: 0, rotationX: 0, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, t);
+        tl.fromTo(`${sel} .wd`, { backgroundColor: "#ffc20e", color: "#0b0a09" }, { backgroundColor: "#0b0a09", color: "#ffc20e", duration: 0.5 }, t + 0.15);
+      });
+      rise("#dates .mes", 16.5);
+      tl.to("#dates .row, #dates .mes", { opacity: 0, y: -24, duration: 0.16, ease: "power3.in" }, 16.82);
+
+      // Encerramento
+      scrim("#endcard .scrim-top", 17.0);
+      wipe("#endcard .bar .fill", 17.04, 0.4);
+      tl.fromTo("#endcard .bar .txt", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.36, ease: "expo.out" }, 17.16);
+      tl.fromTo("#endcard .big", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 17.24);
+      rise("#endcard .sub", 17.44);
+      pop("#cta .pill .p", 18.62, 0.6);
+      tl.fromTo("#cta .pill .at", { rotation: -90 }, { rotation: 0, duration: 0.5, ease: "back.out(2)" }, 18.66);
+      tl.to("#cta .pill .p", { opacity: 0, y: -16, duration: 0.14, ease: "power3.in" }, 20.0);
+      rise("#sign .row", 20.1);
+
+      // Legendas: palavra entra com pop; a palavra falada ganha a caixa amarela
+//CAPTION_TWEENS
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

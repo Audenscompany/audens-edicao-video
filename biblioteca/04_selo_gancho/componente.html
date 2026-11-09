@@ -1,0 +1,27 @@
+<!--
+  BIBLIOTECA · 04 · Selo de gancho (marca-texto)
+  Aprovado pelo Arthur em 30/10/2026 (Burger House UGC cliente novo v2). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes externas: copie também os arquivos de assets/ para o projeto).
+  2. Copie a estrutura para dentro do bloco (<div class="clip layer" ...>) onde o elemento aparece e troque os textos.
+  3. Chame a função no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  .bib-gancho-row { position: absolute; left: 0; width: 1080px; top: 200px; display: flex; justify-content: center; }
+  .bib-gancho { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 46px; letter-spacing: 0.02em; color: #111;
+                background: var(--bib-gancho-cor, #ffe45c); padding: 14px 30px; border-radius: 16px; transform: rotate(-2deg);
+                box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+</style>
+
+<div class="bib-gancho-row"><div class="bib-gancho">PRA QUEM NUNCA PEDIU</div></div>
+
+<script>
+  // estoura do centro girando e assenta levemente inclinado
+  function bibGanchoEntra(tl, escopo, at, sai) {
+    tl.fromTo(escopo + " .bib-gancho", { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.35, ease: "back.out(2.4)" }, at);
+    if (sai !== undefined) tl.to(escopo + " .bib-gancho", { opacity: 0, y: -20, duration: 0.16, ease: "power2.in" }, sai);
+  }
+  // exemplo: bibGanchoEntra(tl, "#stage", 0.3);
+</script>

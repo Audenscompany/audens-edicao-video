@@ -1,0 +1,43 @@
+# Mídia nunca entra no Git: takes, narrações, músicas e exports ficam no Drive e na máquina de quem edita
+*.mp4
+*.mov
+*.MOV
+*.m4v
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.aac
+*.heic
+*.HEIC
+*.cube
+*.beat
+
+# Pastas de trabalho e saída
+exports/
+renders/
+materiais_brutos/
+takes/
+mezz/
+**/assets/footage/
+**/assets/audio/
+**/alternativas_voz/
+**/frames/
+**/.thumbnails/
+
+# Ferramentas
+node_modules/
+.hyperframes/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+
+# Sistema
+desktop.ini
+Thumbs.db
+.DS_Store

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+      :root {
+        --yellow: #ffc20e;
+        --giant-color: #ffc20e;
+        --white: #ffffff;
+        --black: #0b0a09;
+        --sans: "Inter", sans-serif;
+        --serif: "Instrument Serif", serif;
+        --giant: "Anton", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #base { z-index: 1; }
+      .cut { z-index: 8; }
+
+      /* Palavras gigantes */
+      .giant { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 5; pointer-events: none; }
+      .giant .w { position: absolute; left: 0; width: 1080px; text-align: center; font-family: var(--giant); color: var(--giant-color);
+                  line-height: .86; letter-spacing: -0.005em; text-transform: uppercase;
+                  -webkit-text-stroke: 9px rgba(11,10,9,.92); paint-order: stroke fill;
+                  text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      /* sombra atrás das letras gigantes (fica sob o recorte do burger) */
+      .giant::before { content: ""; position: absolute; left: 0; top: 0; width: 1080px; height: 1000px;
+                       background: linear-gradient(180deg, rgba(11,10,9,.62) 0%, rgba(11,10,9,.38) 55%, rgba(11,10,9,0) 100%); }
+
+      /* Legenda pequena */
+      .cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 30; pointer-events: none; }
+      .cap p { position: absolute; left: 90px; right: 90px; top: 1262px; text-align: center; font-family: var(--sans); font-weight: 600;
+               font-size: 46px; line-height: 1.25; color: var(--white); letter-spacing: -0.01em;
+               text-shadow: 0 2px 10px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.35); }
+      .cw { display: inline-block; margin: 0 7px; }
+      /* datas: número grande em Anton amarelo, com contorno */
+      .cw.dt { font-family: var(--giant); font-size: 124px; line-height: .9; color: var(--yellow); vertical-align: -0.12em;
+               -webkit-text-stroke: 6px rgba(11,10,9,.9); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+      .cw.it { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 60px; letter-spacing: 0; }
+
+      /* Encerramento */
+      #endinfo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 31; pointer-events: none; }
+      #endinfo .kick { position: absolute; left: 0; width: 1080px; top: 236px; text-align: center; font-family: var(--serif); font-style: italic;
+                       font-size: 64px; color: var(--white); text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+      #endinfo .offer { position: absolute; left: 0; width: 1080px; top: 1402px; text-align: center; font-family: var(--sans); font-weight: 700;
+                        font-size: 40px; color: var(--white); text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+      #endinfo .offer b { color: var(--yellow); font-weight: 800; }
+      #endinfo .meta { position: absolute; left: 0; width: 1080px; top: 1462px; text-align: center; font-family: var(--sans); font-weight: 500;
+                       font-size: 32px; color: rgba(255,255,255,.9); text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+      #endinfo .meta i { font-family: var(--serif); font-size: 40px; }
+      #endinfo .handle { position: absolute; left: 0; width: 1080px; top: 1520px; text-align: center; font-family: var(--sans); font-weight: 700;
+                         font-size: 34px; color: var(--white); text-shadow: 0 2px 10px rgba(0,0,0,.55); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.1667" data-width="1080" data-height="1920">
+      <video id="base" class="clip full" src="assets/footage/base_v2.mp4" data-start="0" data-duration="22.1667" data-track-index="0" muted playsinline></video>
+      <video id="cutHook" class="clip full cut" src="assets/matte/hook_cut.webm" data-start="0" data-duration="2.3667" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+      <video id="cutEnd" class="clip full cut" src="assets/matte/end_cut.webm" data-start="16.9667" data-duration="5.1667" data-track-index="1" muted playsinline data-layout-allow-occlusion></video>
+
+      <audio id="vo" class="clip" src="assets/audio/narracao_v2.wav" data-start="0.30" data-duration="20.36" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx_whoosh1" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="2.16" data-duration="0.6" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx_whoosh2" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="13.98" data-duration="0.6" data-track-index="14" data-volume="0.2"></audio>
+      <audio id="sfx_g0_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="0.780" data-duration="0.57" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sfx_g0_hit" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="0.960" data-duration="0.57" data-track-index="21" data-volume="0.28"></audio>
+      <audio id="sfx_g1_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="2.520" data-duration="0.57" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="sfx_g1_hit" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="2.700" data-duration="0.57" data-track-index="23" data-volume="0.28"></audio>
+      <audio id="sfx_g2_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="3.160" data-duration="0.57" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="sfx_g2_hit" class="clip" src="assets/audio/sfx/impacto_grave.mp3" data-start="3.340" data-duration="2.12" data-track-index="25" data-volume="0.34"></audio>
+      <audio id="sfx_g3_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="4.480" data-duration="0.57" data-track-index="26" data-volume="0.3"></audio>
+      <audio id="sfx_g3_hit" class="clip" src="assets/audio/sfx/impacto_grave.mp3" data-start="4.660" data-duration="2.12" data-track-index="27" data-volume="0.34"></audio>
+      <audio id="sfx_g4_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="7.060" data-duration="0.57" data-track-index="28" data-volume="0.3"></audio>
+      <audio id="sfx_g4_hit" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="7.240" data-duration="0.57" data-track-index="29" data-volume="0.28"></audio>
+      <audio id="sfx_g5_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="10.460" data-duration="0.57" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="sfx_g5_hit" class="clip" src="assets/audio/sfx/whoosh.mp3" data-start="10.640" data-duration="0.57" data-track-index="31" data-volume="0.28"></audio>
+      <audio id="sfx_g6_in" class="clip" src="assets/audio/sfx/whoosh_curto.mp3" data-start="18.760" data-duration="0.57" data-track-index="32" data-volume="0.3"></audio>
+      <audio id="sfx_g6_hit" class="clip" src="assets/audio/sfx/impacto_grave.mp3" data-start="18.940" data-duration="2.12" data-track-index="33" data-volume="0.34"></audio>
+      <audio id="sfx_d0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="14.720" data-duration="0.72" data-track-index="40" data-volume="0.3"></audio>
+      <audio id="sfx_d1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.520" data-duration="0.72" data-track-index="41" data-volume="0.3"></audio>
+      <audio id="sfx_d2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="16.160" data-duration="0.72" data-track-index="42" data-volume="0.3"></audio>
+
+      <!-- Palavras gigantes (atrás do burger na abertura e no final) -->
+      <div id="g0" class="clip giant" data-start="0.920" data-duration="1.440" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap style="z-index:9"><div class="w" style="top:250px;font-size:300px">Goiânia</div></div>
+      <div id="g1" class="clip giant" data-start="2.660" data-duration="0.640" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:300px;font-size:206px">Black Week</div></div>
+      <div id="g2" class="clip giant" data-start="3.300" data-duration="1.380" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:300px;font-size:380px">Todos</div></div>
+      <div id="g3" class="clip giant" data-start="4.620" data-duration="1.300" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:280px;font-size:470px">30%</div></div>
+      <div id="g4" class="clip giant" data-start="7.200" data-duration="1.020" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:290px;font-size:272px">Abacaxi</div></div>
+      <div id="g5" class="clip giant" data-start="10.600" data-duration="0.480" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:300px;font-size:380px">Bacon</div></div>
+      <div id="g6" class="clip giant" data-start="18.900" data-duration="3.267" data-track-index="3" data-track-kind="graphics" data-layout-allow-overlap><div class="w" style="top:330px;font-size:440px">Turco</div></div>
+
+      <!-- Encerramento -->
+      <div id="endinfo" class="clip" data-start="17.20" data-duration="4.9667" data-track-index="4" data-track-kind="graphics">
+        <div class="kick">Black Week</div>
+        <div class="offer"><b>30% off</b> em todos os hambúrgueres</div>
+        <div class="meta">28, 29 e 30 de outubro · <i>a partir das 18h</i></div>
+        <div class="handle">@turco.hamburgueria</div>
+      </div>
+
+      <!-- Legendas -->
+      <div id="cap0" class="clip cap" data-start="0.220" data-duration="0.620" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w0">Se</span> <span class="cw" id="w1">você</span> <span class="cw" id="w2">é</span> <span class="cw" id="w3">de</span></p></div>
+      <div id="cap1" class="clip cap" data-start="0.860" data-duration="0.460" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w4">Goiânia,</span></p></div>
+      <div id="cap2" class="clip cap" data-start="1.340" data-duration="0.620" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w5">pra</span> <span class="cw it" id="w6">tudo.</span></p></div>
+      <div id="cap3" class="clip cap" data-start="1.980" data-duration="0.620" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w7">A</span> <span class="cw" id="w8">Turco</span> <span class="cw" id="w9">vai</span> <span class="cw" id="w10">fazer</span></p></div>
+      <div id="cap4" class="clip cap" data-start="2.620" data-duration="0.700" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w11">Black</span> <span class="cw" id="w12">Week</span> <span class="cw" id="w13">e</span> <span class="cw" id="w14">todos</span></p></div>
+      <div id="cap5" class="clip cap" data-start="3.340" data-duration="0.860" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w15">os</span> <span class="cw" id="w16">hambúrgueres</span> <span class="cw" id="w17">vão</span> <span class="cw" id="w18">sair</span></p></div>
+      <div id="cap6" class="clip cap" data-start="4.220" data-duration="1.620" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w19">com</span> <span class="cw" id="w20">30%</span> <span class="cw" id="w21">de</span> <span class="cw" id="w22">desconto.</span></p></div>
+      <div id="cap7" class="clip cap" data-start="5.860" data-duration="0.200" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w23">Todos.</span></p></div>
+      <div id="cap8" class="clip cap" data-start="6.080" data-duration="0.720" data-track-index="5" data-track-kind="captions"><p><span class="cw it" id="w24">Inclusive</span> <span class="cw" id="w25">esse</span> <span class="cw" id="w26">aqui,</span></p></div>
+      <div id="cap9" class="clip cap" data-start="6.820" data-duration="0.280" data-track-index="5" data-track-kind="captions"><p><span class="cw it" id="w27">ó.</span></p></div>
+      <div id="cap10" class="clip cap" data-start="7.120" data-duration="1.360" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w28">Abacaxi</span> <span class="cw" id="w29">grelhado</span> <span class="cw" id="w30">e</span> <span class="cw" id="w31">passado</span></p></div>
+      <div id="cap11" class="clip cap" data-start="8.500" data-duration="0.400" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w32">no</span> <span class="cw it" id="w33">mel,</span></p></div>
+      <div id="cap12" class="clip cap" data-start="8.920" data-duration="1.580" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w34">queijo</span> <span class="cw" id="w35">tostado</span> <span class="cw" id="w36">na</span> <span class="cw" id="w37">chapa,</span></p></div>
+      <div id="cap13" class="clip cap" data-start="10.520" data-duration="0.480" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w38">bacon,</span></p></div>
+      <div id="cap14" class="clip cap" data-start="11.020" data-duration="1.140" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w39">carne</span> <span class="cw" id="w40">com</span> <span class="cw" id="w41">queijo</span> <span class="cw it" id="w42">derretido</span></p></div>
+      <div id="cap15" class="clip cap" data-start="12.180" data-duration="0.600" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w43">e</span> <span class="cw" id="w44">o</span> <span class="cw" id="w45">pão</span> <span class="cw" id="w46">selado</span></p></div>
+      <div id="cap16" class="clip cap" data-start="12.800" data-duration="0.640" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w47">na</span> <span class="cw it" id="w48">manteiga.</span></p></div>
+      <div id="cap17" class="clip cap" data-start="13.460" data-duration="0.930" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w49">Fala</span> <span class="cw it" id="w50">sério.</span></p></div>
+      <div id="cap18" class="clip cap" data-start="14.660" data-duration="2.220" data-track-index="5" data-track-kind="captions"><p><span class="cw dt" id="w54">28,</span> <span class="cw dt" id="w55">29</span> <span class="cw" id="w56">e</span> <span class="cw dt" id="w57">30</span> <span class="cw" id="w58">de</span> <span class="cw" id="w59">outubro.</span></p></div>
+      <div id="cap19" class="clip cap" data-start="16.900" data-duration="0.580" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w60">E</span> <span class="cw" id="w61">a</span> <span class="cw" id="w62">Turco</span> <span class="cw" id="w63">abre</span></p></div>
+      <div id="cap20" class="clip cap" data-start="17.500" data-duration="1.060" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w64">às</span> <span class="cw" id="w65">6</span> <span class="cw" id="w66">da</span> <span class="cw it" id="w67">tarde.</span></p></div>
+      <div id="cap21" class="clip cap" data-start="18.580" data-duration="0.540" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w68">Então</span> <span class="cw" id="w69">já</span> <span class="cw" id="w70">marca</span> <span class="cw" id="w71">a</span></p></div>
+      <div id="cap22" class="clip cap" data-start="19.140" data-duration="0.520" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w72">pessoa</span> <span class="cw" id="w73">que</span> <span class="cw" id="w74">vai</span> <span class="cw" id="w75">na</span></p></div>
+      <div id="cap23" class="clip cap" data-start="19.680" data-duration="1.030" data-track-index="5" data-track-kind="captions"><p><span class="cw" id="w76">Turco</span> <span class="cw" id="w77">com</span> <span class="cw it" id="w78">você.</span></p></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Palavras gigantes: entram grandes e desfocadas e assentam rápido; saem no corte
+      tl.fromTo("#g0 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 0.940);
+      tl.fromTo("#g1 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 2.680);
+      tl.fromTo("#g2 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 3.320);
+      tl.fromTo("#g3 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 4.640);
+      tl.fromTo("#g4 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 7.220);
+      tl.fromTo("#g5 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 10.620);
+      tl.fromTo("#g6 .w", { scale: 1.14, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "expo.out" }, 18.920);
+
+      // Encerramento: informação mínima, sem caixas
+      tl.fromTo("#endinfo .kick", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 17.24);
+      tl.fromTo("#endinfo .offer, #endinfo .meta, #endinfo .handle", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.14 }, 19.30);
+
+      // Legendas: palavra por palavra
+      tl.fromTo("#w0", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.270);
+      tl.fromTo("#w1", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.490);
+      tl.fromTo("#w2", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.710);
+      tl.fromTo("#w3", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.870);
+      tl.to("#cap0 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 0.740);
+      tl.fromTo("#w4", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 0.910);
+      tl.to("#cap1 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.220);
+      tl.fromTo("#w5", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.390);
+      tl.fromTo("#w6", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 1.550);
+      tl.to("#cap2 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.860);
+      tl.fromTo("#w7", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.030);
+      tl.fromTo("#w8", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.110);
+      tl.fromTo("#w9", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.330);
+      tl.fromTo("#w10", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.430);
+      tl.to("#cap3 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 2.500);
+      tl.fromTo("#w11", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.670);
+      tl.fromTo("#w12", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 2.870);
+      tl.fromTo("#w13", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.110);
+      tl.fromTo("#w14", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.290);
+      tl.to("#cap4 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 3.220);
+      tl.fromTo("#w15", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.390);
+      tl.fromTo("#w16", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.550);
+      tl.fromTo("#w17", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 3.910);
+      tl.fromTo("#w18", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.030);
+      tl.to("#cap5 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 4.100);
+      tl.fromTo("#w19", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.270);
+      tl.fromTo("#w20", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 4.430);
+      tl.fromTo("#w21", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.070);
+      tl.fromTo("#w22", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.270);
+      tl.to("#cap6 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.740);
+      tl.fromTo("#w23", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 5.910);
+      tl.to("#cap7 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.960);
+      tl.fromTo("#w24", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.130);
+      tl.fromTo("#w25", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.450);
+      tl.fromTo("#w26", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.670);
+      tl.to("#cap8 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 6.700);
+      tl.fromTo("#w27", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 6.870);
+      tl.to("#cap9 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 7.000);
+      tl.fromTo("#w28", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 7.170);
+      tl.fromTo("#w29", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 7.650);
+      tl.fromTo("#w30", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 8.130);
+      tl.fromTo("#w31", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 8.210);
+      tl.to("#cap10 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.380);
+      tl.fromTo("#w32", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 8.550);
+      tl.fromTo("#w33", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 8.650);
+      tl.to("#cap11 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 8.800);
+      tl.fromTo("#w34", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 8.970);
+      tl.fromTo("#w35", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 9.290);
+      tl.fromTo("#w36", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 9.710);
+      tl.fromTo("#w37", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 9.830);
+      tl.to("#cap12 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 10.400);
+      tl.fromTo("#w38", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 10.570);
+      tl.to("#cap13 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 10.900);
+      tl.fromTo("#w39", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 11.070);
+      tl.fromTo("#w40", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 11.290);
+      tl.fromTo("#w41", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 11.490);
+      tl.fromTo("#w42", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 11.710);
+      tl.to("#cap14 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 12.060);
+      tl.fromTo("#w43", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.230);
+      tl.fromTo("#w44", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.290);
+      tl.fromTo("#w45", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.350);
+      tl.fromTo("#w46", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.510);
+      tl.to("#cap15 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 12.680);
+      tl.fromTo("#w47", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.850);
+      tl.fromTo("#w48", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 12.950);
+      tl.to("#cap16 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 13.340);
+      tl.fromTo("#w49", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 13.510);
+      tl.fromTo("#w50", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 13.630);
+      tl.to("#cap17 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 14.290);
+      tl.fromTo("#w54", { opacity: 0, scale: 1.9, y: -10 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.2)" }, 14.700);
+      tl.fromTo("#w55", { opacity: 0, scale: 1.9, y: -10 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.2)" }, 15.500);
+      tl.fromTo("#w56", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 15.930);
+      tl.fromTo("#w57", { opacity: 0, scale: 1.9, y: -10 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.2)" }, 16.140);
+      tl.fromTo("#w58", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 16.310);
+      tl.fromTo("#w59", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 16.490);
+      tl.to("#cap18 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 16.780);
+      tl.fromTo("#w60", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 16.950);
+      tl.fromTo("#w61", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.010);
+      tl.fromTo("#w62", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.130);
+      tl.fromTo("#w63", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.370);
+      tl.to("#cap19 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 17.380);
+      tl.fromTo("#w64", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.550);
+      tl.fromTo("#w65", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.670);
+      tl.fromTo("#w66", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 17.910);
+      tl.fromTo("#w67", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 18.130);
+      tl.to("#cap20 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 18.460);
+      tl.fromTo("#w68", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 18.630);
+      tl.fromTo("#w69", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 18.710);
+      tl.fromTo("#w70", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 18.870);
+      tl.fromTo("#w71", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.090);
+      tl.to("#cap21 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 19.020);
+      tl.fromTo("#w72", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.190);
+      tl.fromTo("#w73", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.410);
+      tl.fromTo("#w74", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.510);
+      tl.fromTo("#w75", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.610);
+      tl.to("#cap22 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 19.560);
+      tl.fromTo("#w76", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 19.730);
+      tl.fromTo("#w77", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 20.010);
+      tl.fromTo("#w78", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.14, ease: "power3.out" }, 20.150);
+      tl.to("#cap23 p", { opacity: 0, duration: 0.1, ease: "power2.in" }, 20.610);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

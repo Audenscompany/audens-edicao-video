@@ -1,0 +1,42 @@
+# Takes, imagem e cor
+
+## Pegar os takes do Drive
+- **Nunca baixe a pasta inteira** (o disco enche e o cliente pode limitar o que sai do Drive). Se o pedido diz
+  para não baixar, pergunte antes de puxar qualquer coisa.
+- O conector do Google Drive costuma listar só parte dos arquivos. Liste pela própria página da pasta no
+  navegador (os itens têm `data-id`) e escolha pelas miniaturas:
+  `https://drive.google.com/thumbnail?id=ID&sz=w240` (ou `sz=w1080` para ver a cor original em tamanho cheio).
+- Puxe só os escolhidos com o `mezz.sh` do projeto: o ffmpeg lê direto de
+  `https://drive.usercontent.google.com/download?export=download&confirm=t&id=ID` e grava um mezanino 1080x1920.
+  26 takes deram 460 MB em vez de 1,5 GB.
+- Guarde a lista de IDs no projeto (`takes/ids_drive.txt`) e apague os mezaninos depois da aprovação.
+- Pastas por mês ("AGOSTO", "OUTUBRO"…) e pastas de lojas irmãs podem estar misturadas: confira de qual marca é
+  cada lanche (Alles e Doguito dividem a mesma parede).
+
+## Escolher os planos
+- **Claros e com luz uniforme.** Cozinha escura e neon foram reprovados; take que já chega com cor "de filme" do
+  cliente também.
+- **Foco:** confira a nitidez do trecho (variância do Laplaciano por segundo). Um herói desfocado de 6 a 10 s
+  passou na prévia e foi notado pelo Arthur.
+- **Gesto de verdade:** mão da equipe recentralizando o lanche ou alguém segurando sem morder = erro de
+  gravação. Na dúvida, take só do produto.
+- **Fotos contam:** fotos HEIC claras do iPhone viram planos 9:16 com avanço lento de ~7% (`pillow-heif` para ler).
+- Plano de produto com pelo menos ~1,2 s. Junte frases curtas num plano em vez de cortar a cada palavra.
+- Em velocidade normal, confira se o trecho bruto tem duração suficiente (senão o último quadro congela).
+- Plano aberto no fim (o lanche inteiro). Close muito apertado foi reprovado.
+
+## Cor
+- **Nenhum filtro.** Sem LUT, contraste, saturação ou "Aprimorar" do CapCut. "Tire todo o filtro, deixe original."
+- Take HDR do iPhone (HLG, bt2020, `arib-std-b67`) precisa só da conversão técnica para SDR. Use:
+  ```
+  libplacebo=...:tonemapping=spline:gamut_mode=perceptual:colorspace=bt709:color_primaries=bt709:color_trc=bt709
+  ```
+  Medido contra a miniatura do Drive: spline + perceptual errou 10 níveis em média; bt.2390 errou ~30 (mais
+  claro e alaranjado) e foi reprovado.
+- Lote novo: compare um quadro convertido com a miniatura do Drive antes de converter tudo.
+- iPhone 4K costuma vir com rotação -90 (retrato): o ffmpeg aplica sozinho, mas confira.
+
+## Tela
+- 1080x1920, 30 fps, tela cheia. Sem tarja preta (letterbox foi reprovado).
+- Story: deixe os textos entre 270 e 1540 px de altura.
+- YouTube é 16:9 e tem guia próprio: [guia de estilo YouTube](originais/guia_de_estilo_youtube.md).

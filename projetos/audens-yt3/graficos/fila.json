@@ -1,0 +1,177 @@
+[
+ {
+  "id": "g01",
+  "fila": 0.0,
+  "dur": 5,
+  "em": 1.64,
+  "mov": "renders/g01.mov"
+ },
+ {
+  "id": "g02",
+  "fila": 5.5,
+  "dur": 5.5,
+  "em": 29.84,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g03",
+  "fila": 11.5,
+  "dur": 5.5,
+  "em": 51.74,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g04",
+  "fila": 17.5,
+  "dur": 4.5,
+  "em": 78.34,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g05",
+  "fila": 22.5,
+  "dur": 6,
+  "em": 270.14,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g06",
+  "fila": 29.0,
+  "dur": 16,
+  "em": 288.84,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g07",
+  "fila": 45.5,
+  "dur": 4.5,
+  "em": 331.84,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g08",
+  "fila": 50.5,
+  "dur": 13,
+  "em": 532.933,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g09",
+  "fila": 64.0,
+  "dur": 36,
+  "em": 1005.747,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g10",
+  "fila": 100.5,
+  "dur": 6.2,
+  "em": 1066.547,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g11",
+  "fila": 107.2,
+  "dur": 4.5,
+  "em": 1096.083,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g12",
+  "fila": 112.2,
+  "dur": 11,
+  "em": 1116.183,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g13",
+  "fila": 123.7,
+  "dur": 6,
+  "em": 1143.483,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g14",
+  "fila": 130.2,
+  "dur": 28,
+  "em": 1191.883,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g15",
+  "fila": 158.7,
+  "dur": 7,
+  "em": 1228.483,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g16",
+  "fila": 166.2,
+  "dur": 16,
+  "em": 1244.383,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g17",
+  "fila": 182.7,
+  "dur": 33,
+  "em": 1286.053,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g18",
+  "fila": 216.2,
+  "dur": 4.5,
+  "em": 1424.04,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g19",
+  "fila": 221.2,
+  "dur": 13,
+  "em": 1436.94,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g20",
+  "fila": 234.7,
+  "dur": 13,
+  "em": 1750.0,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g21",
+  "fila": 248.2,
+  "dur": 8,
+  "em": 1799.3,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g22",
+  "fila": 256.7,
+  "dur": 4.5,
+  "em": 1828.193,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g23",
+  "fila": 0.0,
+  "dur": 10,
+  "em": 1912.62,
+  "mov": "renders/g23_g25.mov"
+ },
+ {
+  "id": "g24",
+  "fila": 272.2,
+  "dur": 8,
+  "em": 2204.82,
+  "mov": "renders/graficos.mov"
+ },
+ {
+  "id": "g26",
+  "fila": 287.2,
+  "dur": 8,
+  "em": 2263.0,
+  "mov": "renders/graficos.mov"
+ }
+]

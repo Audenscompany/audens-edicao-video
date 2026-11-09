@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); font-weight: 400; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; font-weight: 400; }
+      :root {
+        --ink: #140e0a;
+        --white: #ffffff;
+        --cream: #fff1d6;
+        --mustard: #ffc21a;
+        --ketchup: #e2321f;
+        --display: "Anton", sans-serif;
+        --sans: "Inter", sans-serif;
+        --serif: "Instrument Serif", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; opacity: 0;
+               background: linear-gradient(180deg, rgba(20,14,10,.72) 0%, rgba(20,14,10,.4) 55%, rgba(20,14,10,0) 100%); }
+      .shadow { text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+      .w { display: inline-block; }
+      .center { position: absolute; left: 0; width: 1080px; text-align: center; }
+      /* título "adesivo": mostarda com sombra sólida de ketchup */
+      .sticker { font-family: var(--display); color: var(--mustard); letter-spacing: 0.005em; line-height: 0.95;
+                 text-shadow: 6px 6px 0 var(--ketchup), 0 10px 30px rgba(0,0,0,.45); }
+
+      /* Gancho */
+      #hook .a { top: 280px; font-family: var(--sans); font-weight: 600; font-size: 48px; color: var(--white); }
+      #hook .b { top: 346px; font-size: 168px; white-space: nowrap; }
+      #hook .c { top: 528px; font-family: var(--serif); font-style: italic; font-size: 92px; line-height: 1; color: var(--cream); }
+
+      /* Marca */
+      #brand .a { top: 300px; font-family: var(--sans); font-weight: 600; font-size: 46px; color: var(--white); }
+      #brand .b { top: 360px; font-size: 190px; }
+      #brand .pinrow { position: absolute; left: 0; width: 1080px; top: 578px; display: flex; justify-content: center; }
+      #brand .pin { display: flex; align-items: center; gap: 14px; background: var(--white); border-radius: 999px; padding: 14px 34px 14px 18px;
+                    box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+      #brand .pin .ic { width: 54px; height: 54px; border-radius: 50%; background: var(--ketchup); display: flex; align-items: center; justify-content: center; }
+      #brand .pin span { font-family: var(--sans); font-weight: 700; font-size: 40px; color: var(--ink); }
+
+      /* duas salsichas */
+      #duas .a { top: 280px; font-family: var(--sans); font-weight: 600; font-size: 48px; color: var(--white); }
+      #duas .row { position: absolute; left: 0; width: 1080px; top: 330px; display: flex; justify-content: center; align-items: baseline; gap: 22px; }
+      #duas .n { font-size: 330px; }
+      #duas .t { font-family: var(--serif); font-style: italic; font-size: 110px; line-height: 1; color: var(--cream); }
+
+      /* Lista de ingredientes */
+      #stack .list { position: absolute; left: 70px; top: 250px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+      #stack .pill { display: flex; align-items: center; gap: 16px; background: var(--cream); border-radius: 999px; padding: 12px 34px 12px 14px;
+                     box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+      #stack .pill .ck { width: 52px; height: 52px; border-radius: 50%; background: var(--mustard); display: flex; align-items: center; justify-content: center; }
+      #stack .pill b { font-family: var(--sans); font-weight: 800; font-size: 44px; color: var(--ink); letter-spacing: -0.01em; }
+      #stack .pill small { font-family: var(--sans); font-weight: 500; font-size: 32px; color: #6b5a48; margin-left: 4px; }
+      #stack .pill.last { background: var(--mustard); }
+      #stack .pill.last .ck { background: var(--ketchup); }
+      #stack .croc { font-family: var(--serif); font-style: italic; font-size: 64px; color: var(--cream); margin-left: 18px; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+
+      /* Dogs especiais */
+      #esp .dim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: rgba(20,14,10,.62); opacity: 0; }
+      #esp .card { position: absolute; left: 90px; top: 480px; width: 900px; padding: 50px 60px 54px; border-radius: 44px;
+                   background: rgba(20,14,10,.78); border: 3px solid rgba(255,194,26,.55); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+      #esp .hd { font-family: var(--sans); font-weight: 600; font-size: 40px; color: var(--white); text-align: center; }
+      #esp .ttl { font-family: var(--display); font-size: 96px; color: var(--mustard); text-align: center; line-height: 1; margin-top: 8px; }
+      #esp .it { display: flex; align-items: center; gap: 24px; margin-top: 30px; }
+      #esp .it i { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ketchup); }
+      #esp .it span { font-family: var(--display); font-size: 104px; line-height: 1; color: var(--white); }
+      #esp .more { margin-top: 34px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 64px; color: var(--cream); }
+
+      /* Aberto todo dia */
+      #aberto .stamp { position: absolute; left: 0; width: 1080px; top: 330px; display: flex; justify-content: center; }
+      #aberto .stamp div { font-family: var(--display); font-size: 116px; line-height: 1; color: var(--white); background: var(--ketchup);
+                           padding: 22px 50px 26px; border-radius: 24px; border: 6px solid var(--white); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+
+      /* CTA */
+      #cta .brand { top: 280px; font-size: 170px; }
+      #cta .where { top: 470px; font-family: var(--sans); font-weight: 600; font-size: 40px; color: var(--white); }
+      #cta .hint { top: 960px; font-family: var(--sans); font-weight: 700; font-size: 42px; color: var(--white); text-shadow: 0 2px 6px rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.6); }
+      #cta .btnrow { position: absolute; left: 0; width: 1080px; top: 1024px; display: flex; justify-content: center; }
+      #cta .btn { display: flex; align-items: center; gap: 20px; background: var(--mustard); border-radius: 999px; padding: 26px 58px 26px 34px;
+                  box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+      #cta .btn .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--ketchup); display: flex; align-items: center; justify-content: center; }
+      #cta .btn span { font-family: var(--sans); font-weight: 800; font-size: 52px; color: var(--ink); letter-spacing: -0.01em; }
+      #cta .arrows { position: absolute; left: 0; width: 1080px; top: 1172px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+      #cta .arrows i { display: block; width: 34px; height: 34px; border-right: 6px solid var(--white); border-bottom: 6px solid var(--white); transform: rotate(45deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.04" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="16.04" data-track-index="0" muted playsinline></video>
+
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.30" data-duration="13.490" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx_hit" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="0.840" data-duration="2.12" data-track-index="11" data-volume="0.22"></audio>
+      <audio id="sx_wh1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="2.160" data-duration="0.57" data-track-index="12" data-volume="0.26"></audio>
+      <audio id="sx_brand" class="clip" src="assets/audio/sfx/pop.mp3" data-start="2.500" data-duration="0.72" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sx_pin" class="clip" src="assets/audio/sfx/click.mp3" data-start="3.060" data-duration="0.37" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="sx_duas" class="clip" src="assets/audio/sfx/pop.mp3" data-start="4.040" data-duration="0.72" data-track-index="15" data-volume="0.3"></audio>
+      <audio id="sx_p1" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="5.020" data-duration="0.37" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="sx_p2" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="5.580" data-duration="0.37" data-track-index="17" data-volume="0.3"></audio>
+      <audio id="sx_p3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="7.220" data-duration="0.3" data-track-index="18" data-volume="0.3"></audio>
+      <audio id="sx_p4" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="7.540" data-duration="0.37" data-track-index="19" data-volume="0.3"></audio>
+      <audio id="sx_p5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.260" data-duration="0.37" data-track-index="20" data-volume="0.3"></audio>
+      <audio id="sx_croc" class="clip" src="assets/audio/sfx/click.mp3" data-start="8.900" data-duration="0.37" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sx_wh2" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="9.280" data-duration="0.57" data-track-index="22" data-volume="0.24"></audio>
+      <audio id="sx_e1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.260" data-duration="0.72" data-track-index="23" data-volume="0.26"></audio>
+      <audio id="sx_e2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.880" data-duration="0.72" data-track-index="24" data-volume="0.26"></audio>
+      <audio id="sx_e3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.420" data-duration="0.72" data-track-index="25" data-volume="0.26"></audio>
+      <audio id="sx_stamp" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="11.860" data-duration="1.2" data-track-index="26" data-volume="0.18"></audio>
+      <audio id="sx_btn" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.540" data-duration="0.72" data-track-index="27" data-volume="0.3"></audio>
+      <audio id="sx_press" class="clip" src="assets/audio/sfx/click.mp3" data-start="13.000" data-duration="0.37" data-track-index="28" data-volume="0.34"></audio>
+
+      <!-- Gancho -->
+      <div id="hook" class="clip layer" data-start="0.000" data-duration="2.420" data-track-index="1" data-track-kind="graphics">
+        <div class="scrim"></div>
+        <div class="center a shadow"><span class="w">você</span> <span class="w">é</span> <span class="w">de</span></div>
+        <div class="center b sticker"><span class="w">RIO</span> <span class="w">DO</span> <span class="w">SUL?</span></div>
+        <div class="center c shadow"><span class="w">para tudo</span></div>
+      </div>
+
+      <!-- Marca -->
+      <div id="brand" class="clip layer" data-start="2.320" data-duration="1.160" data-track-index="2" data-track-kind="graphics">
+        <div class="scrim"></div>
+        <div class="center a shadow">é da</div>
+        <div class="center b sticker">DOGUITO</div>
+        <div class="pinrow"><div class="pin">
+          <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></div>
+          <span>Taboão · Rio do Sul</span></div></div>
+      </div>
+
+      <!-- duas salsichas -->
+      <div id="duas" class="clip layer" data-start="3.380" data-duration="1.660" data-track-index="1" data-track-kind="graphics">
+        <div class="scrim"></div>
+        <div class="center a shadow"><span class="w">aqui</span> <span class="w">já</span> <span class="w">começa</span> <span class="w">com</span></div>
+        <div class="row"><span class="n sticker">2</span><span class="t shadow">salsichas</span></div>
+      </div>
+
+      <!-- Ingredientes -->
+      <div id="stack" class="clip layer" data-start="4.880" data-duration="4.640" data-track-index="2" data-track-kind="graphics">
+        <div class="scrim"></div>
+        <div class="list">
+          <div class="pill" id="p1"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>maionese</b></div>
+          <div class="pill" id="p2"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>vinagrete</b><small id="p2s">tomate e cebola roxa</small></div>
+          <div class="pill" id="p3"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>milho</b></div>
+          <div class="pill" id="p4"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>ervilha</b></div>
+          <div style="display:flex;align-items:center"><div class="pill last" id="p5"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#140e0a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>muita batata palha</b></div><span class="croc" id="croc">crocante</span></div>
+        </div>
+      </div>
+
+      <!-- Dogs especiais -->
+      <div id="esp" class="clip layer" data-start="9.420" data-duration="2.500" data-track-index="1" data-track-kind="graphics">
+        <div class="dim"></div>
+        <div class="card">
+          <div class="hd">e ainda tem</div>
+          <div class="ttl">DOG DE</div>
+          <div class="it" id="e1"><i></i><span>ALCATRA</span></div>
+          <div class="it" id="e2"><i></i><span>CORAÇÃO</span></div>
+          <div class="it" id="e3"><i></i><span>BACON</span></div>
+          <div class="more" id="emore">e mais 8 no cardápio</div>
+        </div>
+      </div>
+
+      <!-- Aberto todo dia -->
+      <div id="aberto" class="clip layer" data-start="11.760" data-duration="0.800" data-track-index="2" data-track-kind="graphics">
+        <div class="stamp"><div>ABRE TODO DIA</div></div>
+      </div>
+
+      <!-- CTA -->
+      <div id="cta" class="clip layer" data-start="12.440" data-duration="3.600" data-track-index="3" data-track-kind="graphics">
+        <div class="scrim"></div>
+        <div class="center brand sticker">DOGUITO</div>
+        <div class="center where shadow">Hot Dog &amp; Xis · Taboão, Rio do Sul</div>
+        <div class="center hint">clica e escolhe o teu</div>
+        <div class="btnrow"><div class="btn">
+          <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <span>Ver cardápio</span></div></div>
+        <div class="arrows"><i></i><i></i></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const scrim = (sel, at, out) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, at);
+        if (out) tl.to(sel, { opacity: 0, duration: 0.16, ease: "power2.in" }, out);
+      };
+      // "bounce text": entra pequeno, passa do ponto e assenta
+      const bounce = (sel, at) =>
+        tl.fromTo(sel, { scale: 0.3, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: "back.out(2.4)" }, at);
+      // "slam": entra grande e bate no lugar
+      const slam = (sel, at) =>
+        tl.fromTo(sel, { scale: 1.9, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, at);
+      const glowIn = (sel, at) =>
+        tl.fromTo(sel, { opacity: 0, filter: "blur(24px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, ease: "expo.out" }, at);
+      const leave = (sel, at) => tl.to(sel, { opacity: 0, y: -16, filter: "blur(6px)", duration: 0.14, ease: "power3.in" }, at);
+      gsap.set(".w, .sticker, .pill, .it, .stamp div, .btn", { transformOrigin: "50% 70%" });
+      gsap.set(".pill", { transformOrigin: "0% 50%" });
+
+      // Gancho: "Você é de Rio do Sul? Para tudo e olha esse dog."
+      scrim("#hook .scrim", 0, 2.260);
+      bounce("#hook .a .w:nth-child(1)", 0.270);
+      bounce("#hook .a .w:nth-child(2)", 0.570);
+      bounce("#hook .a .w:nth-child(3)", 0.730);
+      slam("#hook .b .w:nth-child(1)", 0.830);
+      slam("#hook .b .w:nth-child(2)", 0.930);
+      slam("#hook .b .w:nth-child(3)", 1.130);
+      glowIn("#hook .c .w", 1.380);
+      tl.to("#hook .b", { scale: 1.05, duration: 0.9, ease: "sine.inOut" }, 1.420);
+      leave("#hook .a, #hook .b, #hook .c", 2.260);
+
+      // Marca: "É da Doguito, lá no Taboão."
+      scrim("#brand .scrim", 2.320, 3.320);
+      tl.fromTo("#brand .a", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }, 2.360);
+      slam("#brand .b", 2.480);
+      tl.fromTo("#brand .pin", { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2)" }, 2.840);
+      tl.fromTo("#brand .pin .ic", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 3.020);
+      leave("#brand .a, #brand .b, #brand .pin", 3.320);
+
+      // "Aqui já começa com duas salsichas."
+      scrim("#duas .scrim", 3.380, 4.880);
+      bounce("#duas .a .w:nth-child(1)", 3.430);
+      bounce("#duas .a .w:nth-child(2)", 3.530);
+      bounce("#duas .a .w:nth-child(3)", 3.690);
+      bounce("#duas .a .w:nth-child(4)", 3.850);
+      slam("#duas .n", 4.020);
+      tl.fromTo("#duas .t", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.24, ease: "expo.out" }, 4.220);
+      leave("#duas .a, #duas .row", 4.880);
+
+      // Ingredientes: uma etiqueta por palavra
+      scrim("#stack .scrim", 4.880, 9.360);
+      const pill = (sel, at) => tl.fromTo(sel, { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, at);
+      pill("#p1", 5.000);
+      pill("#p2", 5.560);
+      tl.fromTo("#p2s", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 6.100);
+      pill("#p3", 7.200);
+      pill("#p4", 7.520);
+      pill("#p5", 8.040);
+      tl.fromTo("#croc", { opacity: 0, scale: 0.4, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, 8.880);
+      tl.to("#stack .list", { y: -10, duration: 0.25, ease: "power2.out" }, 9.020);
+      leave("#stack .list", 9.360);
+
+      // Dogs especiais
+      tl.fromTo("#esp .dim", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 9.420);
+      tl.fromTo("#esp .card", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 9.420 + 0.02);
+      slam("#e1", 10.240);
+      slam("#e2", 10.860);
+      slam("#e3", 11.400);
+      tl.fromTo("#emore", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 11.650);
+      tl.to("#esp .card, #esp .dim", { opacity: 0, duration: 0.16, ease: "power2.in" }, 11.760);
+
+      // Abre todo dia: carimbo
+      tl.fromTo("#aberto .stamp div", { scale: 2.4, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.24, ease: "power4.out" }, 11.820);
+      tl.to("#aberto .stamp div", { y: -12, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 12.060);
+      leave("#aberto .stamp", 12.400);
+
+      // CTA: marca, botão "clicado" e setas apontando para o botão do anúncio
+      scrim("#cta .scrim", 12.440);
+      slam("#cta .brand", 12.440 + 0.02);
+      tl.fromTo("#cta .where", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 12.440 + 0.2);
+      tl.fromTo("#cta .hint", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 12.520);
+      const btnAt = 12.540;
+      bounce("#cta .btn", btnAt);
+      tl.to("#cta .btn", { scale: 0.92, duration: 0.08, ease: "power2.in" }, btnAt + 0.46);
+      tl.to("#cta .btn", { scale: 1, duration: 0.3, ease: "back.out(3)" }, btnAt + 0.54);
+      tl.fromTo("#cta .arrows i", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", stagger: 0.08 }, btnAt + 0.6);
+      [1.2, 2.0, 2.8].forEach(d => {
+        tl.to("#cta .arrows", { y: 14, duration: 0.25, ease: "power2.out" }, btnAt + d);
+        tl.to("#cta .arrows", { y: 0, duration: 0.25, ease: "power2.in" }, btnAt + d + 0.25);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

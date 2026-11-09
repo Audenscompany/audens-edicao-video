@@ -1,0 +1,29 @@
+<!--
+  BIBLIOTECA · 02 · Selo "som ligado"
+  Aprovado pelo Arthur em 30/10/2026 (Burger House ASMR v4). Ver LEIAME.md.
+
+  Como usar num projeto HyperFrames (1080x1920):
+  1. Copie o <style> para o <head> do template (fontes externas: copie também os arquivos de assets/ para o projeto).
+  2. Copie a estrutura para dentro do bloco (<div class="clip layer" ...>) onde o elemento aparece e troque os textos.
+  3. Chame a função no script, depois de criar o timeline (exemplo no fim deste arquivo).
+-->
+
+<style>
+  .bib-som-row { position: absolute; left: 0; width: 1080px; top: 900px; display: flex; justify-content: center; }
+  .bib-som { display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 22px; border-radius: 999px;
+             background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.35); font-family: "Inter", sans-serif;
+             font-weight: 600; font-size: 36px; letter-spacing: 0.04em; color: #fff; }
+</style>
+
+<div class="bib-som-row"><div class="bib-som">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  som ligado</div></div>
+
+<script>
+  // entra suave (sobe 24 px saindo do desfoque) e some sozinho depois de ~1,8 s
+  function bibSomEntra(tl, escopo, at, sai = at + 1.8) {
+    tl.fromTo(escopo + " .bib-som", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, at);
+    tl.to(escopo + " .bib-som", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, sai);
+  }
+  // exemplo: bibSomEntra(tl, "#stage", 0.3);
+</script>
