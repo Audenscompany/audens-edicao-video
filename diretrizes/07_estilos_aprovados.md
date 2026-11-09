@@ -1,11 +1,11 @@
 # Estilos aprovados (numerados)
 
 Todo estilo aqui foi aprovado pelo Arthur num vídeo real. Para começar uma peça, escolha um número.
-O vídeo de referência de cada estilo está no Drive, com o mesmo número e nome:
-**[🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)**.
+O vídeo de referência de cada estilo está no Drive, com o mesmo número e nome, na pasta
+**[01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH)** (dentro de [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr), que também tem músicas, efeitos e fontes).
 
 **Regras da lista**
-- **Estilo novo aprovado ganha o próximo número** (o próximo é o **17**). O vídeo aprovado sobe para a pasta do Drive
+- **Estilo novo aprovado ganha o próximo número** (o próximo é o **17**). O vídeo aprovado sobe para a pasta 01 do Drive
   com o nome `NN - Nome do estilo - Cliente.mp4`, e o estilo entra aqui com o link do vídeo
   (e em `elementos_do_projeto/estilos.md` na edit-v2). O código de cada estilo está em `projetos/<modelo>/`.
 - Os números não mudam e não são reaproveitados. Se um estilo for aposentado, ele fica marcado como aposentado.

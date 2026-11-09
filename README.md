@@ -4,7 +4,8 @@ Diretrizes, ferramentas e modelos que usamos para editar anúncios de delivery (
 e os vídeos do YouTube. Tudo aqui saiu de peças reais que foram aprovadas ou reprovadas pelo Arthur: cada regra
 tem um motivo.
 
-O repositório **não tem vídeo nem áudio**. Takes, narrações, músicas e exports ficam no Drive do cliente e na
+O repositório **não tem vídeo nem áudio**. Referências de estilo, músicas, efeitos e fontes ficam no
+[Drive da edição](#material-no-drive-vídeo-música-efeitos-fontes); takes, narrações e exports ficam no Drive do cliente e na
 máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB).
 
 ## Por onde começar
@@ -25,8 +26,22 @@ máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB)
 | [`projetos/`](projetos) | O código de cada peça entregue (scripts de montagem, templates HTML, `copy.md`). Servem de modelo. |
 | [`ferramentas/`](ferramentas/README.md) | Scripts avulsos: nota de take de voz, emenda de trechos, cliente do VoiceStudio, exportação deste repositório. |
 | [`fontes/`](fontes) | As fontes livres (licença OFL) do sistema tipográfico. |
-| [`musicas/`](musicas/LEIAME.md) | Regras de licença, catálogo e detector de batida. As faixas em si não vão para o Git. |
+| [`musicas/`](musicas/LEIAME.md) | Regras de licença, catálogo e detector de batida. As faixas ficam no Drive ([02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI)). |
 | [`vozes/`](vozes/catalogo_vozes.md) | Catálogo das vozes clonadas do VoiceStudio (só os IDs e o uso, sem áudio). |
+
+## Material no Drive (vídeo, música, efeitos, fontes)
+
+Tudo na pasta [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) (o `LEIA-ME.txt` de lá explica):
+
+| Pasta do Drive | O que tem |
+|---|---|
+| [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) | Um vídeo aprovado por estilo, com o número da [lista](diretrizes/07_estilos_aprovados.md): `NN - Nome do estilo - Cliente.mp4` |
+| [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI) | Só faixas com licença para anúncio pago, por clima (`energetica`, `leve`, `fundo_narracao`, `fundo_asmr`, `premium`), e o `catalogo.csv` |
+| [03 - EFEITOS SONOROS](https://drive.google.com/drive/folders/1QfcO9qbJTaaFydKuDAH2nycT5xmFx6t5) | Os sons dos vídeos aprovados (pop, whoosh, impact, click, riser, typing…); `whatsapp/` tem os do estilo 12 |
+| [04 - FONTES](https://drive.google.com/drive/folders/1lilolMqytjwovoZvKqx0GeJDhV2eTFqm) | As famílias do sistema tipográfico (OFL), para instalar no computador e usar no CapCut |
+
+Material novo segue a mesma regra: referência de estilo com o próximo número, música só com licença e linha no
+`catalogo.csv`, efeito com o mesmo nome usado nos projetos.
 
 ## Ferramentas que cada editor precisa ter
 

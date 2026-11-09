@@ -22,6 +22,8 @@
 - Pop, clique, digitação, whoosh e impacto discretos nos títulos e figurinhas, em volume baixo (0,16 a 0,35).
   Títulos grandes sem som pareceram vazios.
 - Cada efeito é um `<audio class="clip">` com `data-start` no tempo do elemento.
+- Os arquivos ficam no Drive, em [03 - EFEITOS SONOROS](https://drive.google.com/drive/folders/1QfcO9qbJTaaFydKuDAH2nycT5xmFx6t5). Efeito novo que entrar num vídeo aprovado sobe
+  para lá com o mesmo nome usado no projeto.
 
 ## Música
 - **Anúncio vira mídia paga no Meta: música sem licença é silenciada ou bloqueada pelo Rights Manager.**
@@ -30,6 +32,8 @@
 - O cache de músicas do CapCut só vale dentro do CapCut/TikTok. Usar fora disso é decisão do Arthur, por vídeo,
   e fica registrada no `copy.md`.
 - Alternativa com licença: trilha gerada no ElevenLabs Music (instrumental). Registre no catálogo.
+- As faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), na pasta do clima. Faixa nova: sobe para a pasta
+  do clima **e** ganha linha no `catalogo.csv` (das duas cópias, a do Drive e a do repositório).
 - Escolha por medição: BPM, pulso, grave, e Demucs para conferir que não tem voz cantada (várias faixas têm vocal
   a -20 dB). `musicas/analisar_musica.py` grava as batidas para cortar no tempo; o detector erra o contratempo em
   ~1 de cada 7 faixas, então gere o `--clique` e ouça.

@@ -3,6 +3,9 @@
 Trilhas para usar nas edições dos clientes. Cada faixa fica numa pasta por clima, com a licença registrada no
 `catalogo.csv` e as batidas medidas em `<nome>.batidas.json`, para cortar na batida.
 
+**Para o time:** as faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), nas mesmas pastas de clima.
+Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut (`faixas/` com nome de hash) nunca sobe para o Drive.
+
 ## Regra de licença (ler antes de baixar)
 - **Só entra faixa com licença que cubra anúncio de cliente.** Vídeo de cliente vira anúncio pago no Meta, e o
   sistema de direitos autorais do Meta (Rights Manager) silencia ou bloqueia o vídeo quando reconhece a música.

@@ -6,6 +6,8 @@ YouTube em 16:9). Quem pede é o time de edição; responda em português.
 ## Antes de editar qualquer peça
 Use a skill `editar-video-delivery` (em `.claude/skills/`); para escrever copy, `senior-copywriter-alimenticio`.
 Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/instalar_skills.sh`.
+Vídeos de referência, músicas licenciadas, efeitos sonoros e fontes ficam no Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)
+(01 referências, 02 músicas, 03 efeitos, 04 fontes); o README lista os links de cada pasta.
 
 1. Leia `diretrizes/01_regras_de_ouro.md` e siga `diretrizes/02_fluxo_de_producao.md`.
 2. Abra a ficha do cliente em `clientes/fichas.md` e **o cardápio online do dia**. Nunca invente ingrediente,
@@ -32,4 +34,4 @@ Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/in
 
 ## Quando aprender algo novo
 Se uma peça for reprovada por um motivo que não está nas diretrizes, ou aprovada com uma receita nova, escreva a
-regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
+regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.

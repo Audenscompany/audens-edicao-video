@@ -57,4 +57,4 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 - Mude só o que foi reprovado e mantenha o resto aprovado (emende a frase nova no take bom com
   `ferramentas/emendar_trechos.py`).
 - Registre no `copy.md` o que mudou e por quê. Regra nova que não está em `diretrizes/`: escreva lá, com o motivo.
-- Aprovado: se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
+- Aprovado: se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
