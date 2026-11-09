@@ -12,7 +12,11 @@
 - Tabela de stems com vocals ≈ -75 dB: o take já está limpo. Bass/drums por volta de -20 dB num `.mp4` editado:
   é música, use só a imagem.
 - Iguale o volume de cada plano e use um leito contínuo de chiado baixo para não ter buracos.
-- Exemplo completo: `projetos/burgerhouse-asmr/build_audio.py`.
+- Exemplo completo: `projetos/burgerhouse-asmr/build_audio.py`. Para o ASMR sem voz (sem narração nem música),
+  a receita pronta é a `biblioteca/11_asmr_sem_voz/som_asmr.py`: áudio dos takes lido direto do Drive, passa-alta em
+  90 Hz contra a coifa, chapa -21 a -23 dB, montagem -24 a -26 dB, export em ~-15,7 LUFS.
+- O Whisper alucina "Tchau"/"Obrigado" em cima de chiado e vapor. Antes de cortar, meça o `vocals.wav` do trecho:
+  abaixo de ~-55 dB não tem fala.
 
 ## Efeitos sonoros
 - Pop, clique, digitação, whoosh e impacto discretos nos títulos e figurinhas, em volume baixo (0,16 a 0,35).

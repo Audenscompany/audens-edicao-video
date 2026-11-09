@@ -202,7 +202,7 @@ JS = f"""
 
       // ficha: um item por diferencial, sempre no mesmo lugar
       tl.fromTo("#faixa", {{ opacity: 0, y: -16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }}, {S[2]:.2f});
-      marca(1, {S[2]:.2f}); item("#s1", {S[2]:.2f}, [{t("artesanal", 2) - 0.04:.2f}, {t("120") - 0.04:.2f}], {t("selada") - 0.04:.2f}); sai("#s1", {S[4] - 0.18:.2f});
+      marca(1, {S[2]:.2f}); item("#s1", {S[2]:.2f}, [{t("artesanal", 2) - 0.04:.2f}, {t("cento") - 0.04:.2f}], {t("selada") - 0.04:.2f}); sai("#s1", {S[4] - 0.18:.2f});
       marca(2, {S[4]:.2f}); item("#s2", {S[4]:.2f}, [{t("bacon") - 0.04:.2f}, {t("tostando") - 0.04:.2f}]); sai("#s2", {S[5] - 0.18:.2f});
       marca(3, {S[5]:.2f}); item("#s3", {S[5]:.2f}, [{S[5]:.2f}, {t("derretendo") - 0.04:.2f}]); sai("#s3", {S[6] - 0.18:.2f});
       marca(4, {S[6]:.2f}); item("#s4", {S[6]:.2f}, [{S[6]:.2f}, {t("brioche") - 0.04:.2f}]); sai("#s4", {S[7] - 0.18:.2f});
@@ -211,7 +211,7 @@ JS = f"""
 
       // nome e preço no corte do lanche
       item("#s6", {S[10]:.2f}, [{S[10]:.2f}]);
-      tl.fromTo("#s6 .bib-ficha-grande", {{ opacity: 0, y: 40, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false, transformOrigin: "0 100%" }}, {t("22") - 0.06:.2f});
+      tl.fromTo("#s6 .bib-ficha-grande", {{ opacity: 0, y: 40, scale: 0.9 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)", immediateRender: false, transformOrigin: "0 100%" }}, {t("vinte", 2) - 0.06:.2f});
       sai("#s6", {S[11] - 0.16:.2f}); tl.to("#sombra", {{ opacity: 0.55, duration: 0.2 }}, {S[11] - 0.16:.2f});
 
       // horário (letreiro) e entrega
@@ -232,7 +232,7 @@ JS = f"""
 
 SFX = [("click-soft.mp3", t("montado") + 0.1, 0.2), ("whoosh-short.mp3", S[2] - 0.12, 0.12), ("click-soft.mp3", S[2], 0.26), ("click-soft.mp3", t("selada"), 0.2),
        ("click-soft.mp3", S[4], 0.26), ("click-soft.mp3", S[5], 0.26), ("click-soft.mp3", S[6], 0.26), ("click-soft.mp3", S[7], 0.26),
-       ("whoosh-short.mp3", S[10] - 0.12, 0.12), ("impact-bass-1.mp3", t("22") - 0.06, 0.2), ("pop.mp3", S[11], 0.18), ("pop.mp3", S[12], 0.18),
+       ("whoosh-short.mp3", S[10] - 0.12, 0.12), ("impact-bass-1.mp3", t("vinte", 2) - 0.06, 0.2), ("pop.mp3", S[11], 0.18), ("pop.mp3", S[12], 0.18),
        ("click-soft.mp3", S[13], 0.24)]
 aud = [f'<audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="{VOZ:.3f}" data-track-index="10" data-volume="1"></audio>']
 for i, (a, at, v) in enumerate(SFX):

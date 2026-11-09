@@ -1,0 +1,68 @@
+<!--
+  BIBLIOTECA · 11 · ASMR sem voz (estilo inteiro)
+  Aprovado pelo Arthur em 09/11/2026 (Rubi'n Burguer ASMR v2, exports/rubin/rubin_asmr_v2.mp4). Ver LEIAME.md.
+
+  Camadas, de cima para baixo no tempo:
+  1. "som ligado" no meio da tela (é o selo da biblioteca 02, aqui já embutido) no primeiro plano;
+  2. até 2 sussurros em serifa itálica creme, cada um sobre o plano que ele nomeia;
+  3. fechamento: degradê escuro embaixo + dias/horário (serifa) + linha pequena em Inter + card do Instagram (biblioteca 01).
+  Nada de preço nem nome de lanche (pedido do Arthur na v2). Fontes: Inter (Medium, SemiBold, ExtraBold) e Instrument Serif itálico em assets/.
+-->
+
+<style>
+  .bib-asmr-somB { position: absolute; left: 0; right: 0; bottom: 0; height: 1100px; z-index: 2; opacity: 0;
+                   background: linear-gradient(0deg, rgba(8,6,4,.85) 25%, rgba(8,6,4,0)); }
+  .bib-som-row { position: absolute; left: 0; width: 1080px; top: 900px; display: flex; justify-content: center; z-index: 4; }
+  .bib-som { display: flex; align-items: center; gap: 14px; padding: 14px 30px 14px 22px; border-radius: 999px; opacity: 0;
+             background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.35); font-family: "Inter", sans-serif;
+             font-weight: 600; font-size: 36px; letter-spacing: 0.04em; color: #fff; }
+  .bib-asmr-wh { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; z-index: 4; opacity: 0;
+                 font-family: "Instrument Serif", serif; font-style: italic; font-size: 92px; line-height: 1; color: #f3e6c4;
+                 text-shadow: 0 4px 26px rgba(0,0,0,.75), 0 0 60px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.6); }
+  .bib-asmr-dias { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; z-index: 4; opacity: 0;
+                   font-family: "Instrument Serif", serif; font-style: italic; font-size: 124px; line-height: 1; color: #f3e6c4;
+                   white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+  .bib-asmr-hora { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; z-index: 4; opacity: 0;
+                   font-family: "Inter", sans-serif; font-weight: 600; font-size: 34px; letter-spacing: 0.16em; color: #fff; white-space: nowrap; }
+  .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; z-index: 4; }
+  .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+            background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+  .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+  .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 800; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+  .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+</style>
+
+<div class="bib-asmr-somB"></div>
+<div class="bib-som-row"><div class="bib-som">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  som ligado</div></div>
+<div class="bib-asmr-wh" id="wh1">escuta esse bacon.</div>
+<div class="bib-asmr-wh" id="wh2">agora olha o cheddar.</div>
+<div class="bib-asmr-dias">aberto todos os dias</div>
+<div class="bib-asmr-hora">DAS 18H ÀS 23H20</div>
+<div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/logo.png" alt="" /></div>
+  <div><div class="bib-ig-handle">@rubinburguer</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+
+<script>
+  // "som ligado": entra a 0,15 s e sai 0,3 s antes do primeiro corte
+  function bibAsmrSom(tl, primeiroCorte) {
+    tl.fromTo(".bib-som", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out", immediateRender: false }, 0.15);
+    tl.to(".bib-som", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, primeiroCorte - 0.3);
+  }
+  // sussurro: sai do desfoque devagar (0,7 s) 0,25-0,3 s depois do corte; some 0,12-0,2 s antes do corte em que sai
+  function bibAsmrSussurro(tl, sel, entra, sai) {
+    tl.fromTo(sel, { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: false }, entra);
+    tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, sai);
+  }
+  // fechamento no último plano (lanche pronto girando, ~3,2 s): degradê, dias, horário, card do Instagram
+  function bibAsmrFecho(tl, t) {
+    tl.to(".bib-asmr-somB", { opacity: 1, duration: 0.4 }, t);
+    tl.fromTo(".bib-asmr-dias", { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: false }, t + 0.1);
+    tl.fromTo(".bib-asmr-hora", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t + 0.55);
+    tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, t + 0.9);
+    tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, t + 0.9);
+  }
+  // exemplo (tempos do Rubi'n ASMR v2, cortes em 0 · 2,0 · 3,6 · 5,3 · 6,8 · 8,2 ... 15,9 · 18,3 · 19,8 · fim 23,0):
+  // bibAsmrSom(tl, 2.0); bibAsmrSussurro(tl, "#wh1", 5.55, 8.0); bibAsmrSussurro(tl, "#wh2", 16.2, 18.18); bibAsmrFecho(tl, 19.8);
+</script>

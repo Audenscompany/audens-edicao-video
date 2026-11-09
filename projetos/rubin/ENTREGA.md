@@ -1,6 +1,15 @@
 # Rubi'n Burguer · vídeo inicial de diferenciais (09/11/2026)
 
-Vídeo: exports/rubin/rubin_diferenciais_v2.mp4 (1080x1920, 28,6 s, -14,4 LUFS). Aguardando retorno.
+Vídeo: exports/rubin/rubin_diferenciais_v3.mp4 (1080x1920, 31,4 s, -14,1 LUFS). Aguardando retorno.
+
+## v3 (09/11/2026): voz Isabel, falas coladas, cor original
+- Voz Gabriel reprovada ("parece locutor de rádio"). Arthur escolheu a Isabel (6hkkfs8V3kXPsN2SsF3W) entre 4 femininas; uma geração, [excited].
+  Ele gostou da voz e pediu as falas coladas, estilo Curte BH: comum/colar_junto.py corta todo trecho abaixo de -36 dB por 0,12 s ou mais
+  e deixa 0,05 s (duas passadas, 31,8 → 28,7 s). Prova: a transcrição com o texto como pista bate palavra por palavra antes e depois.
+  Sem pista o Whisper lê "Rubem Brio"/"Fica no link": já estava assim no take aprovado.
+- Cor: os takes eram HLG; a bt.2390 clareava e alaranjava. Refeitos com libplacebo spline + perceptual, comparados com a miniatura do Drive
+  (comparacao_cor.jpg). Sem filtro por cima.
+- Trilha 13,4 dB sob a voz (ALVO -21,5).
 
 ## v2 (09/11/2026): narração refeita
 Arthur pediu voz mais dinâmica, sem a pausa em "na chapa, na hora" e sem o "dôra" do bacon. Texto: "montado na hora direto na chapa", "O bacon tostando do lado"; tag [excited]; **uma** geração só (regra dele). O take saiu mais expressivo (faixa de tom 11,8 contra 9,9 semitons) mas lento (150 ppm), então foi acelerado 1,12x (atempo) e as pausas >0,3 s viraram 0,18 s (comum/colar_rapido.py): 174 ppm. Trilha 12,8 dB sob a voz.

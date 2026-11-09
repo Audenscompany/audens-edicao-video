@@ -24,9 +24,10 @@ Cada elemento tem a própria pasta numerada com:
 | 08 | [Ficha de qualidade](08_ficha_qualidade/LEIAME.md) | Diferenciais como itens numerados (rótulo mono + serifa grande + itálico), faixa no topo que acende por item | 31/10/2026 · Cabral ficha de qualidade v2 |
 | 09 | [Teste do hambúrguer](09_teste_hamburguer/LEIAME.md) | Formato de concorrência: 3 perguntas numa lista que se marca, dor em fundo escuro, flash + placar "3/3" + preço + endereço | 09/11/2026 · Alles Burguer concorrência v2 |
 | 10 | [Edição "fome"](10_edicao_fome/LEIAME.md) | Estilo inteiro de desejo/UGC narrado: corte seco ~1 s com zoom alternado, flash em 3 cortes, legenda Inter palavra a palavra, gigante Anton **amarela**, sensação em serifa creme, um preço | 09/11/2026 · Rubi'n Burguer fome v2 |
+| 11 | [ASMR sem voz](11_asmr_sem_voz/LEIAME.md) | Estilo inteiro sem narração nem música: só o som original da chapa (Demucs sem a voz), montagem do lanche em planos de ~1,5 s com zoom lento, "som ligado", 2 sussurros em serifa creme, fechamento com dias/horário + Instagram (sem preço) | 09/11/2026 · Rubi'n Burguer ASMR v2 |
 
 **Combinações por estilo** (para não misturar linguagens no mesmo vídeo):
-- Editorial / ASMR (calmo): 01, 02.
+- Editorial / ASMR (calmo): 01, 02. ASMR sem voz completo: 11 (já traz o 02 e fecha com o 01).
 - TikTok nativo / UGC leve: 01, 03, 04.
 - UGC agressivo / depoimento: 05 (+ 01 no fechamento).
 - Guia local / cardápio (Anton + mostarda e ketchup): 06, 07 (+ 01 no fechamento).

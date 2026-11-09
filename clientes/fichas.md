@@ -56,7 +56,11 @@ Atualize a ficha depois de cada aprovação.
 - Takes IMG_5482–5510 (montagem do Rubi'n Grill), HDR HLG. Fotos do neon são escuras.
 - Voz: o "Gabriel" do ElevenLabs foi reprovado (locutor). Pedir opções femininas antes de gerar. Conferir
   "Padre Bernardo" em todo take.
-- Peça: diferenciais (biblioteca 08 em laranja #f28a1a), em revisão.
+- Peças (09/11/2026): diferenciais (biblioteca 08 em laranja #f28a1a); "pedido" com preço por item e total
+  **reprovado** ("comercial de supermercado", só fotos); "fome" com a voz Mariana (biblioteca 10); ASMR sem voz
+  **aprovado** (biblioteca 11), fechando com "aberto todos os dias · das 18h às 23h20", sem preço.
+- Os stories antigos da pasta (v02xx) têm texto ou adesivo queimado ("I LOVE" animado): não servem como take.
+- Falas da equipe nos brutos: IMG_5498 0,6 s, IMG_5508 8,6–13,9 s, IMG_5510 0–1 s.
 
 ## Zone Burger · Tijuca, Rio de Janeiro (RJ)
 - Dono e apresentador: Jefferson. Cardápio app.cardapioweb.com/zone_burger.

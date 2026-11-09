@@ -9,7 +9,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MUSICA = os.path.join(HERE, "assets", "audio", "musica_a.mp3")
 VOZ = os.path.join(HERE, "assets", "audio", "narracao.wav")
-ALVO = -23.0   # leito antes de abaixar: fica ~12 dB sob a voz, como nas peças aprovadas
+ALVO = -21.5   # leito antes de abaixar: ~13 dB sob a voz, como nas peças aprovadas
 
 
 def dur(p):
