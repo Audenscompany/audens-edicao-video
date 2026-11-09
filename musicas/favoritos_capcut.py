@@ -7,7 +7,7 @@ Então md5(materialId) -> arquivo do cache, sem depender de duração nem de som
 Para atualizar: no CapCut, adicione (botão +) as favoritas num projeto e rode
     python favoritos_capcut.py "<pasta do projeto em User Data/Projects/com.lveditor.draft>"
 Ele copia os mp3 que faltarem para faixas/, mede o BPM (medir_capcut), move os arquivos no Drive
-(02 - MÚSICAS/CAPCUT: favoritas em "00 - ★ FAVORITOS DO ARTHUR/<tema>/", o resto na pasta do estilo),
+(02 - MÚSICAS/CAPCUT: favoritas em "00 - ★ FAVORITOS/<tema>/", o resto na pasta do estilo),
 refaz favoritas_capcut/ e o capcut_ritmos.csv. Tema e artista vêm de favoritos_titulos.json (pelos prints)."""
 import csv
 import hashlib
@@ -24,7 +24,7 @@ import medir_capcut as mc  # noqa: E402
 CAP = r"C:\Users\pes1m\AppData\Local\CapCut\User Data"
 CACHE = os.path.join(CAP, "Cache", "music")
 DST = "G:/Meu Drive/ANÚNCIOS ASSESSORADOS/🔒AUDENS EDIÇÃO DE VÍDEO/02 - MÚSICAS/CAPCUT"
-FAV = "00 - ★ FAVORITOS DO ARTHUR"
+FAV = "00 - ★ FAVORITOS"
 CSV = os.path.join(AQUI, "capcut_ritmos.csv")
 LOCAL_FAV = os.path.join(AQUI, "favoritas_capcut")
 PASTA = {"funk": "Funk", "pop": "Pop", "eletronica": "Eletrônica", "hip hop e trap": "Hip hop e trap", "lo-fi": "Lo-fi",

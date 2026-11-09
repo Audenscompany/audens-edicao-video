@@ -5,7 +5,7 @@ Trilhas para usar nas edições dos clientes. Cada faixa fica numa pasta por cli
 
 **Para o time:** as faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), nas mesmas pastas de clima.
 Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut está em `02 - MÚSICAS/CAPCUT/`.
-**`00 - ★ FAVORITOS DO ARTHUR`** tem as favoritas dele no CapCut **com o nome real**, por tema (Forró piseiro, Funk,
+**`00 - ★ FAVORITOS`** tem as favoritas dele no CapCut **com o nome real**, por tema (Forró piseiro, Funk,
 Hamburgueria, Pizzaria, Pop, Rock, Samba, Trap): `Título - Artista - BPM - duração - código.mp3`, com ligação exata
 pelo id da música no CapCut. Comece por elas; a mesma pasta está em `favoritas_capcut/`.
 O resto do cache fica numa pasta por estilo musical (Pop, Latino, Alegre, Trap, Eletrônica, Rock, Lo-fi, Forró piseiro,
