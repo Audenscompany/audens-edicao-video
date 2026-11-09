@@ -2,7 +2,9 @@
 Embedding de áudio = média de 3 janelas de 10 s (25 %, 50 % e 75 % da faixa) comparada com uma frase por estilo.
 Roda no ambiente C:/Users/pes1m/.venvs/musica-genero (torch CPU + transformers 4.x). O checkpoint
 laion/larger_clap_music está quebrado (textos saem iguais); use o larger_clap_music_and_speech.
-Antes: python medir_capcut.py (BPM). Uso: <venv>/python -I estilo_capcut.py  -> capcut_generos.json (retoma de onde parou)."""
+Antes: python medir_capcut.py (BPM). Uso: <venv>/python -I estilo_capcut.py  -> capcut_generos.json (retoma de onde parou).
+Precisão: nas 21 favoritas com título conhecido acertou ~6 (piseiro 3 de 5; pizza e hambúrguer quase nunca). Serve para
+separar grosso modo; tema (pizzaria, hamburgueria) só pelo título."""
 import json
 import os
 import subprocess
@@ -32,6 +34,8 @@ ESTILOS = {
     "cinematografico": "cinematic orchestral epic trailer music",
     "calmo e piano": "calm ambient piano music, soft and emotional",
     "alegre (ukulele e assobio)": "happy cheerful commercial music with ukulele, claps and whistling",
+    "forro piseiro": "brazilian piseiro forro dance music with electronic keyboard and accordion",
+    "italiana (pizzaria)": "italian tarantella restaurant music with accordion and mandolin",
 }
 
 

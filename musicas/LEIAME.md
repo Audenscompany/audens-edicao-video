@@ -4,14 +4,17 @@ Trilhas para usar nas edições dos clientes. Cada faixa fica numa pasta por cli
 `catalogo.csv` e as batidas medidas em `<nome>.batidas.json`, para cortar na batida.
 
 **Para o time:** as faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), nas mesmas pastas de clima.
-Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut está em `02 - MÚSICAS/CAPCUT/`, uma pasta por estilo
-musical (Pop, Funk, Latino e reggaeton, Hip hop e trap, Eletrônica, Lo-fi, Rock, Sertanejo, Alegre, Calmo e piano,
-Cinematográfico, Jazz e soul, Acústico, Curtos) com BPM e ritmo no nome (`128 BPM - animada - 2m15s - 3f0d0a.mp3`).
-**`00 - ★ FAVORITOS DO ARTHUR`** tem as 63 que o Arthur favoritou no CapCut (09/11/2026), com o estilo no nome: comece
-por elas. `capcut_ritmos.csv` liga cada nome ao arquivo do cache, com estilo, segundo palpite e se é favorita.
-Estilo e BPM são medidos sem o título (`medir_capcut.py` e `estilo_capcut.py`, modelo CLAP): funk brasileiro às
-vezes cai em Latino ou Pop, e o BPM sai pela metade ou pelo dobro em ~1 de cada 7. A regra de licença abaixo
-continua: em anúncio pago, só com o OK do Arthur para aquela peça.
+Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut está em `02 - MÚSICAS/CAPCUT/`.
+**`00 - ★ FAVORITOS DO ARTHUR`** tem as favoritas dele no CapCut **com o nome real**, por tema (Forró piseiro, Funk,
+Hamburgueria, Pizzaria, Pop, Trap): `Título - Artista - BPM - duração - código.mp3`; "(conferir)" quando havia outro
+arquivo com a mesma duração. Comece por elas; a mesma pasta está em `favoritas_capcut/`.
+O resto do cache fica numa pasta por estilo musical (Pop, Latino, Alegre, Trap, Eletrônica, Rock, Lo-fi, Forró piseiro,
+Funk, Calmo e piano, Cinematográfico, Jazz e soul, Sertanejo, Acústico, Curtos) com BPM e ritmo no nome. Esse estilo é
+medido pelo som (`estilo_capcut.py`, CLAP) e é aproximado: nas 21 favoritas com título acertou ~6. Tema (pizzaria,
+hamburgueria) só pelo título. `capcut_ritmos.csv` liga tudo ao arquivo do cache.
+Favorita nova: anotar título, artista, tema e duração em `favoritos_titulos.json`, dar play nela no CapCut (para cair
+no cache) e rodar `medir_capcut.py` + `casar_favoritos.py`. A regra de licença abaixo continua: em anúncio pago, só
+com o OK do Arthur para aquela peça.
 
 ## Regra de licença (ler antes de baixar)
 - **Só entra faixa com licença que cubra anúncio de cliente.** Vídeo de cliente vira anúncio pago no Meta, e o
