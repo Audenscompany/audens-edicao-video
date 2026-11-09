@@ -49,7 +49,7 @@ A Black Week da Turco usou A + D.
 |---|---|---|
 | 0 a 3 s | **Gancho** | Praça + promessa ou curiosidade numa frase só |
 | 3 a 8 s | **Quem e onde** | Nome da casa + bairro ("fica ali no Setor Oeste") |
-| 8 a 20 s | **Prova concreta** | 3 a 6 itens com detalhe sensorial ou preço ("a partir de 44") |
+| 8 a 20 s | **Prova concreta** | 3 a 6 itens com detalhe sensorial (preço só em peça de oferta, ver seção 5) |
 | 20 a 26 s | **Diferencial** | Ambiente, horário, novidade, o que só tem lá |
 | 26 a 32 s | **Prazo / condição** | Datas, horário, "a partir de", como funciona |
 | últimos 3 s | **CTA social** | Marcar, mandar pra alguém, seguir |
@@ -60,12 +60,12 @@ A Black Week da Turco usou A + D.
 
 1. **Praça + ordem direta:** "Se você é de [cidade], [para tudo / presta atenção]."
 2. **Descoberta:** "Eu não sabia que aqui na cidade tinha [coisa específica]."
-3. **Pergunta de preço:** "Quanto custa [experiência] aqui em [cidade]?"
-4. **Contradição:** "Apesar de [sinal de caro], esse lugar tem preço justo."
+3. **Pergunta de preço** (só em peça de preço): "Quanto custa [experiência] aqui em [cidade]?"
+4. **Contradição** (só em peça de preço): "Apesar de [sinal de caro], esse lugar tem preço justo."
 5. **Desafio:** "Provando o [item] mais barato e o mais caro do [app]."
 6. **Prova social:** "Essa [casa] foi eleita [prêmio real]." (só com prêmio verificável)
 7. **Ninguém sabe:** "Ninguém de [cidade] conhece esse lugar."
-8. **Oferta na cara:** "[Produto] + [produto] por [preço]."
+8. **Oferta na cara** (só com oferta real): "[Produto] + [produto] por [preço]."
 
 O gancho entra também como **título na tela** nos 2 a 3 primeiros segundos.
 
@@ -75,7 +75,13 @@ O gancho entra também como **título na tela** nos 2 a 3 primeiros segundos.
 
 - Fala de amigo que indica, não de locutor de rádio: "fica ali no", "lá também tem", "vale a pena",
   "galera", "trincando", "eu te garanto".
-- **Números concretos** sempre que existirem: preço, quantidade de opções, gramatura, bairro, horário.
+- **Números concretos** sempre que existirem: gramatura, quantidade de opções, bairro, horário, dias abertos.
+- **Preço só quando ele é o argumento** (regra do Arthur, 09/11/2026, depois de "ficou igual comercial de supermercado"):
+  - Peça de desejo, marca, diferenciais ou ASMR: **sem preço**. O fechamento padrão é dias e horário de
+    funcionamento + card do Instagram.
+  - Preço entra só quando a peça é sobre ele: oferta ou promoção real, concorrência ("a partir de"), "a conta"
+    (app x cardápio próprio), pergunta de preço ou desafio mais barato x mais caro.
+  - Mesmo assim, **um preço só**, falado ou mostrado uma vez. Nunca etiqueta de preço em cada item nem lista com total.
 - Repetir o nome da casa 2 ou 3 vezes (início, meio, fim). Ajuda quem entra no meio do vídeo.
 - Enumerar com ritmo: "tem disco de costela, de cupim, de bacon..." (lista rápida, sem "além disso").
 - Nada de travessão, "incrível", "sabor inesquecível", "venha conferir" (regras da skill de copy).
@@ -125,7 +131,7 @@ Use **um** CTA principal. As referências que empilham três (curtir, mandar, se
 **Guia local (30 s)**
 > Se você é de [cidade], anota essa. A [casa] fica ali no [bairro] e o burger que mais sai é o [nome]:
 > [ingrediente concreto], [ingrediente concreto] e [detalhe de preparo]. Tem também [item 2] e [item 3].
-> O combo sai a partir de [preço]. Abre [dias] a partir das [hora]. Manda esse vídeo pra quem vai com você.
+> Abre [dias] a partir das [hora]. Manda esse vídeo pra quem vai com você.
 
 **Oferta com prazo (20 a 25 s)**
 > Se você é de [cidade], para tudo. A [casa] tá com [oferta] em [o que entra]. Todos. Inclusive esse aqui:

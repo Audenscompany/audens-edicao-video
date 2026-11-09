@@ -6,6 +6,9 @@ Estilo completo de edição aprovado pelo Arthur em 09/11/2026 (Rubi'n Burguer, 
 projeto `rubin-fome`). Não é um grafismo solto: é o jeito de cortar, legendar e destacar o vídeo inteiro.
 Serve para anúncio de desejo/UGC narrado em que o preparo do lanche aparece em planos curtos.
 
+**Preço (regra de 09/11/2026):** o bloco de preço (nome + valor) **não entra por padrão**. Peça de desejo fecha
+com dias e horário de funcionamento + card do Instagram; o bloco só volta quando a peça for de oferta ou o preço for o argumento.
+
 **Mudança pedida ao salvar:** as palavras grandes que eram vermelhas (palavra gigante e valor do preço) agora são
 **amarelo vivo `#ffd400`** (`--bib-fome-destaque`). As referências `referencia_*.jpg` ainda mostram o vermelho do
 vídeo original; a `previa.html` já mostra o amarelo.

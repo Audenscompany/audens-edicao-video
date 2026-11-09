@@ -12,38 +12,42 @@ As reprovações que mais se repetiram. Cheque esta lista antes de mandar qualqu
 4. **Nunca cite concorrente pelo nome** (iFood, 99Food, outra loja). Diga "aplicativo" ou desenhe um "lanche comum".
 5. **Pessoa mexendo na comida só se o gesto for de verdade** (morder, servir). Mão da equipe ajeitando o lanche
    é erro de gravação: na dúvida, use um take só do produto.
+6. **Preço só quando ele é o argumento.** Peça de desejo, marca, diferenciais ou ASMR sai sem preço e fecha com
+   dias e horário de funcionamento + card do Instagram. Preço entra em oferta real, concorrência ("a partir de"),
+   "a conta" e desafio de preço, e mesmo assim um só. Etiqueta em cada item e lista com total ficaram "igual
+   comercial de supermercado" (Rubi'n, 09/11/2026).
 
 ## Voz
-6. **Narração contínua, como alguém falando normal.** Sem buracos entre frases, mas sem picotar respiração.
+7. **Narração contínua, como alguém falando normal.** Sem buracos entre frases, mas sem picotar respiração.
    Só encurte silêncio anormal (mais de 0,45 s vira 0,25 s).
-7. **Voz do dia a dia, não de locutor.** Enérgica e natural, cara de criador de conteúdo. Nada de "voz de rádio".
-8. **Gere uma narração por vez.** Se sair errada, corrija o texto e gere outra. Não gere duas para comparar.
-9. **Fuja das palavras que a voz erra.** Catupiry, ketchup, ano por extenso (1997), marcas em inglês. Reescreva
+8. **Voz do dia a dia, não de locutor.** Enérgica e natural, cara de criador de conteúdo. Nada de "voz de rádio".
+9. **Gere uma narração por vez.** Se sair errada, corrija o texto e gere outra. Não gere duas para comparar.
+10. **Fuja das palavras que a voz erra.** Catupiry, ketchup, ano por extenso (1997), marcas em inglês. Reescreva
    em vez de remendar a grafia ("queijo cremoso empanado", "há quase trinta anos").
-10. **Não termine a fala numa palavra átona curta** ("depois me conta."): a voz engole a última sílaba. Feche numa
+11. **Não termine a fala numa palavra átona curta** ("depois me conta."): a voz engole a última sílaba. Feche numa
     tônica ("depois me conta o que achou.").
-11. **A voz "guia local" (47e015f2) é proibida para clientes de BH, Contagem e região.** Ela é de um guia
+12. **A voz "guia local" (47e015f2) é proibida para clientes de BH, Contagem e região.** Ela é de um guia
     conhecido de BH; lá, soaria como ele indicando a loja.
 
 ## Imagem
-12. **Takes claros, luz do dia.** Takes escuros de cozinha e de neon foram reprovados.
-13. **Velocidade normal.** Câmera lenta só em queijo derretendo, e só no ASMR. O ritmo calmo vem da voz e da
+13. **Takes claros, luz do dia.** Takes escuros de cozinha e de neon foram reprovados.
+14. **Velocidade normal.** Câmera lenta só em queijo derretendo, e só no ASMR. O ritmo calmo vem da voz e da
     duração dos planos (1,2 a 3,8 s), não de slow motion.
-14. **Cor original.** Nada de filtro, LUT, contraste ou saturação. Take HDR do iPhone passa só pela conversão
+15. **Cor original.** Nada de filtro, LUT, contraste ou saturação. Take HDR do iPhone passa só pela conversão
     técnica para SDR (ver [takes, imagem e cor](05_takes_imagem_e_cor.md)).
-15. **Tela cheia, sem tarja preta.** E plano aberto no final (o lanche inteiro), não close apertado.
+16. **Tela cheia, sem tarja preta.** E plano aberto no final (o lanche inteiro), não close apertado.
 
 ## Som
-16. **Vídeo narrado não leva o som original dos takes**, nem chiado de chapa baixinho. Só voz, efeitos e música.
+17. **Vídeo narrado não leva o som original dos takes**, nem chiado de chapa baixinho. Só voz, efeitos e música.
     Som de comida é só para peça ASMR.
-17. **Música só com licença** (ou quando o Arthur liberar, por vídeo). Anúncio no Meta com música sem licença é
+18. **Música só com licença** (ou quando o Arthur liberar, por vídeo). Anúncio no Meta com música sem licença é
     silenciado ou bloqueado.
 
 ## Grafismo e entrega
-18. **Antes de criar, procure na [biblioteca](../biblioteca/README.md).** Fechamento padrão: card do Instagram
+19. **Antes de criar, procure na [biblioteca](../biblioteca/README.md).** Fechamento padrão: card do Instagram
     (foto de perfil + @ + "peça no link abaixo"), elemento 01.
-19. **Blocos de texto compactos:** rótulo pequeno espaçado + título forte + itálico logo embaixo, num grupo só.
+20. **Blocos de texto compactos:** rótulo pequeno espaçado + título forte + itálico logo embaixo, num grupo só.
     Palavras espalhadas pela tela parecem amadoras. Contraste sempre legível (texto vermelho sobre carne não passa).
-20. **Confira o arquivo exportado, não a prévia.** O render pode perder elemento que aparecia no preview.
+21. **Confira o arquivo exportado, não a prévia.** O render pode perder elemento que aparecia no preview.
     Veja os quadros, ouça o fim da voz e meça o volume (-14 LUFS).
-21. **Exports em `exports/<cliente>/`, só as duas últimas versões de cada peça.** As antigas vão para a lixeira.
+22. **Exports em `exports/<cliente>/`, só as duas últimas versões de cada peça.** As antigas vão para a lixeira.

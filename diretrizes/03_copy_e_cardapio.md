@@ -10,6 +10,16 @@
   antes de usar o take.
 - Combo ou promoção do cardápio: avise no `copy.md` que precisa ser reconferido antes de subir o anúncio.
 
+## Quando o preço entra
+Regra do Arthur (09/11/2026), depois de reprovar a peça "pedido" da Rubi'n, que tinha preço em cada item e um total
+no fim: "ficou igual comercial de supermercado".
+- **Sem preço por padrão** em peça de desejo, marca, diferenciais ou ASMR. O fechamento é dias e horário de
+  funcionamento + card do Instagram (biblioteca 01; exemplo na biblioteca 11).
+- **Preço só quando ele é o argumento:** oferta ou promoção real, concorrência ("a partir de", biblioteca 09),
+  "a conta" (app x cardápio próprio), gancho de pergunta de preço, desafio mais barato x mais caro.
+- **Um preço só**, falado ou mostrado uma vez. Nunca etiqueta de preço por item, lista de preços ou total.
+- O número concreto da copy vem de outro lugar: gramatura, bairro, horário, quantos dias abre.
+
 ## A copy casa com o vídeo
 - Cada frase da narração tem um plano que mostra **literalmente** aquilo. "Cheddar derretendo" entra no take do
   cheddar derretendo, "bacon crocante" no bacon.

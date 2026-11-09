@@ -15,6 +15,8 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 ## 1. Fatos
 - Abra o **cardápio online de hoje** e anote no `copy.md` cada produto e preço que vai aparecer, com o link e a data.
 - Nunca invente ingrediente, preço ou promoção. Lanche que saiu do cardápio sai também dos takes.
+- **Preço só quando ele é o argumento** (oferta real, concorrência, "a conta", desafio de preço), e um só. Peça de
+  desejo, marca, diferenciais ou ASMR fecha com dias e horário + card do Instagram. Ver `diretrizes/03_copy_e_cardapio.md`.
 
 ## 2. Formato e copy
 - Escolha o estilo em `diretrizes/07_estilos_aprovados.md`, sem repetir um estilo que o cliente já tem, e copie
