@@ -2,6 +2,8 @@
 
 ![referência](referencia_tela.jpg)
 
+**Vídeo de referência:** estilo 03 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1nthGY58ePm2HPz8xE4D-dxvcdT9uTbUH/view).
+
 Anúncio **sem narração, sem voz e sem música**: só o som original da chapa, a montagem inteira do lanche em planos
 de ~1,5 s e texto mínimo. Aprovado pelo Arthur em 09/11/2026 ("gostei muito do estilo"), Rubi'n Burguer,
 `exports/rubin/rubin_asmr_v2.mp4`, projeto `rubin-asmr`. Ele pediu para salvar o estilo.

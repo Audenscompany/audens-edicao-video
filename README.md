@@ -12,7 +12,8 @@ máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB)
 1. Leia [as regras de ouro](diretrizes/01_regras_de_ouro.md): é uma página e evita as reprovações mais comuns.
 2. Siga [o fluxo de produção](diretrizes/02_fluxo_de_producao.md), do briefing à entrega.
 3. Antes de criar qualquer grafismo, abra a [biblioteca de elementos](biblioteca/README.md).
-4. Para escolher o formato, veja [os estilos já aprovados](diretrizes/07_estilos_aprovados.md) e o projeto de cada um.
+4. Para escolher o formato, veja [os estilos numerados](diretrizes/07_estilos_aprovados.md) (01 a 16): cada um tem o projeto
+   modelo e o vídeo de referência na pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr).
 
 ## O que tem em cada pasta
 

@@ -28,4 +28,4 @@ Tudo **no arquivo exportado**, não na prévia do HyperFrames: o render já perd
 - No `copy.md` do projeto: o que mudou na versão, por quê (com a frase do feedback) e o resultado das medições
   (ppm, LUFS, duração).
 - Depois da aprovação: anote "Aprovado em DD/MM/AAAA" no `copy.md`, atualize a [ficha do cliente](../clientes/fichas.md)
-  e, se a peça trouxe uma regra nova, escreva aqui em `diretrizes/`.
+  e, se a peça trouxe uma regra nova, escreva aqui em `diretrizes/`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.

@@ -2,6 +2,8 @@
 
 ![referência](referencia_tela.jpg)
 
+**Vídeo de referência:** estilo 01 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1sBG5A1IBeynQPpZKHSMLC_QBSR-wWCjz/view).
+
 Estilo completo de edição aprovado pelo Arthur em 09/11/2026 (Rubi'n Burguer, `exports/rubin/rubin_fome_v2.mp4`,
 projeto `rubin-fome`). Não é um grafismo solto: é o jeito de cortar, legendar e destacar o vídeo inteiro.
 Serve para anúncio de desejo/UGC narrado em que o preparo do lanche aparece em planos curtos.

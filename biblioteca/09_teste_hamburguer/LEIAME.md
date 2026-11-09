@@ -2,6 +2,8 @@
 
 ![referência](referencia_tela.jpg)
 
+**Vídeo de referência:** estilo 15 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1_kvFYJsUVmWzBxwioK6WVYLAc0IkEs6L/view).
+
 Formato completo de anúncio de **concorrência sem citar ninguém**: o espectador faz um "teste" com três perguntas
 sobre o lanche que ele pede hoje, a lista vai se marcando com o produto da loja, a dor aparece só em texto sobre
 fundo escuro, e a cor volta com flash no nome da loja, com placar "3/3", preço e endereço. Aprovado pelo Arthur

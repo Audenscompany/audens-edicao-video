@@ -2,6 +2,8 @@
 
 ![referência](referencia.jpg)
 
+**Vídeo de referência:** estilo 08 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1cWg_nwphdY8Zz1Qjw4I4LoGPhUcx_TpN/view).
+
 Diferenciais da marca como itens numerados de uma ficha: rótulo mono com número e traço, título grande em serifa
 e complemento em itálico, com uma faixa "FICHA DE QUALIDADE" no topo que acende uma marca por item. Aprovado pelo
 Arthur em 31/10/2026 (Cabral Villa Gourmet, `exports/cabral/cabral_qualidade_ficha_v2.mp4`).

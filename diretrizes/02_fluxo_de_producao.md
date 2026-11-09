@@ -21,8 +21,8 @@ apertar a voz para caber num corte.
 ## 3. Copy
 - Escreva a narração a partir dos fatos do passo 1 e dos takes que você tem. Cada frase precisa de um plano que
   mostre aquilo. Ver [copy e cardápio](03_copy_e_cardapio.md).
-- Escolha o formato: veja os [estilos aprovados](07_estilos_aprovados.md) e não repita o mesmo estilo nas peças
-  de um mesmo cliente.
+- Escolha o formato pelo número nos [estilos aprovados](07_estilos_aprovados.md), assista ao vídeo de referência no
+  Drive e não repita o mesmo estilo nas peças de um mesmo cliente.
 
 ## 4. Narração
 - Escolha a voz (região do cliente!), gere **um** take, transcreva com o Whisper e meça: erros contra o texto,
@@ -59,3 +59,4 @@ ffmpeg -i renders/<peca>_vN.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 
 - Apague os takes baixados para a peça (o cliente costuma limitar o que sai do Drive) e deixe o `mezz.sh` +
   a lista de IDs no projeto para puxar de novo se vier revisão.
 - Se nasceu um grafismo bom, proponha guardar na [biblioteca](../biblioteca/README.md).
+- Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.

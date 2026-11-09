@@ -131,6 +131,12 @@ e `referencias/jeffoeditor_…` ("3 efeitos sonoros que tu não acha"). Tutoriai
 - Riser antes da revelação do burger pronto; "gear" nas montagens rápidas de ingredientes;
   pop/click só nas 3 a 5 palavras mais importantes.
 
+## Estilos numerados
+
+Os estilos de edição aprovados estão numerados (01 a 16, o próximo é 17) em [estilos.md](../07_estilos_aprovados.md), cada um com
+o vídeo de referência no Drive (pasta [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)).
+Vídeo aprovado num estilo novo ganha o próximo número e sobe para essa pasta como `NN - Nome do estilo - Cliente.mp4`.
+
 ## Tipografia
 
 Sistema completo de fontes (5 famílias + apoio, combinações e tamanhos) em

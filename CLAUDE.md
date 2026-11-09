@@ -13,7 +13,8 @@ Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/in
 3. Confira a região do cliente antes de escolher a voz: a voz "guia local" (47e015f2) é proibida em BH, Contagem
    e região.
 4. Procure o grafismo em `biblioteca/` antes de criar um novo; o fechamento padrão é o card do Instagram (01).
-5. Escolha o formato em `diretrizes/07_estilos_aprovados.md` e parta do projeto modelo indicado.
+5. Escolha o estilo pelo número (01, 02…) em `diretrizes/07_estilos_aprovados.md`, assista à referência no Drive
+   e parta do projeto modelo indicado.
 
 ## Regras de trabalho
 - A edição segue a voz: narração pronta e conferida primeiro, cortes e grafismos nos tempos das palavras.
@@ -31,4 +32,4 @@ Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/in
 
 ## Quando aprender algo novo
 Se uma peça for reprovada por um motivo que não está nas diretrizes, ou aprovada com uma receita nova, escreva a
-regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`.
+regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.

@@ -19,7 +19,8 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
   desejo, marca, diferenciais ou ASMR fecha com dias e horário + card do Instagram. Ver `diretrizes/03_copy_e_cardapio.md`.
 
 ## 2. Formato e copy
-- Escolha o estilo em `diretrizes/07_estilos_aprovados.md`, sem repetir um estilo que o cliente já tem, e copie
+- Escolha o estilo pelo número (01, 02…) em `diretrizes/07_estilos_aprovados.md` (cada um tem o vídeo de referência
+  no Drive), sem repetir um estilo que o cliente já tem, e copie
   o projeto modelo indicado para uma pasta nova.
 - Para escrever a copy, use a skill `senior-copywriter-alimenticio` (está neste repositório) e depois aplique
   `diretrizes/03_copy_e_cardapio.md`: cada frase precisa de um take que mostre aquilo, e as palavras que a voz
@@ -56,3 +57,4 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 - Mude só o que foi reprovado e mantenha o resto aprovado (emende a frase nova no take bom com
   `ferramentas/emendar_trechos.py`).
 - Registre no `copy.md` o que mudou e por quê. Regra nova que não está em `diretrizes/`: escreva lá, com o motivo.
+- Aprovado: se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr) com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
