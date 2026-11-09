@@ -4,6 +4,9 @@ Este repositório guarda as diretrizes de edição de vídeo da Audens (anúncio
 YouTube em 16:9). Quem pede é o time de edição; responda em português.
 
 ## Antes de editar qualquer peça
+Use a skill `editar-video-delivery` (em `.claude/skills/`); para escrever copy, `senior-copywriter-alimenticio`.
+Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/instalar_skills.sh`.
+
 1. Leia `diretrizes/01_regras_de_ouro.md` e siga `diretrizes/02_fluxo_de_producao.md`.
 2. Abra a ficha do cliente em `clientes/fichas.md` e **o cardápio online do dia**. Nunca invente ingrediente,
    preço ou promoção; anote fonte e data no `copy.md` do projeto.

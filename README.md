@@ -35,6 +35,18 @@ máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB)
 - **VoiceStudio** (voz local, porta 3900) e/ou **ElevenLabs** para narração. Ver [narração e vozes](diretrizes/04_narracao_e_vozes.md).
 - **Claude Code** é opcional, mas o [`CLAUDE.md`](CLAUDE.md) já ensina as regras do time para ele.
 
+## Skills do Claude Code
+
+| Skill | O que faz | Como chega até você |
+|---|---|---|
+| `editar-video-delivery` | O fluxo do time, do cardápio ao export conferido, apontando para as diretrizes. | Já está em `.claude/skills/`: o Claude Code carrega ao abrir esta pasta. |
+| `senior-copywriter-alimenticio` | Copy de resposta direta para food service, sem cara de IA. Use para escrever a narração. | Já está em `.claude/skills/`. |
+| `hyperframes`, `hyperframes-cli`, `hyperframes-registry` | Como montar, checar e renderizar vídeo no HyperFrames. | `bash ferramentas/instalar_skills.sh` (vem da HeyGen) |
+| `media-use` | Tratamento de footage, efeitos sonoros (pop, whoosh, digitação), mixagem. | Mesmo comando acima. |
+
+Depois de instalar, reinicie o Claude Code. Para pedir um vídeo, basta descrever ("faz um story UGC da
+hamburgueria X"): a skill `editar-video-delivery` entra sozinha.
+
 ## Como os projetos rodam
 
 Cada pasta em `projetos/` é um projeto HyperFrames. Os scripts esperam os takes em `assets/footage/` (ou
