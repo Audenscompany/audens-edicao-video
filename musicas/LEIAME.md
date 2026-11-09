@@ -6,14 +6,15 @@ Trilhas para usar nas edições dos clientes. Cada faixa fica numa pasta por cli
 **Para o time:** as faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), nas mesmas pastas de clima.
 Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut está em `02 - MÚSICAS/CAPCUT/`.
 **`00 - ★ FAVORITOS DO ARTHUR`** tem as favoritas dele no CapCut **com o nome real**, por tema (Forró piseiro, Funk,
-Hamburgueria, Pizzaria, Pop, Trap): `Título - Artista - BPM - duração - código.mp3`; "(conferir)" quando havia outro
-arquivo com a mesma duração. Comece por elas; a mesma pasta está em `favoritas_capcut/`.
+Hamburgueria, Pizzaria, Pop, Rock, Samba, Trap): `Título - Artista - BPM - duração - código.mp3`, com ligação exata
+pelo id da música no CapCut. Comece por elas; a mesma pasta está em `favoritas_capcut/`.
 O resto do cache fica numa pasta por estilo musical (Pop, Latino, Alegre, Trap, Eletrônica, Rock, Lo-fi, Forró piseiro,
 Funk, Calmo e piano, Cinematográfico, Jazz e soul, Sertanejo, Acústico, Curtos) com BPM e ritmo no nome. Esse estilo é
 medido pelo som (`estilo_capcut.py`, CLAP) e é aproximado: nas 21 favoritas com título acertou ~6. Tema (pizzaria,
 hamburgueria) só pelo título. `capcut_ritmos.csv` liga tudo ao arquivo do cache.
-Favorita nova: anotar título, artista, tema e duração em `favoritos_titulos.json`, dar play nela no CapCut (para cair
-no cache) e rodar `medir_capcut.py` + `casar_favoritos.py`. A regra de licença abaixo continua: em anúncio pago, só
+Favorita nova: no CapCut, adicionar com o **+** num projeto (tocar só para ouvir não baixa), anotar artista e tema em
+`favoritos_titulos.json` e rodar `python favoritos_capcut.py "<pasta do projeto>"`. Ele lê o `key_value.json` do projeto
+(id e nome de cada favorita), acha o arquivo pelo md5 do id no `downLoadcfg` do cache e arruma Drive, pasta local e CSV. A regra de licença abaixo continua: em anúncio pago, só
 com o OK do Arthur para aquela peça.
 
 ## Regra de licença (ler antes de baixar)
