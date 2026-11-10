@@ -45,7 +45,7 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 - Para o HyperFrames em si, use as skills `hyperframes`, `hyperframes-cli` e `media-use` (instalação no README).
   Todo elemento visual precisa de `class="clip"` + `data-start` + `data-duration`.
 - `npx --yes hyperframes@0.8.212 check`, `snapshot`, `render -q delivery -f 30`.
-- Narrado sem som original dos takes; música só com licença ou liberação do Arthur (`diretrizes/06_audio_e_musica.md`).
+- Narrado sem som original dos takes; música das favoritas do Drive, escolhida pelo contexto do vídeo (`musicas/GUIA_FAVORITAS.md`); trocar é livre.
 
 ## 6. Export e conferência
 - `loudnorm=I=-14:TP=-1.5:LRA=11` → `exports/<cliente>/<cliente>_<peca>_vN.mp4`.

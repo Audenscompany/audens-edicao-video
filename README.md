@@ -26,7 +26,7 @@ máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB)
 | [`projetos/`](projetos) | O código de cada peça entregue (scripts de montagem, templates HTML, `copy.md`). Servem de modelo. |
 | [`ferramentas/`](ferramentas/README.md) | Scripts avulsos: nota de take de voz, emenda de trechos, cliente do VoiceStudio, exportação deste repositório. |
 | [`fontes/`](fontes) | As fontes livres (licença OFL) do sistema tipográfico. |
-| [`musicas/`](musicas/LEIAME.md) | Regras de licença, catálogo e detector de batida. As faixas ficam no Drive ([02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI)). |
+| [`musicas/`](musicas/LEIAME.md) | Guia das favoritas (qual música em qual vídeo), catálogo e detector de batida. As faixas ficam no Drive ([02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI)). |
 | [`vozes/`](vozes/catalogo_vozes.md) | Catálogo das vozes clonadas do VoiceStudio (só os IDs e o uso, sem áudio). |
 
 ## Material no Drive (vídeo, música, efeitos, fontes)
@@ -36,12 +36,12 @@ Tudo na pasta [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/fol
 | Pasta do Drive | O que tem |
 |---|---|
 | [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) | Um vídeo aprovado por estilo, com o número da [lista](diretrizes/07_estilos_aprovados.md): `NN - Nome do estilo - Cliente.mp4` |
-| [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI) | Faixas com licença para anúncio pago, por clima (`energetica`, `leve`, `fundo_narracao`, `fundo_asmr`, `premium`), e o `catalogo.csv`. Em `CAPCUT/`, o cache do CapCut por estilo musical, com BPM no nome, e `00 - ★ FAVORITOS` com as favoritas dele com nome real, por tema (piseiro, hamburgueria, pizzaria…) (só com o OK do Arthur em anúncio pago) |
+| [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI) | Sem restrição de uso. **Comece por `CAPCUT/00 - ★ FAVORITOS`** (as favoritas do Arthur com nome real, por tema: piseiro, hamburgueria, pizzaria, funk, rock, trap…) e escolha pelo [guia](musicas/GUIA_FAVORITAS.md). O resto do CapCut está por estilo musical com BPM no nome; `fundo_narracao/` tem 2 trilhas do ElevenLabs |
 | [03 - EFEITOS SONOROS](https://drive.google.com/drive/folders/1QfcO9qbJTaaFydKuDAH2nycT5xmFx6t5) | Os sons dos vídeos aprovados (pop, whoosh, impact, click, riser, typing…); `whatsapp/` tem os do estilo 12 |
 | [04 - FONTES](https://drive.google.com/drive/folders/1lilolMqytjwovoZvKqx0GeJDhV2eTFqm) | As famílias do sistema tipográfico (OFL), para instalar no computador e usar no CapCut |
 
-Material novo segue a mesma regra: referência de estilo com o próximo número, música só com licença e linha no
-`catalogo.csv`, efeito com o mesmo nome usado nos projetos.
+Material novo segue a mesma regra: referência de estilo com o próximo número, música nova na pasta do tema e no
+[guia das favoritas](musicas/GUIA_FAVORITAS.md), efeito com o mesmo nome usado nos projetos.
 
 ## Ferramentas que cada editor precisa ter
 

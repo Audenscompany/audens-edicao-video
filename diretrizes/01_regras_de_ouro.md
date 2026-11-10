@@ -40,8 +40,9 @@ As reprovações que mais se repetiram. Cheque esta lista antes de mandar qualqu
 ## Som
 17. **Vídeo narrado não leva o som original dos takes**, nem chiado de chapa baixinho. Só voz, efeitos e música.
     Som de comida é só para peça ASMR.
-18. **Música só com licença** (ou quando o Arthur liberar, por vídeo). Anúncio no Meta com música sem licença é
-    silenciado ou bloqueado.
+18. **Música: comece pelas favoritas do Drive** (`02 - MÚSICAS/CAPCUT/00 - ★ FAVORITOS`), sem restrição de uso, e escolha
+    pelo contexto do vídeo (produto, público, época, narração, ritmo). Pode trocar por qualquer outra, inclusive de
+    fora (Instagram, YouTube…). Ver [guia das favoritas](../musicas/GUIA_FAVORITAS.md).
 
 ## Grafismo e entrega
 19. **Antes de criar, procure na [biblioteca](../biblioteca/README.md).** Fechamento padrão: card do Instagram

@@ -26,16 +26,22 @@
   para lá com o mesmo nome usado no projeto.
 
 ## Música
-- **Anúncio vira mídia paga no Meta: música sem licença é silenciada ou bloqueada pelo Rights Manager.**
-- Sem pedido explícito do Arthur, só música com licença registrada no
-  [`musicas/catalogo.csv`](../musicas/catalogo.csv) (licença, comprovante, `usado_em`).
-- O cache de músicas do CapCut só vale dentro do CapCut/TikTok. Usar fora disso é decisão do Arthur, por vídeo,
-  e fica registrada no `copy.md`. As faixas estão no Drive em [02 - MÚSICAS/CAPCUT](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), uma pasta por estilo
-  musical, com BPM e ritmo no nome; comece por `00 - ★ FAVORITOS` (as que ele favoritou, com nome real e por tema). O estilo
-  das outras é medido pelo som e é aproximado; o BPM também é medido por computador: confira de ouvido, o BPM sai pela metade ou pelo dobro em ~1 de cada 7.
-- Alternativa com licença: trilha gerada no ElevenLabs Music (instrumental). Registre no catálogo.
-- As faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), na pasta do clima. Faixa nova: sobe para a pasta
-  do clima **e** ganha linha no `catalogo.csv` (das duas cópias, a do Drive e a do repositório).
+- **Regra do time (10/11/2026):** use as músicas do Drive ([02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI)), **sem restrição de uso**,
+  **começando por `CAPCUT/00 - ★ FAVORITOS`** (as favoritas do Arthur, com nome real, por tema: Forró piseiro, Funk,
+  Hamburgueria, Pizzaria, Pop, Rock, Samba, Trap).
+- **Flexível:** se outra música casar melhor, troque, inclusive por música de fora (Instagram, YouTube, TikTok,
+  Spotify…). Anote no `copy.md` qual música entrou e de onde veio.
+- **Escolha pelo contexto**, não pela primeira da pasta: todas as favoritas são boas, mas nem toda combina com todo
+  vídeo. Pizza pede Pizzaria e hambúrguer pede Hamburgueria (nunca tarantella em hambúrguer); interior e público
+  popular pedem piseiro ou funk agro; FUNK NATALINO só em dezembro e samba só no carnaval; com narração por cima,
+  instrumental (cantada só sem narração ou nos trechos sem fala); corte de ~1 s pede 120–135 BPM, edição calma 85–100.
+  O **[guia das favoritas](../musicas/GUIA_FAVORITAS.md)** tem a análise por tema, faixa a faixa (BPM, duração, voz)
+  e a sugestão para cada estilo de edição (01 a 16).
+- O resto do cache está em `CAPCUT/<estilo>/`, por estilo musical aproximado (medido pelo som), com BPM no nome;
+  `fundo_narracao/` tem duas trilhas funk-pop instrumentais do ElevenLabs.
+- Música nova que funcionou num vídeo aprovado sobe para o Drive na pasta do tema dela e entra no guia. Pastas
+  vazias não ficam no Drive.
+- Se o Meta silenciar ou bloquear um anúncio por causa da música, troque por outra favorita e reexporte.
 - Escolha por medição: BPM, pulso, grave, e Demucs para conferir que não tem voz cantada (várias faixas têm vocal
   a -20 dB). `musicas/analisar_musica.py` grava as batidas para cortar no tempo; o detector erra o contratempo em
   ~1 de cada 7 faixas, então gere o `--clique` e ouça.

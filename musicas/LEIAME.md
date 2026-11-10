@@ -1,74 +1,56 @@
 # Biblioteca de músicas
 
-Trilhas para usar nas edições dos clientes. Cada faixa fica numa pasta por clima, com a licença registrada no
-`catalogo.csv` e as batidas medidas em `<nome>.batidas.json`, para cortar na batida.
+## Regra do time (10/11/2026)
+- **Use as músicas do Drive** ([02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI)), **sem restrição de uso**.
+- **Prioridade: `CAPCUT/00 - ★ FAVORITOS`**, as favoritas do Arthur com o nome real, por tema (Forró piseiro, Funk,
+  Hamburgueria, Pizzaria, Pop, Rock, Samba, Trap). A mesma pasta está aqui em `favoritas_capcut/`.
+- **Flexível:** se outra música casar melhor com o vídeo, troque, inclusive por música de fora (Instagram, YouTube,
+  TikTok, Spotify…). Anote no `copy.md` do projeto qual música entrou e de onde veio.
+- **A música precisa casar com o vídeo.** Todas as favoritas são boas, mas nem toda combina com todo vídeo: produto
+  (pizza ou hambúrguer), público e região, época, narração por cima (instrumental x cantada), ritmo dos cortes e clima
+  do estilo. Leia o **[guia das favoritas](GUIA_FAVORITAS.md)** antes de escolher: tem a análise por tema, faixa a faixa
+  (BPM, duração, voz) e por estilo de edição (01 a 16).
+- Se o Meta silenciar ou bloquear um anúncio por causa da música, troque por outra favorita e reexporte.
 
-**Para o time:** as faixas liberadas ficam no Drive, em [02 - MÚSICAS](https://drive.google.com/drive/folders/1sVygmoZZi4ZaL3xN-Fn20JpjmBbo59MI), nas mesmas pastas de clima.
-Faixa nova entra lá e no `catalogo.csv`. O cache do CapCut está em `02 - MÚSICAS/CAPCUT/`.
-**`00 - ★ FAVORITOS`** tem as favoritas dele no CapCut **com o nome real**, por tema (Forró piseiro, Funk,
-Hamburgueria, Pizzaria, Pop, Rock, Samba, Trap): `Título - Artista - BPM - duração - código.mp3`, com ligação exata
-pelo id da música no CapCut. Comece por elas; a mesma pasta está em `favoritas_capcut/`.
-O resto do cache fica numa pasta por estilo musical (Pop, Latino, Alegre, Trap, Eletrônica, Rock, Lo-fi, Forró piseiro,
-Funk, Calmo e piano, Cinematográfico, Jazz e soul, Sertanejo, Acústico, Curtos) com BPM e ritmo no nome. Esse estilo é
-medido pelo som (`estilo_capcut.py`, CLAP) e é aproximado: nas 21 favoritas com título acertou ~6. Tema (pizzaria,
-hamburgueria) só pelo título. `capcut_ritmos.csv` liga tudo ao arquivo do cache.
-Favorita nova: no CapCut, adicionar com o **+** num projeto (tocar só para ouvir não baixa), anotar artista e tema em
-`favoritos_titulos.json` e rodar `python favoritos_capcut.py "<pasta do projeto>"`. Ele lê o `key_value.json` do projeto
-(id e nome de cada favorita), acha o arquivo pelo md5 do id no `downLoadcfg` do cache e arruma Drive, pasta local e CSV. A regra de licença abaixo continua: em anúncio pago, só
-com o OK do Arthur para aquela peça.
+## O que tem no Drive (02 - MÚSICAS)
+| Pasta | O que tem |
+|---|---|
+| `CAPCUT/00 - ★ FAVORITOS/<tema>/` | As 30 favoritas: `Título - Artista - BPM - duração - código.mp3` |
+| `CAPCUT/<estilo>/` | O resto do cache do CapCut, sem título, por estilo musical aproximado (medido pelo som com `estilo_capcut.py`; nas favoritas com título acertou ~6 de 21), com `BPM - ritmo - duração - código.mp3`. `Curtos` = efeitos e vinhetas |
+| `fundo_narracao/` | Duas trilhas funk-pop instrumentais geradas no ElevenLabs para a Rubi'n (A e B) |
+| `capcut_ritmos.csv`, `catalogo.csv` | Planilhas: tudo do CapCut ligado ao arquivo do cache; faixas de fora do CapCut |
 
-## Regra de licença (ler antes de baixar)
-- **Só entra faixa com licença que cubra anúncio de cliente.** Vídeo de cliente vira anúncio pago no Meta, e o
-  sistema de direitos autorais do Meta (Rights Manager) silencia ou bloqueia o vídeo quando reconhece a música.
-- **Cache do CapCut não serve.** As músicas em `AppData\Local\CapCut\User Data\Cache\music` são licenciadas só para
-  uso dentro do CapCut e do TikTok. Tirar o arquivo de lá vai contra os termos do CapCut.
-- Música em alta do TikTok, Reels e Spotify também fica de fora, mesmo em trecho curto.
-- Guardar o comprovante: o certificado ou licença da faixa (PDF ou print) vai na pasta da faixa, e o nome dele
-  vai na coluna `comprovante`.
+Pasta nova só quando um estilo novo for usado: a música que entrou num vídeo aprovado sobe para o Drive na pasta do
+tema dela e ganha uma linha no [guia](GUIA_FAVORITAS.md). Pastas vazias não ficam no Drive.
 
-**Onde buscar:**
-
-| Fonte | Custo | Observação |
-|---|---|---|
-| Artlist / Epidemic Sound (plano business) | Pago | Cobre trabalho para cliente e anúncio pago. Melhor opção para assessoria. |
-| Meta Sound Collection | Grátis | Feita para vídeos do Facebook e do Instagram. Conferir os termos para anúncio pago. |
-| YouTube Audio Library | Grátis | Algumas faixas pedem crédito no texto; anotar na coluna `observacoes`. |
-| Pixabay Music | Grátis | Às vezes gera reivindicação de direitos; guardar a página da faixa. |
-| Música gerada por IA (Higgsfield `generate_audio`) | Créditos | Trilha original. Conferir os termos de uso comercial do plano. |
-
-## Pastas por clima
-
-| Pasta | Para quê | Estilo da [biblioteca de elementos](../biblioteca/README.md) |
-|---|---|---|
-| `faixas/energetica/` | Oferta, promoção, UGC agressivo, depoimento | UGC agressivo / depoimento |
-| `faixas/leve/` | TikTok nativo, UGC leve, guia local | TikTok nativo / UGC leve, guia local |
-| `faixas/fundo_narracao/` | Leito sem vocal, por baixo da voz | Qualquer vídeo narrado |
-| `faixas/fundo_asmr/` | Ambiente bem baixo, não compete com o som da comida | Editorial / ASMR |
-| `faixas/premium/` | Jazz, lo-fi, cinematográfico, para marca artesanal | Qualidade / premium |
+**Favorita nova do CapCut:** adicionar com o **+** num projeto (tocar só para ouvir não baixa), anotar artista e tema
+em `favoritos_titulos.json` e rodar `python favoritos_capcut.py "<pasta do projeto>"`. Ele lê o `key_value.json` do
+projeto (id e nome de cada favorita), acha o arquivo pelo md5 do id no `downLoadcfg` do cache e arruma Drive, pasta
+local e CSV.
 
 ## Catálogo (`catalogo.csv`)
 Abre no Excel (separador `;`). O script preenche sozinho `bpm`, `duracao` e `lufs`; o resto é à mão:
 
 | Coluna | O que vai |
 |---|---|
-| `arquivo` | Caminho a partir desta pasta (`faixas/leve/nome.mp3`) |
-| `clima` | Nome da pasta (preenchido ao entrar) |
+| `arquivo` | Caminho a partir desta pasta (`faixas/<tema>/nome.mp3`) |
+| `clima` | Tema ou pasta (preenchido ao entrar) |
 | `titulo`, `artista` | Como está na fonte |
-| `fonte`, `licenca` | Ex.: `Artlist` · `Artlist Social` |
-| `comprovante` | Nome do PDF ou print da licença |
+| `fonte`, `licenca` | De onde veio (CapCut, YouTube, Instagram, ElevenLabs…); licença se houver |
+| `comprovante` | Opcional: link ou print da origem |
 | `tem_voz` | `sim` / `não`. Faixa com vocal não vai por baixo de narração |
 | `usado_em` | Clientes e vídeos onde já entrou, ex.: `Cabral v2 (31/10)`. Evita repetir trilha em concorrentes da mesma cidade |
 | `observacoes` | Crédito exigido, trecho bom, etc. |
 
 ## Como adicionar uma faixa
-1. Baixar da fonte, com licença, e salvar em `faixas/<clima>/`, com nome curto sem espaço
-   (`artista_titulo.mp3`). O comprovante vai junto.
+1. Salvar em `faixas/<tema>/`, com nome curto sem espaço (`artista_titulo.mp3`). Pode vir de qualquer fonte.
 2. Rodar `python analisar_musica.py --clique` nesta pasta. Ele analisa tudo em `faixas/`, cria a linha no catálogo
    e grava `<nome>.batidas.json` e `<nome>.clique.wav`.
 3. Ouvir o `.clique.wav`: o tique tem que cair em cada batida (o mais grave é o 1 do compasso). Se errou:
    - tiques no dobro, na metade ou num ritmo estranho → rodar de novo com `--bpm <o certo>` só nessa faixa;
    - tiques no ritmo certo mas entre as batidas → rodar de novo com `--meio-tempo`.
-4. Preencher título, fonte, licença, comprovante e `tem_voz` no catálogo. Apagar o `.clique.wav`.
+4. Preencher título, fonte e `tem_voz` no catálogo. Apagar o `.clique.wav`.
+5. Subir para o Drive em `02 - MÚSICAS/<tema>/` e acrescentar a faixa no [guia](GUIA_FAVORITAS.md).
 
 ## O `.batidas.json`
 ```jsonc
@@ -84,7 +66,7 @@ Abre no Excel (separador `;`). O script preenche sozinho `bpm`, `duracao` e `luf
 **Cortar na batida** (no `tempos.py` do projeto):
 ```python
 import json
-BAT = json.load(open(r"...\musicas\faixas\energetica\x.batidas.json"))
+BAT = json.load(open(r"...\musicas\faixas\<tema>\x.batidas.json"))
 INICIO = BAT["trecho_mais_forte"][0]        # de onde a música começa a tocar no vídeo
 
 def na_batida(t, grade="batidas"):

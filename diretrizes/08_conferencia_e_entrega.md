@@ -13,7 +13,7 @@ Tudo **no arquivo exportado**, não na prévia do HyperFrames: o render já perd
 - [ ] **Sem congelamento:** diferença entre quadros seguidos nunca zera no meio de um plano.
 - [ ] **Nitidez e luz:** nenhum trecho desfocado ou escuro.
 - [ ] **Volume:** -14 LUFS (`ffmpeg -i export.mp4 -af ebur128 -f null -`).
-- [ ] **Som:** narrado sem som original dos takes; música com licença (ou liberada pelo Arthur, anotado).
+- [ ] **Som:** narrado sem som original dos takes; música combina com o produto, o público e a narração (anotada no `copy.md`).
 - [ ] `npx --yes hyperframes@0.8.212 check` sem erros.
 
 ## Nomes e pastas

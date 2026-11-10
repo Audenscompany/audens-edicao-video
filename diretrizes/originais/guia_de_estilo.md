@@ -135,7 +135,7 @@ e `referencias/jeffoeditor_…` ("3 efeitos sonoros que tu não acha"). Tutoriai
 
 Os estilos de edição aprovados estão numerados (01 a 16, o próximo é 17) em [estilos.md](../07_estilos_aprovados.md), cada um com
 o vídeo de referência no Drive (pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH), dentro de [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr),
-que também guarda músicas licenciadas, efeitos sonoros e fontes).
+que também guarda as músicas (comece pelas favoritas, ver musicas/GUIA_FAVORITAS.md), efeitos sonoros e fontes).
 Vídeo aprovado num estilo novo ganha o próximo número e sobe para a pasta 01 como `NN - Nome do estilo - Cliente.mp4`.
 
 ## Tipografia

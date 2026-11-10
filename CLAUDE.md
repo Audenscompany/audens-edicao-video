@@ -6,7 +6,7 @@ YouTube em 16:9). Quem pede é o time de edição; responda em português.
 ## Antes de editar qualquer peça
 Use a skill `editar-video-delivery` (em `.claude/skills/`); para escrever copy, `senior-copywriter-alimenticio`.
 Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/instalar_skills.sh`.
-Vídeos de referência, músicas licenciadas, efeitos sonoros e fontes ficam no Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)
+Vídeos de referência, músicas (comece pelas favoritas), efeitos sonoros e fontes ficam no Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)
 (01 referências, 02 músicas, 03 efeitos, 04 fontes); o README lista os links de cada pasta.
 
 1. Leia `diretrizes/01_regras_de_ouro.md` e siga `diretrizes/02_fluxo_de_producao.md`.
@@ -25,7 +25,7 @@ Vídeos de referência, músicas licenciadas, efeitos sonoros e fontes ficam no 
 - Takes do Drive: nunca baixar a pasta inteira; usar o `mezz.sh` do projeto. Perguntar antes se o pedido limita
   downloads.
 - Sem filtro de cor. HDR do iPhone só com `libplacebo tonemapping=spline:gamut_mode=perceptual` para bt709.
-- Vídeo narrado sem o som original dos takes. Música só com licença ou com liberação do Arthur por vídeo.
+- Vídeo narrado sem o som original dos takes. Música: favoritas do Drive primeiro, escolhidas pelo contexto (`musicas/GUIA_FAVORITAS.md`); trocar por outra é livre.
 - HyperFrames `0.8.212`: todo elemento visual com `class="clip"`, `data-start` e `data-duration`. Rode
   `check` e `snapshot`, e confira os quadros **do MP4 exportado**.
 - Export com `loudnorm=I=-14:TP=-1.5:LRA=11` em `exports/<cliente>/<cliente>_<peca>_vN.mp4`; guarde só as duas
