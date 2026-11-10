@@ -2,7 +2,10 @@
 
 ![referência](referencia_tela.jpg)
 
-**Vídeo de referência:** estilo 01 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1sBG5A1IBeynQPpZKHSMLC_QBSR-wWCjz/view).
+**Vídeo de referência:** estilo 01 na [lista de estilos](../../estilos.md), [assistir no Drive](https://drive.google.com/file/d/1sBG5A1IBeynQPpZKHSMLC_QBSR-wWCjz/view).
+Desde 10/11/2026 o vídeo de referência é a **promo do Dan's Burger** (`exports/dans/dans_promo_2burgers_v1.mp4`, projeto `dans-promo`),
+escolhida pelo Arthur no lugar da Rubi'n. Atenção: ela é peça de **oferta** (2 burgers por R$ 69,99, gigantes SÓ HOJE / BACON / CHEDDAR,
+bloco "os dois por R$ 69,99"). Em peça de desejo o estilo continua **sem preço**, fechando com dias e horário (modelo `rubin-fome`).
 
 Estilo completo de edição aprovado pelo Arthur em 09/11/2026 (Rubi'n Burguer, `exports/rubin/rubin_fome_v2.mp4`,
 projeto `rubin-fome`). Não é um grafismo solto: é o jeito de cortar, legendar e destacar o vídeo inteiro.
