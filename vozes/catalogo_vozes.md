@@ -1,4 +1,15 @@
-# Catálogo de vozes · VoiceStudio
+# Catálogo de vozes
+
+## ★ Voz padrão · ElevenLabs Mariana (desde 10/11/2026)
+**Mariana - Bright and expressive**, voice_id `tZ2oxQJXfOrGrN7iKnta`, modelo `eleven_v3`, tag `[excited]` no início,
+`generations_count: 1`. Feminina, enérgica e do dia a dia (não é locutora). O Arthur pediu para salvar como padrão
+depois da promo do Dan's Burger ("gostei muito"), já aprovada antes no estilo 01 fome (Rubi'n fome v2).
+- Amostra aprovada: `vozes/amostras/elevenlabs_mariana_dans_promo.mp3` (take cru) e o export `exports/dans/dans_promo_2burgers_v1.mp4`.
+- Usar por padrão em peça narrada com ElevenLabs; outra voz só se o Arthur pedir ou o estilo exigir (ex.: voz masculina, voz do guia local).
+- Colar com `colar_junto.py` em **1 passada** (a 2ª passada fez o Whisper pular metade do take na Rubi'n).
+- Cuidados: ela já cortou a última palavra ("pede o s...") numa geração: conferir o envelope do fim; "Dan's" sai em inglês ("Dance").
+
+# VoiceStudio (vozes clonadas)
 
 Perfis clonados a partir de `referencias/referencias_narracao/` em 28/10/2026.
 Uso autorizado pelos donos das vozes (confirmado por Arthur em 28/10/2026).

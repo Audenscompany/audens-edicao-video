@@ -18,6 +18,8 @@
 - Vozes clonadas e IDs: [catálogo de vozes](../vozes/catalogo_vozes.md). Uso autorizado pelos donos.
 - Peças do mesmo cliente com estilos diferentes podem usar vozes diferentes (ex.: UGC com @guiacapixaba,
   concorrência com @sampadicas, diferenciais com o guia local).
+- **Voz padrão (10/11/2026): ElevenLabs "Mariana - Bright and expressive"** (`tZ2oxQJXfOrGrN7iKnta`, eleven_v3,
+  `[excited]`, 1 geração, colar em 1 passada). Use por padrão; outra voz só quando o Arthur pedir ou a peça exigir.
 - ElevenLabs aprovado: "Will - For VSL" (paulista, eleven_v3) na Mutinga. O "Gabriel — Friendly Brazilian Ad
   Voice" foi reprovado por parecer locutor de rádio.
 
