@@ -21,3 +21,12 @@ Export: `exports/dans/dans_rastreio_v1.mp4` (20,8 s, 1080x1920, -14,7 LUFS, tril
 Arthur gostou da ideia, mas o contorno/fundo cinza claro do cartão brigava com os takes. Agora os elementos ficam direto sobre o vídeo:
 textos brancos com sombra, bolas das etapas escuras translúcidas com borda branca (acesas ficam amarelas), trilho branco translúcido
 com preenchimento amarelo, e um degradê escuro no topo (760 px) para dar contraste. Export: `exports/dans/dans_rastreio_v2.mp4`.
+
+## v3 (11/11/2026): pronúncia do nome
+Arthur: a voz dizia "dens"; o certo é Dan's com A. Só as frases com o nome foram regeradas com a grafia "Dans" (escolhida por ele de ouvido) e emendadas nas pausas (`../dans-pronuncia/emendar_dans.py`); o resto da narração e da edição é o mesmo. Export: `exports/dans/dans_rastreio_v3.mp4`.
+
+## v4 (11/11/2026): "pede no Dans" sem pausa
+Na v3 a primeira frase regerada saiu "pé...de no Dans" (silêncio dentro do "pede", 0,84 s). Regerada de novo (pede 0,46 s, sem pausa) e emendada; o "Dans Burger" do fim é o da v3. Export: `exports/dans/dans_rastreio_v4.mp4`, também a referência 17 no Drive.
+
+## v5 (11/11/2026): "Dans" sem esticar, aprovado
+Na v4 o "Dans" no fim da frase saía esticado ("daaans", 0,5 s). Regerei "...pede no Dans: pedido confirmado..." (nome no meio da frase, ~0,3 s) e usei só o trecho até o "Dans" (`../dans-pronuncia/emendar_rastreio5.py`); o "Pedido confirmado..." é o original. Arthur aprovou a narração antes de remontar. Export: `exports/dans/dans_rastreio_v5.mp4`, também a referência 17 no Drive.
