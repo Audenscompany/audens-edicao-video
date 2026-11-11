@@ -94,6 +94,7 @@ Sugestões de partida: ouça e troque se outra casar melhor.
 | 15 | Teste do hambúrguer | Boom Bap Trap 3 nas perguntas; Rock na virada |
 | 16 | "A conta" | Do tema do cliente: pizzaria (Clima Italia, Tarantella pizza) ou hamburgueria (Rei do Hambúrguer) |
 | 17 | Rastreio do pedido | Hamburgueria instrumental animada (Rei do Hambúrguer, usada no Dan's; BURGER SHACK) |
+| 18 | Qual é o seu time? | Hamburgueria instrumental animada (American Burguer versão 1, usada no Dan's; Rei do Hambúrguer) |
 
 ## Fora das favoritas
 - `CAPCUT/<estilo>/`: o resto do cache, sem título, por estilo musical aproximado e com o BPM no nome.

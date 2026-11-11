@@ -5,7 +5,7 @@ O vídeo de referência de cada estilo está no Drive, com o mesmo número e nom
 **[01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH)** (dentro de [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr), que também tem músicas, efeitos e fontes).
 
 **Regras da lista**
-- **Estilo novo aprovado ganha o próximo número** (o próximo é o **18**). O vídeo aprovado sobe para a pasta 01 do Drive
+- **Estilo novo aprovado ganha o próximo número** (o próximo é o **19**). O vídeo aprovado sobe para a pasta 01 do Drive
   com o nome `NN - Nome do estilo - Cliente.mp4`, e o estilo entra aqui com o link do vídeo
   (e em `elementos_do_projeto/estilos.md` na edit-v2). O código de cada estilo está em `projetos/<modelo>/`.
 - Os números não mudam e não são reaproveitados. Se um estilo for aposentado, ele fica marcado como aposentado.
@@ -32,6 +32,7 @@ O vídeo de referência de cada estilo está no Drive, com o mesmo número e nom
 | **15** | **Teste do hambúrguer** | 3 perguntas numa lista que marca check, dor em texto sobre fundo escuro, flash no nome da loja, placar "3/3", preço "a partir de", endereço | Concorrência sem citar ninguém | Sim (um, "a partir de") | `alles-stories/conc` · [bib. 09](../biblioteca/09_teste_hamburguer/LEIAME.md) | [▶ 15](https://drive.google.com/file/d/1_kvFYJsUVmWzBxwioK6WVYLAc0IkEs6L/view) |
 | **16** | **"A conta"** | Cupom imprimindo o preço no aplicativo contra o preço no cardápio próprio do mesmo pedido; nunca diz iFood/99Food, só "aplicativo" | Loja que perde venda para o app | Sim (é o argumento) | `mutinga` | [▶ 16](https://drive.google.com/file/d/1ee-HLINniCf2suoX1tTghUCiPCe_IA55/view) |
 | **17** | **Rastreio do pedido** | POV de quem pede: rastreador de pedido no topo, sem fundo (textos brancos com sombra, degradê escuro), acende uma etapa por vez no tempo da fala (Confirmado, Na brasa, Montando, A caminho, Entregue) enquanto o vídeo mostra aquela etapa; bola acesa na cor do logo, barra avançando, frase de status trocando, "ping" por etapa e notificação no "Entregue". Legenda Inter branca | Delivery, mostrar o processo (feito na hora, na brasa) | Não (sem preço, sem tempo de entrega e sem nº de pedido inventados; fecha com dias e horário) | `dans-rastreio` | [▶ 17](https://drive.google.com/file/d/1fBEv_5aoOFXMbid9Yx9PqtYDyC7ID9Cp/view) |
+| **18** | **Qual é o seu time?** | Enquete de "times": grade 2x2 com quatro lanches do cardápio (quadrados a 0,5x, selo amarelo do time + nome). Quando a voz chama o time, o quadrado ganha borda amarela e os outros escurecem, depois abre em tela cheia com selo + nome em Anton no topo e ingredientes na legenda Inter; fecha com a grade inteira, "COMENTA O SEU TIME", dias e horário e card do Instagram | Mostrar variedade do cardápio e puxar comentário | Não (fecha com dias e horário) | `dans-time` | [▶ 18](https://drive.google.com/file/d/1GMuyHXA2OMeGVd1067P4Uw1KJjdQgXwj/view) |
 
 **Fora da numeração**
 - **YouTube 16:9** (canal do Lucas / Audens Finance): outra divisão, guia próprio em [guia YouTube](originais/guia_de_estilo_youtube.md), projeto `audens-yt3`.

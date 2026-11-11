@@ -37,7 +37,7 @@ Atualize a ficha depois de cada aprovação.
   com o logo animado no último 1-2 s.
 - Peças (10-11/11/2026): promo 2 burgers R$ 69,99 (estilo 01, Mariana) e "pra dividir" (11, Mariana); cliente novo no
   áudio de WhatsApp (12, Malu, virou referência do 12); rastreio do pedido (criado aqui, virou o estilo 17); "Qual é o seu time?"
-  (formato novo, Malu, aguardando).
+  (criado aqui, Malu, virou o estilo 18). Todos refeitos em 11/11 com o nome lido "Dans".
 
 ## Doguito · Rio do Sul (SC)
 - Hot dog. Cardápio anota.ai. Loja irmã da Alles (mesma parede, "Sabor que une!").
