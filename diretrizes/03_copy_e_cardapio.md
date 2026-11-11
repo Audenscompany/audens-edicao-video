@@ -58,3 +58,9 @@ no fim: "ficou igual comercial de supermercado".
 - Em story, texto entre 270 e 1540 px de altura (fora das áreas do app).
 - Contraste: cor do cliente só em fios, ticks e checks quando o fundo é da mesma cor (vermelho sobre carne crua
   ou parede vermelha não lê). Rótulos em creme ou branco, degradê escuro atrás.
+
+## Nome da loja na voz
+- Nome em inglês com apóstrofo pode sair com vogal errada: "Dan's" saiu "dens" nas duas vozes padrão. Para o Dan's Burger,
+  escreva **"Dans"** (sem apóstrofo) no texto que vai para a voz; na tela continua "Dan's".
+- Nome novo de risco: gere um teste curto com 4 ou 5 grafias numa geração só, corte cada uma num áudio e mande para o Arthur
+  escolher de ouvido antes de narrar o vídeo inteiro.

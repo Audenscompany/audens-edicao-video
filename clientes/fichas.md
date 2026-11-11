@@ -25,6 +25,20 @@ Atualize a ficha depois de cada aprovação.
 - Aprovados: descoberta v1, áudio de WhatsApp v5, ficha de qualidade v2.
 - Drive com muitos arquivos duplicados.
 
+## Dan's Burger · Jardim Europa, Piracicaba (SP)
+- Instagram @dansburgerpira · cardápio app.cardapioweb.com/dansburgerloja2 · fecha na quarta; seg, ter e dom 18h às 22h15;
+  qui e sex almoço 10h30 às 14h e noite a partir de 17h45; sáb 17h45 às 23h · logo amarelo no preto.
+- Slogan do cardápio: "Respeitamos a chapa, mas amamos a brasa!". Cliente novo ganha 10 pontos automaticamente.
+- **Pronúncia: "Dan's" com A (D-A-N-S), nunca "dens". No texto da voz escreva "Dans" / "Dans Burger"** (escolhido pelo Arthur
+  de ouvido entre 5 grafias, nas vozes Mariana e Malu). Na tela continua "Dan's".
+- Drive com 124 vídeos, quase todos reels editados com texto queimado. Takes limpos: ENSAIOS/Antigos/#3 Ensaio/Vídeo (01 montagem
+  do Cheese Salad na brasa, 06/07 os burgers na tábua, 08 a equipe comendo, 10 cozinha, 12 Pancetta), #2 Ensaio/Vídeos 01-02
+  (labareda), #4 Ensaio/Vídeos 05, 07, 10 (gorgonzola, corte ao meio), #6 Ensaio/triploburguer (chapa clara). Cada take termina
+  com o logo animado no último 1-2 s.
+- Peças (10-11/11/2026): promo 2 burgers R$ 69,99 (estilo 01, Mariana) e "pra dividir" (11, Mariana); cliente novo no
+  áudio de WhatsApp (12, Malu, virou referência do 12); rastreio do pedido (criado aqui, virou o estilo 17); "Qual é o seu time?"
+  (formato novo, Malu, aguardando).
+
 ## Doguito · Rio do Sul (SC)
 - Hot dog. Cardápio anota.ai. Loja irmã da Alles (mesma parede, "Sabor que une!").
 - Voz: guia local permitida. Na voz: "vinagréti" (senão sai "vinagrête").
