@@ -3,6 +3,42 @@
 Antes de qualquer peça: confira o cardápio do dia (os preços abaixo envelhecem) e a regra de voz da região.
 Atualize a ficha depois de cada aprovação.
 
+## Tia Penha Burger · Belo Horizonte (MG)
+- Instagram [@tiapenhaburger](https://www.instagram.com/tiapenhaburger/) · cardápio no Cardápio Web (loja "Tia Penha Burger", slug tia_penha_burger).
+- R. Contagem, 1743, Santa Inês, BH. Todos os dias, 18h às 23h. Delivery e retirada. Cores do logo: vinho #AE0925, creme #F9F1DA.
+- **Voz guia local proibida (BH).** Usada Malu (ElevenLabs) no story UGC. A Malu leu "Santa Inês" como "Santo Inês": na voz,
+  diga "Belo Horizonte" e deixe o bairro na tela.
+- Campeão de vendas no cardápio: Gorgonzola Special (no texto da voz: "o de gorgonzola", "cebola crocante"). Duplo Bacon e Cheddar Bacon
+  também filmados.
+- Takes: Drive "02 - TIA PENHA/CAPTAÇÃO 09.11". Os 1920x1440 (4:3) entram com recorte central, os 4K HLG com libplacebo.
+  IMG_8938 (salão cheio) tem um funcionário colado na câmera de 2,4 a 5,5 s; IMG_8947 perde foco depois de ~6 s.
+  Fachada e neon (8913, 8914, 8919) são escuros: fora pela regra 13.
+- Takes com ênfase no produto (pedido do Lucas, 11/11/2026): lanche enchendo a tela, na mão ou no prato, como nos reels da
+  @burguer_fc. Salão e mesa de amigos vistos de cima não seguram o plano sozinhos.
+- Feitos: story UGC estilo 07 v4 (11/11/2026, `tiapenha-stories`): legenda em 1240 px, takes de produto, estabilização
+  e lanche centralizado. v3 "gostei bastante", faltava centralizar; v4: o Duplo Bacon do 0382 "ficou meio queimado";
+  v5 (final com o 8946); v6 legenda mais baixa (1310 px) em duas opções. **Escolhida a caixa branca**, postada no feed
+  em 11/11/2026 sem música (só voz).
+- Drive: posts em `01 - TIA PENHA - SOCIAL MEDIA / AAAA-MM - MÊS / AAAA-MM - SEMANA NN - dd a dd MÊS / DIA - dd/mm/aaaa / FEED | STORY`;
+  brutos em `02 - TIA PENHA / 01 - MATERIAL BRUTO` (CAPTAÇÃO 09.11, ENTRADAS, MATERIAIS GERAIS).
+- Takes com o lanche cortado na borda (evitar ou só no trecho bom): 8947 depois de ~1 s (direita), 8954 antes de 4 s
+  (esquerda), 0373 de 3 s em diante (a mão mexe o lanche).
+- IMG_0382 (mesa com vários lanches): o Duplo Bacon da frente parece queimado (carne escura e seca). Para Duplo Bacon
+  inteiro, use o 8946 (de 3 a 7 s).
+
+## Santo Burger · Linhares (ES)
+- Instagram [@osantoburger](https://www.instagram.com/osantoburger/) · cardápio [Cardápio Web](https://app.cardapioweb.com/santo_burger_)
+  (não está no conector do Cardápio Web da Audens; abrir pelo navegador). Av. Vasco Fernandes Coutinho, 2520, Interlagos.
+- Terça a domingo, 18h às 22h50; **segunda fechado**. Cores: preto + creme (logo com asas); o cardápio usa amarelo.
+- Lanches com nome religioso: Pecador, Iluminado, Misericórdia e Abençoado (campeões), Amém, Sagrado, Tentação, Salvação,
+  Glorioso, Santo Burger (3 blends). Blend artesanal 130 g, pão brioche.
+- Voz: fora de BH, guia local permitida. Não usar a clonada @guiacapixaba: é de um perfil real do ES e soaria como ele
+  indicando a loja (mesma lógica da regra 12). Usada Malu.
+- Drive: "12 - SANTO BURGUER / Santo Burger Linhares" (vídeos por lanche, "⭐ MELHORES TAKES"), "03 - SANTO BURGUER - SOCIAL
+  MEDIA". "SANTO BURGUER ATIBAIA" é outra loja. Takes claros, de dia, parede "SANTO BURGER" ao fundo; a maioria é HDR (HLG).
+- Já rodando antes da Audens Edição: ASMR (AD01) e depoimento contra app (GTL out/2026).
+- Feitos: reels descoberta estilo 04 v1 (11/11/2026, `santo-reels`).
+
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
 - "Desde 1997", hambúrguer caseiro gourmet. Terça a domingo, 19h às 00h. Cor: vermelho do logo.

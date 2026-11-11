@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1370px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #fff; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+      .bib-ig-row { top: 1420px !important; }
+      .bib-ig { padding: 10px 34px 10px 10px !important; gap: 20px !important; }
+      .bib-ig-ring { width: 100px !important; height: 100px !important; padding: 4px !important; }
+      .bib-ig-ring img { width: 92px !important; height: 92px !important; border-width: 3px !important; }
+      .bib-ig-handle { font-size: 40px !important; }
+      .bib-ig-sub { font-size: 27px !important; }
+      #pino { position: absolute; left: 0; right: 0; top: 300px; display: flex; justify-content: center; }
+      #pino div { display: flex; align-items: center; gap: 14px; padding: 16px 30px 16px 24px; border-radius: 999px; background: #fff; opacity: 0;
+                  font-family: "Inter", sans-serif; font-weight: 700; font-size: 38px; color: #111; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+      #pino svg { width: 34px; height: 34px; fill: #AE0925; }
+
+      .leg { position: absolute; left: 0; width: 1080px; top: 1310px; display: flex; justify-content: center; }
+      .leg p { display: inline-block; max-width: 900px; margin: 0; text-align: center; background: #fff; color: #111;
+               font-family: "Inter", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.22; padding: 14px 28px 16px;
+               border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); opacity: 0; }
+      .leg mark { background: linear-gradient(180deg, transparent 52%, #ffd84a 52%, #ffd84a 92%, transparent 92%); color: inherit; padding: 0 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.330" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="21.330" data-track-index="0" muted playsinline></video>
+      <div id="l0" class="clip leg" data-start="-0.030" data-duration="1.520" data-track-index="3"><p>Gente, olha como tá <mark>cheia</mark></p></div>
+      <div id="l1" class="clip leg" data-start="1.490" data-duration="0.620" data-track-index="3"><p>essa hamburgueria</p></div>
+      <div id="l2" class="clip leg" data-start="2.110" data-duration="1.115" data-track-index="3"><p>aqui em <mark>Belo Horizonte</mark></p></div>
+      <div id="l3" class="clip leg" data-start="3.225" data-duration="0.935" data-track-index="3"><p>É a <mark>Tia Penha</mark>,</p></div>
+      <div id="l4" class="clip leg" data-start="4.160" data-duration="1.060" data-track-index="3"><p>na rua Contagem</p></div>
+      <div id="l5" class="clip leg" data-start="5.220" data-duration="1.030" data-track-index="3"><p>O <mark>campeão</mark> de vendas</p></div>
+      <div id="l6" class="clip leg" data-start="6.250" data-duration="1.120" data-track-index="3"><p>é o de <mark>gorgonzola</mark></p></div>
+      <div id="l7" class="clip leg" data-start="7.370" data-duration="1.080" data-track-index="3"><p>com cebola <mark>crocante</mark></p></div>
+      <div id="l8" class="clip leg" data-start="8.450" data-duration="1.575" data-track-index="3"><p>e farofa de <mark>bacon</mark> com <mark>mel</mark></p></div>
+      <div id="l9" class="clip leg" data-start="10.025" data-duration="0.625" data-track-index="3"><p>E pra quem chega</p></div>
+      <div id="l10" class="clip leg" data-start="10.650" data-duration="1.000" data-track-index="3"><p>com <mark>fome</mark> de verdade</p></div>
+      <div id="l11" class="clip leg" data-start="11.650" data-duration="1.320" data-track-index="3"><p>tem o <mark>Duplo Bacon</mark></p></div>
+      <div id="l12" class="clip leg" data-start="12.970" data-duration="1.020" data-track-index="3"><p>com <mark>duas</mark> carnes</p></div>
+      <div id="l13" class="clip leg" data-start="13.990" data-duration="1.135" data-track-index="3"><p>e <mark>cheddar</mark> em dobro</p></div>
+      <div id="l14" class="clip leg" data-start="15.125" data-duration="0.935" data-track-index="3"><p>Abre <mark>todo dia</mark></p></div>
+      <div id="l15" class="clip leg" data-start="16.060" data-duration="1.575" data-track-index="3"><p>das <mark>18h</mark> às <mark>23h</mark></p></div>
+      <div id="l16" class="clip leg" data-start="17.635" data-duration="0.905" data-track-index="3"><p>Pede no <mark>link</mark> aqui embaixo</p></div>
+      <div id="l17" class="clip leg" data-start="18.540" data-duration="1.060" data-track-index="3"><p>e depois me conta</p></div>
+      <div id="l18" class="clip leg" data-start="19.600" data-duration="1.030" data-track-index="3"><p>o que achou</p></div>
+      <div id="pino" class="clip" data-start="2.120" data-duration="3.030" data-track-index="4"><div><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>R. Contagem, 1743 · Santa Inês</div></div>
+      <div id="card" class="clip" data-start="17.820" data-duration="3.510" data-track-index="5">
+        <div class="bib-ig-row"><div class="bib-ig">
+          <div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div>
+          <div><div class="bib-ig-handle">@tiapenhaburger</div><div class="bib-ig-sub">peça no link abaixo</div></div>
+        </div></div>
+      </div>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.000" data-duration="20.230" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="2.120" data-duration="0.3" data-track-index="30" data-volume="0.22"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.820" data-duration="0.37" data-track-index="31" data-volume="0.3"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="-0.030" data-duration="0.37" data-track-index="32" data-volume="0.12"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="1.490" data-duration="0.37" data-track-index="33" data-volume="0.12"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="2.110" data-duration="0.37" data-track-index="34" data-volume="0.12"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="3.225" data-duration="0.37" data-track-index="35" data-volume="0.12"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="4.160" data-duration="0.37" data-track-index="36" data-volume="0.12"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="5.220" data-duration="0.37" data-track-index="37" data-volume="0.12"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="6.250" data-duration="0.37" data-track-index="38" data-volume="0.12"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="7.370" data-duration="0.37" data-track-index="39" data-volume="0.12"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.450" data-duration="0.37" data-track-index="40" data-volume="0.12"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="10.025" data-duration="0.37" data-track-index="41" data-volume="0.12"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="10.650" data-duration="0.37" data-track-index="42" data-volume="0.12"></audio>
+      <audio id="sx13" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="11.650" data-duration="0.37" data-track-index="43" data-volume="0.12"></audio>
+      <audio id="sx14" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="12.970" data-duration="0.37" data-track-index="44" data-volume="0.12"></audio>
+      <audio id="sx15" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="13.990" data-duration="0.37" data-track-index="45" data-volume="0.12"></audio>
+      <audio id="sx16" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="15.125" data-duration="0.37" data-track-index="46" data-volume="0.12"></audio>
+      <audio id="sx17" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="16.060" data-duration="0.37" data-track-index="47" data-volume="0.12"></audio>
+      <audio id="sx18" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.635" data-duration="0.37" data-track-index="48" data-volume="0.12"></audio>
+      <audio id="sx19" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="18.540" data-duration="0.37" data-track-index="49" data-volume="0.12"></audio>
+      <audio id="sx20" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="19.600" data-duration="0.37" data-track-index="50" data-volume="0.12"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      function igEntra(at) {
+        tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, at);
+        tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, at);
+      }
+      tl.fromTo("#l0 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, -0.030);
+      tl.fromTo("#l1 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 1.490);
+      tl.fromTo("#l2 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 2.110);
+      tl.fromTo("#l3 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 3.225);
+      tl.fromTo("#l4 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 4.160);
+      tl.fromTo("#l5 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 5.220);
+      tl.fromTo("#l6 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 6.250);
+      tl.fromTo("#l7 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 7.370);
+      tl.fromTo("#l8 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 8.450);
+      tl.fromTo("#l9 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 10.025);
+      tl.fromTo("#l10 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 10.650);
+      tl.fromTo("#l11 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 11.650);
+      tl.fromTo("#l12 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 12.970);
+      tl.fromTo("#l13 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 13.990);
+      tl.fromTo("#l14 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 15.125);
+      tl.fromTo("#l15 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 16.060);
+      tl.fromTo("#l16 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 17.635);
+      tl.fromTo("#l17 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 18.540);
+      tl.fromTo("#l18 p", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.18, ease: "back.out(2)" }, 19.600);
+      tl.fromTo("#pino div", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 2.120);
+      igEntra(17.820);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

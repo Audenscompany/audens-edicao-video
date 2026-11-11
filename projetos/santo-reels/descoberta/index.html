@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Plex Mono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      :root { --creme: #f3e6c8; --preto: #0d0b09; --amarelo: #f6b81a; }
+      #fadet { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+               background: linear-gradient(180deg, rgba(8,6,5,.66) 0px, rgba(8,6,5,.34) 560px, rgba(8,6,5,0) 900px,
+                                           rgba(8,6,5,0) 1250px, rgba(8,6,5,.5) 1700px, rgba(8,6,5,.7) 1920px); }
+      .blk { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .tag { position: absolute; left: 0; width: 1080px; top: 250px; text-align: center; }
+      .tag span, .rot { font-family: "Plex Mono", monospace; font-weight: 500; font-size: 34px; letter-spacing: .32em; color: var(--creme);
+                        text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+      .duelo { position: absolute; left: 0; width: 1080px; top: 320px; text-align: center; }
+      .duelo .w1, .duelo .w2 { font-family: "Anton", sans-serif; font-size: 176px; line-height: .98; color: var(--creme);
+                               text-shadow: 0 6px 28px rgba(0,0,0,.55); }
+      .duelo .w2 { color: var(--amarelo); }
+      .duelo .ou { font-family: "Instrument Serif", serif; font-style: italic; font-size: 84px; line-height: 1; color: var(--creme);
+                   margin: 14px 0 12px; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+      .duelo.fim { top: 250px; }
+      .duelo.fim .w1, .duelo.fim .w2 { font-size: 150px; }
+      .selo { position: absolute; left: 390px; top: 250px; width: 300px; height: 300px; border-radius: 50%; overflow: hidden;
+              border: 5px solid var(--creme); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+      .selo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .local { position: absolute; left: 50%; top: 590px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px;
+               background: var(--creme); border-radius: 999px; padding: 14px 40px 14px 16px; box-shadow: 0 12px 34px rgba(0,0,0,.35);
+               white-space: nowrap; }
+      .local .pin { width: 58px; height: 58px; border-radius: 50%; background: var(--amarelo); display: flex; align-items: center; justify-content: center; }
+      .local b { font-family: "Inter", sans-serif; font-weight: 800; font-size: 48px; color: var(--preto); }
+      .local small { font-family: "Inter", sans-serif; font-weight: 500; font-size: 34px; color: #5c5040; }
+      .nome { position: absolute; left: 70px; top: 250px; }
+      .nome .ttl { font-family: "Anton", sans-serif; font-size: 150px; line-height: 1; color: var(--creme); margin-top: 26px;
+                   text-shadow: 0 6px 26px rgba(0,0,0,.55); }
+      .lista { position: absolute; left: 70px; top: 500px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+      .lista.baixa { top: 300px; }
+      .linha { display: flex; align-items: center; }
+      .pill { display: flex; align-items: center; gap: 16px; background: var(--creme); border-radius: 999px; padding: 12px 34px 12px 14px;
+              box-shadow: 0 10px 30px rgba(0,0,0,.3); transform-origin: 0% 50%; }
+      .pill .ck { width: 52px; height: 52px; border-radius: 50%; background: var(--amarelo); display: flex; align-items: center; justify-content: center; }
+      .pill b { font-family: "Inter", sans-serif; font-weight: 800; font-size: 46px; color: var(--preto); letter-spacing: -0.01em; }
+      .pill small { font-family: "Inter", sans-serif; font-weight: 500; font-size: 34px; color: #5c5040; margin-left: 2px; }
+      .pill.destaque { background: var(--amarelo); }
+      .pill.destaque .ck { background: var(--preto); }
+      .pill.destaque .ck svg { stroke: var(--amarelo); }
+      .extra { font-family: "Instrument Serif", serif; font-style: italic; font-size: 72px; color: var(--creme); margin-left: 20px;
+               text-shadow: 0 3px 14px rgba(0,0,0,.65); }
+      .dim { position: absolute; inset: 0; background: rgba(8,6,5,.6); }
+      .cartao { position: absolute; left: 110px; top: 470px; width: 860px; padding: 46px 60px 52px; border-radius: 44px; box-sizing: border-box;
+                background: rgba(13,11,9,.82); border: 3px solid rgba(246,184,26,.6); box-shadow: 0 30px 80px rgba(0,0,0,.5); text-align: center; }
+      .cartao .hd { font-family: "Instrument Serif", serif; font-style: italic; font-size: 70px; color: var(--creme); }
+      .cartao .it span { font-family: "Anton", sans-serif; font-size: 150px; line-height: 1.02; color: var(--amarelo); }
+      .cartao .it { transform-origin: 50% 70%; }
+      .cartao .mais { margin-top: 22px; font-family: "Inter", sans-serif; font-weight: 700; font-size: 50px; color: var(--creme); }
+      .hora { position: absolute; left: 0; width: 1080px; top: 1395px; text-align: center; font-family: "Plex Mono", monospace; font-weight: 500;
+              font-size: 34px; letter-spacing: .22em; color: var(--creme); text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1460px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.7); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.970" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="33.970" data-track-index="0" muted playsinline></video>
+<div id="fadet" class="clip" data-start="0" data-duration="33.970" data-track-index="1"></div>
+<div id="b_hook" class="clip blk" data-start="0.000" data-duration="4.970" data-track-index="2"><div class="tag"><span>LINHARES · ES</span></div><div class="duelo"><div class="w1">PECADO</div><div class="ou">ou</div><div class="w2">SALVAÇÃO</div></div></div>
+<div id="b_marca" class="clip blk" data-start="4.850" data-duration="2.800" data-track-index="2"><div class="selo"><img src="assets/img/perfil.jpg" alt="" /></div><div class="local"><div class="pin"><svg width="34" height="34" viewBox="0 0 24 24" fill="#0d0b09"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div><b>Interlagos</b><small>Linhares · ES</small></div></div>
+<div id="b_pecador" class="clip blk" data-start="7.550" data-duration="2.900" data-track-index="2"><div class="nome"><div class="rot">CAMPEÃO DE VENDAS</div><div class="ttl">PECADOR</div></div><div class="lista"><div class="pill"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>duplo bacon</b></div><div class="pill destaque"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>banana</b></div></div></div>
+<div id="b_salvacao" class="clip blk" data-start="10.350" data-duration="2.480" data-track-index="2"><div class="nome"><div class="rot">NO CARDÁPIO</div><div class="ttl">SALVAÇÃO</div></div><div class="lista"><div class="pill destaque"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>abacaxi com mel</b></div></div></div>
+<div id="b_iluminado" class="clip blk" data-start="12.730" data-duration="3.540" data-track-index="2"><div class="nome"><div class="rot">CAMPEÃO DE VENDAS</div><div class="ttl">ILUMINADO</div></div><div class="lista"><div class="linha"><div class="pill destaque"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>molho barbecue</b></div><span class="extra">escorrendo</span></div></div></div>
+<div id="b_miseri" class="clip blk" data-start="16.170" data-duration="6.100" data-track-index="2"><div class="nome"><div class="rot">PRA MUITA FOME</div><div class="ttl">MISERICÓRDIA</div></div><div class="lista"><div class="pill"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>2 blends</b><small>de 130 g</small></div><div class="pill destaque"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>cebola caramelizada</b></div></div></div>
+<div id="b_pao" class="clip blk" data-start="22.170" data-duration="2.440" data-track-index="2"><div class="lista baixa"><div class="linha"><div class="pill destaque"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0d0b09" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div><b>pão brioche</b></div><span class="extra">chapeado</span></div></div></div>
+<div id="b_horario" class="clip blk" data-start="24.510" data-duration="3.240" data-track-index="2"><div class="dim"></div><div class="cartao"><div class="hd">abre de</div><div class="it"><span>TERÇA A</span></div><div class="it"><span>DOMINGO</span></div><div class="mais">a partir das 18h</div></div></div>
+<div id="b_cta" class="clip blk" data-start="27.650" data-duration="6.320" data-track-index="2"><div class="duelo fim"><div class="w1">PECADOR</div><div class="ou">ou</div><div class="w2">SALVAÇÃO</div></div><div class="hora">ter a dom · a partir das 18h</div><div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="bib-ig-handle">@osantoburger</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div></div>
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.000" data-duration="31.870" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="3.350" data-duration="0.6" data-track-index="30" data-volume="0.26"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="4.130" data-duration="0.6" data-track-index="31" data-volume="0.26"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="5.350" data-duration="0.6" data-track-index="32" data-volume="0.26"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="6.710" data-duration="0.5" data-track-index="33" data-volume="0.3"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.930" data-duration="0.6" data-track-index="34" data-volume="0.26"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.850" data-duration="0.5" data-track-index="35" data-volume="0.3"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="9.750" data-duration="0.5" data-track-index="36" data-volume="0.3"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.690" data-duration="0.6" data-track-index="37" data-volume="0.26"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="11.570" data-duration="0.5" data-track-index="38" data-volume="0.3"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/pop.mp3" data-start="13.090" data-duration="0.6" data-track-index="39" data-volume="0.26"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="13.970" data-duration="0.5" data-track-index="40" data-volume="0.3"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="18.450" data-duration="0.6" data-track-index="41" data-volume="0.26"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="19.630" data-duration="0.5" data-track-index="42" data-volume="0.3"></audio>
+      <audio id="sx13" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="20.690" data-duration="0.5" data-track-index="43" data-volume="0.3"></audio>
+      <audio id="sx14" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="23.150" data-duration="0.5" data-track-index="44" data-volume="0.3"></audio>
+      <audio id="sx15" class="clip" src="assets/audio/sfx/pop.mp3" data-start="25.250" data-duration="0.6" data-track-index="45" data-volume="0.26"></audio>
+      <audio id="sx16" class="clip" src="assets/audio/sfx/pop.mp3" data-start="25.690" data-duration="0.6" data-track-index="46" data-volume="0.26"></audio>
+      <audio id="sx17" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="27.690" data-duration="0.5" data-track-index="47" data-volume="0.24"></audio>
+      <audio id="sx18" class="clip" src="assets/audio/sfx/pop.mp3" data-start="29.950" data-duration="0.6" data-track-index="48" data-volume="0.26"></audio>
+      <audio id="sx19" class="clip" src="assets/audio/sfx/pop.mp3" data-start="30.650" data-duration="0.6" data-track-index="49" data-volume="0.26"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b_hook .tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.270);
+      tl.fromTo("#b_hook .w1", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 3.350);
+      tl.fromTo("#b_hook .ou", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.890);
+      tl.fromTo("#b_hook .w2", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 4.130);
+      tl.to("#b_hook > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 4.810);
+      tl.fromTo("#b_marca .selo", { scale: 0.6, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.8)" }, 5.350);
+      tl.fromTo("#b_marca .local", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 6.710);
+      tl.to("#b_marca > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 7.490);
+      tl.fromTo("#b_pecador .rot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 7.830);
+      tl.fromTo("#b_pecador .ttl", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 7.930);
+      tl.fromTo("#b_pecador .pill:nth-child(1)", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 8.850);
+      tl.fromTo("#b_pecador .pill:nth-child(2)", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 9.750);
+      tl.to("#b_pecador > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 10.290);
+      tl.fromTo("#b_salvacao .rot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 10.590);
+      tl.fromTo("#b_salvacao .ttl", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 10.690);
+      tl.fromTo("#b_salvacao .pill", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 11.570);
+      tl.to("#b_salvacao > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 12.670);
+      tl.fromTo("#b_iluminado .rot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 12.990);
+      tl.fromTo("#b_iluminado .ttl", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 13.090);
+      tl.fromTo("#b_iluminado .pill", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 13.970);
+      tl.fromTo("#b_iluminado .extra", { opacity: 0, scale: 0.4, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, 14.310);
+      tl.to("#b_iluminado > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 16.110);
+      tl.fromTo("#b_miseri .rot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 17.150);
+      tl.fromTo("#b_miseri .ttl", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 18.450);
+      tl.fromTo("#b_miseri .pill:nth-child(1)", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 19.630);
+      tl.fromTo("#b_miseri .pill:nth-child(2)", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 20.690);
+      tl.to("#b_miseri > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 22.110);
+      tl.fromTo("#b_pao .pill", { x: -60, opacity: 0, scale: 0.85 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 23.150);
+      tl.fromTo("#b_pao .extra", { opacity: 0, scale: 0.4, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, 23.590);
+      tl.to("#b_pao > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 24.450);
+      tl.fromTo("#b_horario .dim", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 24.510);
+      tl.fromTo("#b_horario .cartao", { y: 120, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 24.530);
+      tl.fromTo("#b_horario .it:nth-of-type(2)", { scale: 1.9, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 25.250);
+      tl.fromTo("#b_horario .it:nth-of-type(3)", { scale: 1.9, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 25.690);
+      tl.fromTo("#b_horario .mais", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 26.230);
+      tl.to("#b_horario > *", { opacity: 0, duration: 0.16, ease: "power2.in" }, 27.590);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 27.690);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, 27.690);
+      tl.fromTo("#b_cta .hora", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 27.990);
+      tl.fromTo("#b_cta .w1", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 29.950);
+      tl.fromTo("#b_cta .ou", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 30.490);
+      tl.fromTo("#b_cta .w2", { scale: 1.7, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: "power4.out" }, 30.650);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

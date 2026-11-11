@@ -24,6 +24,19 @@
 - Plano de produto com pelo menos ~1,2 s. Junte frases curtas num plano em vez de cortar a cada palavra.
 - Em velocidade normal, confira se o trecho bruto tem duração suficiente (senão o último quadro congela).
 - Plano aberto no fim (o lanche inteiro). Close muito apertado foi reprovado.
+- **O produto é o assunto de todo plano.** O lanche enche a tela, de perto, na mão ou no prato, com pouco fundo
+  (referência: reels da @burguer_fc). Salão, mesa de amigos vista de cima e lanche mordido não seguram o plano
+  sozinhos: se a fala é "olha como tá cheio", mostre o lanche com o salão cheio desfocado atrás. Recorte de até
+  ~1,3x para o lanche encher o quadro é aceito. Pedido do Lucas na Tia Penha v1 (11/11/2026).
+- **Estabilize os takes de mão.** Tremor de celular apareceu e foi pedido para tirar (Tia Penha v2, 11/11/2026).
+  O `montar_base` de `projetos/tiapenha-stories/comum/pipeline.py` estabiliza todo plano em 2 passadas (vidstab,
+  suavização de 0,5 s para manter o movimento de câmera, `optzoom`) antes do zoom do plano, e devolve a nitidez
+  com um `unsharp` leve (a interpolação tirava ~30%). Meça antes e depois com `comum/medir_tremida.py`:
+  tremor médio abaixo de ~1 px por plano.
+- **Lanche no centro do quadro.** "Os hambúrgueres estão fora de enquadramento" (Tia Penha v3, 11/11/2026). Marque o
+  centro do lanche no começo, meio e fim de cada plano (base `ENQ_DEBUG=1`, grade 10x10) e use `quadro=` no build: o
+  recorte 9:16 segue o lanche. Take 4:3 entra inteiro (1440 px) para sobrar espaço. Se o lanche já está cortado na borda
+  do take original, troque o trecho ou o take: recorte não inventa o que não foi filmado.
 
 ## Cor
 - **Nenhum filtro.** Sem LUT, contraste, saturação ou "Aprimorar" do CapCut. "Tire todo o filtro, deixe original."
@@ -39,4 +52,7 @@
 ## Tela
 - 1080x1920, 30 fps, tela cheia. Sem tarja preta (letterbox foi reprovado).
 - Story: deixe os textos entre 270 e 1540 px de altura.
+- Legenda de story UGC (estilo 07) em 1310 px de altura, com o card do Instagram menor (anel de 100 px) em 1420 px
+  logo abaixo, terminando em 1540. A 1120 px ficou "muito em cima" e a 1240 px pediram "mais um pouco pra baixo"
+  (Tia Penha v1 e v5, 11/11/2026).
 - YouTube é 16:9 e tem guia próprio: [guia de estilo YouTube](originais/guia_de_estilo_youtube.md).
