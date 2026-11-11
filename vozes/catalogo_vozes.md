@@ -5,9 +5,18 @@
 `generations_count: 1`. Feminina, enérgica e do dia a dia (não é locutora). O Arthur pediu para salvar como padrão
 depois da promo do Dan's Burger ("gostei muito"), já aprovada antes no estilo 01 fome (Rubi'n fome v2).
 - Amostra aprovada: `vozes/amostras/elevenlabs_mariana_dans_promo.mp3` (take cru) e o export `exports/dans/dans_promo_2burgers_v1.mp4`.
-- Usar por padrão em peça narrada com ElevenLabs; outra voz só se o Arthur pedir ou o estilo exigir (ex.: voz masculina, voz do guia local).
+- Padrão junto com a Malu (abaixo); outra voz só se o Arthur pedir ou o estilo exigir (ex.: voz masculina, voz do guia local).
 - Colar com `colar_junto.py` em **1 passada** (a 2ª passada fez o Whisper pular metade do take na Rubi'n).
 - Cuidados: ela já cortou a última palavra ("pede o s...") numa geração: conferir o envelope do fim; "Dan's" sai em inglês ("Dance").
+
+## ★ Voz padrão · ElevenLabs Malu (desde 11/11/2026)
+**Malu - Casual Explainer**, voice_id `fhtZMBwha5du5OxuvexO`, modelo `eleven_v3`, `generations_count: 1`. Feminina, jovem,
+casual, de quem explica (tutorial, receita, rede social), sem tom formal. O Arthur pediu para salvar como padrão
+depois de ver um vídeo de um amigo feito com ela. Ainda não usada numa peça nossa: no primeiro uso, conferir no Whisper
+(palavras, fim da última palavra, ritmo) como na Mariana.
+- Prévia oficial: `vozes/amostras/elevenlabs_malu_previa.mp3`.
+- As duas são padrão: Mariana é mais enérgica ("animada", bom para oferta e fome); Malu é mais tranquila e explicada
+  (descoberta, diferenciais, passo a passo). Escolher pela peça; outra voz só se o Arthur pedir.
 
 # VoiceStudio (vozes clonadas)
 

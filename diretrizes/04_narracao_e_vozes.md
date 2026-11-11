@@ -19,7 +19,11 @@
 - Peças do mesmo cliente com estilos diferentes podem usar vozes diferentes (ex.: UGC com @guiacapixaba,
   concorrência com @sampadicas, diferenciais com o guia local).
 - **Voz padrão (10/11/2026): ElevenLabs "Mariana - Bright and expressive"** (`tZ2oxQJXfOrGrN7iKnta`, eleven_v3,
-  `[excited]`, 1 geração, colar em 1 passada). Use por padrão; outra voz só quando o Arthur pedir ou a peça exigir.
+  `[excited]`, 1 geração, colar em 1 passada).
+- **Voz padrão (11/11/2026): ElevenLabs "Malu - Casual Explainer"** (`fhtZMBwha5du5OxuvexO`, eleven_v3, 1 geração),
+  casual e explicada. As duas são padrão: Mariana para oferta e fome (mais enérgica), Malu para descoberta, diferenciais
+  e passo a passo. Outra voz só quando o Arthur pedir ou a peça exigir. A Malu ainda não foi usada numa peça nossa:
+  no primeiro uso, conferir tudo no Whisper.
 - ElevenLabs aprovado: "Will - For VSL" (paulista, eleven_v3) na Mutinga. O "Gabriel — Friendly Brazilian Ad
   Voice" foi reprovado por parecer locutor de rádio.
 
