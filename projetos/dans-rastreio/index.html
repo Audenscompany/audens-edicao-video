@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      #somB { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 2; background: linear-gradient(0deg, rgba(0,0,0,.6) 10%, rgba(0,0,0,0)); }
+      .leg { position: absolute; left: 0; right: 0; top: 1250px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+      .leg span { font-family: "Inter", sans-serif; font-weight: 800; font-size: 72px; color: #fff; letter-spacing: -0.015em; white-space: nowrap;
+                  text-shadow: 0 4px 18px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6); }
+      .leg b { color: #ffcf1f; font-weight: 800; }
+      #somT { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: 2;
+              background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.38) 55%, rgba(0,0,0,0)); }
+      #card { position: absolute; left: 50px; width: 980px; top: 110px; z-index: 5; box-sizing: border-box; opacity: 0; padding: 0 10px;
+              text-shadow: 0 3px 14px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6); }
+      #card .hd { display: flex; align-items: center; gap: 22px; }
+      #card .hd img { width: 84px; height: 84px; border-radius: 22px; background: #111; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+      #card .nm { flex: 1; font-family: "Inter", sans-serif; font-weight: 800; font-size: 42px; color: #fff; line-height: 1.1; }
+      #card .nm small { display: block; font-weight: 500; font-size: 28px; color: rgba(255,255,255,.85); margin-top: 4px; }
+      #card .ag { font-family: "Inter", sans-serif; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.8); align-self: flex-start; }
+      #card .trilho { position: relative; display: flex; justify-content: space-between; margin-top: 30px; }
+      #card .linha { position: absolute; left: 60px; right: 60px; top: 44px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.32);
+                     box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+      #card .linha i { display: block; height: 100%; width: 0%; border-radius: 4px; background: #ffcf1f; }
+      #card .passo { position: relative; width: 150px; display: flex; flex-direction: column; align-items: center; }
+      #card .bola { width: 96px; height: 96px; border-radius: 50%; background: rgba(20,20,20,.55); color: rgba(255,255,255,.75);
+                    display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 3px solid rgba(255,255,255,.55);
+                    box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+      #card .rot { font-family: "Inter", sans-serif; font-weight: 700; font-size: 27px; color: rgba(255,255,255,.75); margin-top: 12px; white-space: nowrap; }
+      #card .sts { position: relative; height: 60px; margin-top: 26px; }
+      #card .st { position: absolute; left: 0; right: 0; text-align: center; font-family: "Inter", sans-serif; font-weight: 800; font-size: 46px; color: #fff; opacity: 0; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; z-index: 4; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 800; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.820" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="20.820" data-track-index="0" muted playsinline></video>
+        <div id="somT"></div><div id="somB"></div>
+        <div class="leg" id="l0"><span>olha o que acontece</span></div>
+        <div class="leg" id="l1"><span>quando você pede</span></div>
+        <div class="leg" id="l2"><span>no Dan's</span></div>
+        <div class="leg" id="l3"><span>pedido confirmado</span></div>
+        <div class="leg" id="l4"><span>e a carne já vai</span></div>
+        <div class="leg" id="l5"><span>direto pra <b>brasa</b></span></div>
+        <div class="leg" id="l6"><span>blend Angus de 150 g</span></div>
+        <div class="leg" id="l7"><span><b>cheddar</b> derretendo em cima</span></div>
+        <div class="leg" id="l8"><span>alface, tomate</span></div>
+        <div class="leg" id="l9"><span>e cebola roxa</span></div>
+        <div class="leg" id="l10"><span>fecha no pão brioche</span></div>
+        <div class="leg" id="l11"><span>embala</span></div>
+        <div class="leg" id="l12"><span>e sai pra entrega</span></div>
+        <div class="leg" id="l13"><span>quando você vê...</span></div>
+        <div class="leg" id="l14"><span><b>chegou!</b></span></div>
+        <div class="leg" id="l15"><span>Dan's Burger</span></div>
+        <div class="leg" id="l16"><span>todo dia menos quarta</span></div>
+        <div class="leg" id="l17"><span>a partir das 18h</span></div>
+        <div class="leg" id="l18"><span>pede pelo link!</span></div>
+        <div id="card">
+          <div class="hd"><img src="assets/img/logo.png" alt="" /><div class="nm"><div>Dan's Burger</div><small>1x Cheese Salad · delivery</small></div><div class="ag">agora</div></div>
+          <div class="trilho"><div class="linha"><i id="fill"></i></div><div class="passo" id="p0"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div><div class="rot">Confirmado</div></div><div class="passo" id="p1"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 3.4 4.6 5.2 4.6 9.6A4.6 4.6 0 0 1 7.4 12.6c0-2.2 1.2-3.4 2.1-4.6.3 1.4 1 2.3 2 2.8C11.2 8.2 11.4 5.6 12 3z"/></svg></div><div class="rot">Na brasa</div></div><div class="passo" id="p2"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5a7.5 5 0 0 1 15 0z"/><path d="M4 13.5h16"/><path d="M5 16.5h14a1.5 1.5 0 0 1-1.5 2h-11A1.5 1.5 0 0 1 5 16.5z"/></svg></div><div class="rot">Montando</div></div><div class="passo" id="p3"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="17.5" cy="16.5" r="2.5"/><path d="M9 16.5h5.5l2-5h-4"/><path d="M4 11.5h5l1.5 2.5"/><path d="M15 7h2.5l1.5 4.5"/></svg></div><div class="rot">A caminho</div></div><div class="passo" id="p4"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div><div class="rot">Entregue</div></div></div>
+          <div class="sts"><div class="st" id="s0">Pedido confirmado</div><div class="st" id="s1">Seu burger está na brasa</div><div class="st" id="s2">Montando seu Cheese Salad</div><div class="st" id="s3">Saiu pra entrega</div><div class="st" id="s4">Pedido entregue!</div></div>
+        </div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div><div><div class="bib-ig-handle">@dansburgerpira</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+        <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="18.820" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="0.150" data-duration="0.9" data-track-index="30" data-volume="0.22"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.860" data-duration="0.9" data-track-index="31" data-volume="0.24"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/ping.mp3" data-start="2.430" data-duration="0.9" data-track-index="32" data-volume="0.22"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/ping.mp3" data-start="4.180" data-duration="0.9" data-track-index="33" data-volume="0.22"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/ping.mp3" data-start="7.560" data-duration="0.9" data-track-index="34" data-volume="0.22"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/ping.mp3" data-start="13.045" data-duration="0.9" data-track-index="35" data-volume="0.22"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/notification.mp3" data-start="14.710" data-duration="0.9" data-track-index="36" data-volume="0.34"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { y: -260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.3)", immediateRender: false }, 0.150);
+      tl.fromTo("#l0", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 0.000);
+      tl.set("#l0", { opacity: 0 }, 0.700);
+      tl.fromTo("#l1", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 0.690);
+      tl.set("#l1", { opacity: 0 }, 1.800);
+      tl.fromTo("#l2", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 1.790);
+      tl.set("#l2", { opacity: 0 }, 2.460);
+      tl.fromTo("#l3", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 2.450);
+      tl.set("#l3", { opacity: 0 }, 3.410);
+      tl.fromTo("#l4", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 3.400);
+      tl.set("#l4", { opacity: 0 }, 4.210);
+      tl.fromTo("#l5", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 4.200);
+      tl.set("#l5", { opacity: 0 }, 5.450);
+      tl.fromTo("#l6", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 5.440);
+      tl.set("#l6", { opacity: 0 }, 7.590);
+      tl.fromTo("#l7", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 7.580);
+      tl.set("#l7", { opacity: 0 }, 9.115);
+      tl.fromTo("#l8", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 9.105);
+      tl.set("#l8", { opacity: 0 }, 10.300);
+      tl.fromTo("#l9", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 10.290);
+      tl.set("#l9", { opacity: 0 }, 11.325);
+      tl.fromTo("#l10", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 11.315);
+      tl.set("#l10", { opacity: 0 }, 12.430);
+      tl.fromTo("#l11", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 12.420);
+      tl.set("#l11", { opacity: 0 }, 13.010);
+      tl.fromTo("#l12", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 13.000);
+      tl.set("#l12", { opacity: 0 }, 14.020);
+      tl.fromTo("#l13", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 14.010);
+      tl.set("#l13", { opacity: 0 }, 14.740);
+      tl.fromTo("#l14", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 14.730);
+      tl.set("#l14", { opacity: 0 }, 15.255);
+      tl.fromTo("#l15", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 15.245);
+      tl.set("#l15", { opacity: 0 }, 15.965);
+      tl.fromTo("#l16", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 15.955);
+      tl.set("#l16", { opacity: 0 }, 16.920);
+      tl.fromTo("#l17", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 16.910);
+      tl.set("#l17", { opacity: 0 }, 17.840);
+      tl.fromTo("#l18", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 17.830);
+      tl.set("#l18", { opacity: 0 }, 20.800);
+      tl.set("#p0 .bola", { backgroundColor: "#ffcf1f", color: "#111111", borderColor: "#ffcf1f" }, 2.430);
+      tl.set("#p0 .rot", { color: "#ffffff" }, 2.430);
+      tl.fromTo("#p0 .bola", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, 2.430);
+      tl.to("#fill", { width: "0%", duration: 0.45, ease: "power2.out" }, 2.330);
+      tl.fromTo("#s0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 2.510);
+      tl.set("#p1 .bola", { backgroundColor: "#ffcf1f", color: "#111111", borderColor: "#ffcf1f" }, 4.180);
+      tl.set("#p1 .rot", { color: "#ffffff" }, 4.180);
+      tl.fromTo("#p1 .bola", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, 4.180);
+      tl.to("#fill", { width: "25%", duration: 0.45, ease: "power2.out" }, 4.080);
+      tl.to("#s0", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 4.130);
+      tl.fromTo("#s1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 4.260);
+      tl.set("#p2 .bola", { backgroundColor: "#ffcf1f", color: "#111111", borderColor: "#ffcf1f" }, 7.560);
+      tl.set("#p2 .rot", { color: "#ffffff" }, 7.560);
+      tl.fromTo("#p2 .bola", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, 7.560);
+      tl.to("#fill", { width: "50%", duration: 0.45, ease: "power2.out" }, 7.460);
+      tl.to("#s1", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 7.510);
+      tl.fromTo("#s2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 7.640);
+      tl.set("#p3 .bola", { backgroundColor: "#ffcf1f", color: "#111111", borderColor: "#ffcf1f" }, 13.045);
+      tl.set("#p3 .rot", { color: "#ffffff" }, 13.045);
+      tl.fromTo("#p3 .bola", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, 13.045);
+      tl.to("#fill", { width: "75%", duration: 0.45, ease: "power2.out" }, 12.945);
+      tl.to("#s2", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 12.995);
+      tl.fromTo("#s3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 13.125);
+      tl.set("#p4 .bola", { backgroundColor: "#ffcf1f", color: "#111111", borderColor: "#ffcf1f" }, 14.710);
+      tl.set("#p4 .rot", { color: "#ffffff" }, 14.710);
+      tl.fromTo("#p4 .bola", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)", immediateRender: false }, 14.710);
+      tl.to("#fill", { width: "100%", duration: 0.45, ease: "power2.out" }, 14.610);
+      tl.to("#s3", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 14.660);
+      tl.fromTo("#s4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 14.790);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 17.860);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 17.860);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

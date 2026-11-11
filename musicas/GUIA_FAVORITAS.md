@@ -93,6 +93,7 @@ Sugestões de partida: ouça e troque se outra casar melhor.
 | 14 | Tela dividida | Trap Samba 2 ou Rock FantomStudio |
 | 15 | Teste do hambúrguer | Boom Bap Trap 3 nas perguntas; Rock na virada |
 | 16 | "A conta" | Do tema do cliente: pizzaria (Clima Italia, Tarantella pizza) ou hamburgueria (Rei do Hambúrguer) |
+| 17 | Rastreio do pedido | Hamburgueria instrumental animada (Rei do Hambúrguer, usada no Dan's; BURGER SHACK) |
 
 ## Fora das favoritas
 - `CAPCUT/<estilo>/`: o resto do cache, sem título, por estilo musical aproximado e com o BPM no nome.
