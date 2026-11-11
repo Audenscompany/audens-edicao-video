@@ -28,7 +28,13 @@
   (referência: reels da @burguer_fc). Salão, mesa de amigos vista de cima e lanche mordido não seguram o plano
   sozinhos: se a fala é "olha como tá cheio", mostre o lanche com o salão cheio desfocado atrás. Recorte de até
   ~1,3x para o lanche encher o quadro é aceito. Pedido do Lucas na Tia Penha v1 (11/11/2026).
-- **Estabilize os takes de mão.** Tremor de celular apareceu e foi pedido para tirar (Tia Penha v2, 11/11/2026).
+- **Lanche inteiro no quadro, sem laterais cortadas.** Close em que o pão ou a alface passam da borda e plano com o
+  lanche baixo e meia tela de bancada vazia foram reprovados juntos ("quero takes com o burguer no centro", Santo Burger
+  v1, 11/11/2026). Puxe os takes 4K em 1440x2560 (`hdrw`/`sdrw` no `projetos/santo-reels/mezz.sh`) para recentralizar
+  com `quadro=` sem perder nitidez; take 1080p em close não tem sobra: troque o trecho. Monte uma folha com
+  `projetos/santo-reels/comum/grade.py` (3 quadros por plano com grade 10x10) antes do build.
+- **Estabilize os takes de mão.** Suavização de 1 s (`ESTAB = 30`) em todo plano e 2 s nos de mão mais solta; 0,5 s
+  ainda deixou tremor (Santo v1). Meça o take bruto também: trecho que já treme mais de ~4 px não salva, troque. Tremor de celular apareceu e foi pedido para tirar (Tia Penha v2, 11/11/2026).
   O `montar_base` de `projetos/tiapenha-stories/comum/pipeline.py` estabiliza todo plano em 2 passadas (vidstab,
   suavização de 0,5 s para manter o movimento de câmera, `optzoom`) antes do zoom do plano, e devolve a nitidez
   com um `unsharp` leve (a interpolação tirava ~30%). Meça antes e depois com `comum/medir_tremida.py`:

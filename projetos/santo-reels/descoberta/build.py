@@ -27,23 +27,27 @@ FIM = round(VOZ_DUR + 2.1, 2)
 # ---------------------------------------------------------------- planos (take, segundo no take, instante do corte)
 P = lambda take, ini, t, **k: dict(take=take, ini=ini, t=round(t, 3), **k)  # noqa: E731
 PLANOS = [
-    P("IMG_1107", 0.3, 0.0, estab=0),                    # gancho: o Santo Burger triplo, cheddar escorrendo
-    P("IMG_1170", 1.0, s("pecado") - L),                 # "pecado": o Pecador nas luvas
-    P("IMG_1297", 1.2, s("salvação") - L, estab=0),      # "salvação": a Salvação nas luvas
-    P("IMG_1328", 2.6, s("é") - L),                      # "É o Santo Búrguer, lá em Interlagos": parede SANTO BURGER
-    P("IMG_1164", 6.4, s("o", 3) - L, estab=0),          # "O Pecador vem com": a tampa fecha o Pecador
-    P("IMG_1163", 30.7, s("duplo") - L, estab=0),        # "duplo bacon": a camada de bacon por cima
-    P("IMG_1165", 3.0, s("banana") - L, estab=0),        # "banana": close no bacon com banana
-    P("IMG_1293", 0.0, s("a", 2) - L, estab=0),          # "A Salvação leva abacaxi com mel"
-    P("IMG_3567", 0.6, s("no") - L, estab=0),            # "No Iluminado": bacon e banana montados
-    P("IMG_3571", 5.0, s("barbecue") - L),               # "o barbecue escorre por cima do bacon"
-    P("IMG_3545", 12.0, s("e", 3) - L, estab=0),         # "pra quem tá com muita fome ... Misericórdia"
-    P("IMG_3539", 0.0, s("com", 4) - L, estab=0),        # "dois blends e cebola caramelizada"
-    P("IMG_3526", 2.6, s("tudo") - L, estab=0),          # "Tudo no pão brioche chapeado"
-    P("IMG_1164", 7.8, s("abre") - L, estab=0),          # "Abre de terça a domingo..." (plano aberto, nas luvas)
-    P("IMG_1297", 4.0, s("pede") - L, estab=0),         # "Pede pelo link": a Salvação nas luvas
-    P("IMG_1170", 4.2, s("pecador", 2) - L),             # "Pecador"
-    P("IMG_1357", 3.5, s("salvação", 3) - L),           # "ou Salvação" até o fim: plano aberto, lanche inteiro (regra 16)
+    # v2 (11/11/2026): "quero takes com o burguer no centro e com uma estabilização melhor". Só planos com o lanche inteiro
+    # (saíram os closes com as laterais cortadas: 1107, 1170, 1297, 1165, 1293, 1164, 3567, 3545, 3539). Takes 4K entram em
+    # 1440x2560 (IMG_NNNNw) e quadro=(aproximação, [(fração do plano, cx, cy)]) põe o centro do lanche no centro do 9:16
+    # (centros marcados com comum/grade.py). Estabilização vidstab de 1 s em todos (comum/pipeline.py, ESTAB = 30).
+    P("IMG_1129w", 0.3, 0.0, quadro=(1.0, [(0, 0.50, 0.40), (1, 0.50, 0.40)])),            # gancho: Santo Burger triplo inteiro nas mãos
+    P("IMG_1169w", 0.5, s("pecado") - L, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),  # "pecado": o Pecador inteiro nas luvas
+    P("IMG_1356", 0.3, s("salvação") - L, estab=60),                                                   # "salvação": a Salvação inteira nas luvas
+    P("IMG_1328w", 2.6, s("é") - L, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),      # "É o Santo Búrguer, lá em Interlagos": parede SANTO BURGER
+    P("IMG_1166w", 0.5, s("o", 3) - L, quadro=(1.05, [(0, 0.46, 0.50), (1, 0.46, 0.50)])),  # "O Pecador vem com": inteiro, a câmera chega perto
+    P("IMG_1163w", 30.7, s("duplo") - L, quadro=(1.2, [(0, 0.44, 0.45), (1, 0.44, 0.45)])),  # "duplo bacon": o bacon vai por cima
+    P("IMG_1166w", 2.0, s("banana") - L, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),   # "banana": de perto, a banana entre o bacon
+    P("IMG_1290", 0.3, s("a", 2) - L, estab=60),                                                       # "A Salvação leva abacaxi com mel": inteira no prato
+    P("IMG_3570", 4.5, s("no") - L),                                                         # "No Iluminado": na mão, centralizado (só existe de perto)
+    P("IMG_3571", 5.0, s("barbecue") - L),                                                   # "o barbecue escorre por cima do bacon"
+    P("IMG_3681", 2.0, s("e", 3) - L, estab=60),                                                       # "pra quem tá com muita fome ... Misericórdia": inteiro no prato
+    P("IMG_3548w", 4.0, s("com", 4) - L, estab=60, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),  # "dois blends e cebola caramelizada": camadas, nas mãos
+    P("IMG_3526w", 2.6, s("tudo") - L, estab=60, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),   # "Tudo no pão brioche chapeado"
+    P("IMG_3682", 8.0, s("abre") - L, tripe=True),                                                       # "Abre de terça a domingo...": Misericórdia inteiro (sob o cartão)
+    P("IMG_3681", 6.0, s("pede") - L, estab=60),                                                       # "Pede pelo link": Misericórdia inteiro no prato (o 1328 de 6,4 s em diante tremia 4,4 px já no bruto)
+    P("IMG_1169w", 2.0, s("pecador", 2) - L, quadro=(1.0, [(0, 0.50, 0.50), (1, 0.50, 0.50)])),  # "Pecador"
+    P("IMG_1357", 3.5, s("salvação", 3) - L),                                                # "ou Salvação" até o fim: plano aberto (regra 16)
 ]
 
 # ---------------------------------------------------------------- blocos de grafismo (início, fim)

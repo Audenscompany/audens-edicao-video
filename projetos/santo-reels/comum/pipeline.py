@@ -13,7 +13,8 @@ TAKES = os.path.join(RAIZ, "takes")
 BRUTOS = os.path.join(RAIZ, "..", "..", "materiais_brutos", "tiapenha")
 FPS = 30
 SR = 48000
-ESTAB = 15  # estabilização padrão (quadros de suavização do vidstab); 0 desliga. Por plano: dict(..., estab=0)
+ESTAB = 30  # suavização do vidstab em quadros (1 s); 0 desliga. Santo v2 (11/11/2026): 15 (0,5 s) deixou tremor visível,
+            # "quero uma estabilização melhor". Por plano: dict(..., estab=N)
 
 
 def _pcm(path, sr=SR):
@@ -161,11 +162,14 @@ def montar_base(ad, planos, fim, saida="base.mp4", grade=None):  # sem filtro de
             # Estabilização em 2 passadas (vidstab). smoothing de 0,5 s tira o tremor da mão e mantém o movimento de
             # câmera intencional; optzoom esconde as bordas.
             # Pedido do Lucas na v2 da Tia Penha (11/11/2026): "melhora a estabilização".
+            # tripe=True (Santo v2): lanche parado, câmera de mão. O vidstab trava a câmera no 1º quadro (tripod) em vez de só
+            # suavizar; tirou o balanço que sobrava nos planos de prato.
+            tripe = ":tripod=1" if p.get("tripe") else ""
             trf = f"p{i:02d}.trf"  # caminho relativo: o "C:" quebraria a sintaxe do filtro
             subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{p['ini']:.3f}", "-i", src,
-                            "-an", "-vf", ",".join(vf + [f"vidstabdetect=shakiness=8:accuracy=15:result={trf}"]),
+                            "-an", "-vf", ",".join(vf + [f"vidstabdetect=shakiness=10:accuracy=15:stepsize=4{tripe}:result={trf}"]),
                             "-frames:v", str(n), "-f", "null", "-"], cwd=tmp, check=True)
-            vf += [f"vidstabtransform=input={trf}:smoothing={estab}:optzoom=1:interpol=bicubic",
+            vf += [f"vidstabtransform=input={trf}:smoothing={estab}{tripe}:optzoom=1:interpol=bicubic",
                    "unsharp=5:5:0.8:5:5:0"]  # devolve o detalhe que a interpolação tira (só nitidez, sem mexer na cor)
         if debug:
             # Base de conferência: só estabilizada, sem recorte, com grade 10x10 para marcar onde o lanche está.

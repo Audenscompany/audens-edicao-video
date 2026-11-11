@@ -58,6 +58,21 @@ Evitar: 3545 de 1,7 a 9 s (câmera vazia na bancada); 1170 depois de 8 s (câmer
 - Refazer: `python build.py` → `npx --yes hyperframes@0.8.212 render -q delivery -f 30 -o renders/render_vN.mp4` →
   `python mixar_musica.py renders/render_vN.mp4 ../../../exports/santo/santo_reels_descoberta_vN.mp4`.
 
+## v2 (11/11/2026) · `exports/santo/santo_reels_descoberta_v2.mp4`
+Feedback da v1, com prints do gancho (1107), do Pecador na tábua (1164), da Salvação (1293) e do Iluminado (3567):
+> "esses takes foram ruins o do misericórdia tbm, quero takes com o burguer no centro e com uma estabilização melhor"
+- Mesma narração e grafismos; só os planos mudaram. Saíram todos os closes com o lanche mais largo que o quadro e os
+  planos com o lanche baixo e muita bancada vazia. Entraram: 1129 (Santo Burger inteiro nas mãos), 1169 e 1166 (Pecador
+  inteiro), 1356 e 1290 (Salvação inteira), 3681 e 3682 (Misericórdia inteiro no prato, luz do dia), 3548 (Misericórdia
+  nas mãos). Takes 4K puxados em 1440x2560 (`hdrw`/`sdrw` no `mezz.sh`) e recortados com `quadro=` no centro do lanche.
+- Iluminado: só existe filmado de perto, na mão (3570/3571); ficou o trecho centralizado. Se reprovar de novo, pedir
+  regravação do Iluminado inteiro, de dia, no prato ou na mão com sobra nas laterais.
+- Estabilização: vidstab com suavização de 1 s em todos os planos (era 0,5 s e desligado em vários) e 2 s nos de mão
+  mais solta. Tremor médio por plano (`descoberta/tremor_v2.txt`, `comum/medir_tremida.py`): 0,2 a 1,3 px; o pão (3,7 px) é
+  a mão mexendo o pão, não a câmera. O 1328 de 6,4 s em diante tremia 4,4 px já no bruto e saiu do "Pede pelo link".
+  Modo tripé do vidstab só ajudou no 3682; nos planos com avanço de câmera ele piorou (até 8 px).
+- 34,0 s, -13,8 LUFS, trilha 12,4 dB sob a voz. Conferido no export: quadros de todos os planos, transcrição, volume.
+
 ## Alertas
 - Os stories de segunda-feira do Drive ("Comece a semana com o Santo", "Sua segunda merece pecado") convidam para pedir na
   segunda, mas o cardápio diz **segunda fechado**. Vale avisar a social media.

@@ -1,0 +1,17 @@
+ 0.00- 3.33s  tremor médio   0.4 px  pico   1.2 px
+ 3.33- 4.11s  tremor médio   0.5 px  pico   1.3 px
+ 4.11- 4.85s  tremor médio   0.8 px  pico   2.7 px
+ 4.85- 7.55s  tremor médio   0.3 px  pico   0.7 px
+ 7.55- 8.83s  tremor médio   0.2 px  pico   0.8 px
+ 8.83- 9.73s  tremor médio   0.6 px  pico   1.1 px
+ 9.73-10.35s  tremor médio   0.2 px  pico   0.4 px
+10.35-12.73s  tremor médio   1.3 px  pico   4.1 px
+12.73-13.95s  tremor médio   0.4 px  pico   2.0 px
+13.95-16.17s  tremor médio   0.4 px  pico   1.8 px
+16.17-19.29s  tremor médio   1.0 px  pico   2.5 px
+19.29-22.17s  tremor médio   1.1 px  pico   5.7 px
+22.17-24.51s  tremor médio   3.7 px  pico  14.8 px
+24.51-27.65s  tremor médio   0.6 px  pico   1.3 px
+27.65-29.93s  tremor médio   0.9 px  pico   3.5 px
+29.93-30.63s  tremor médio   0.4 px  pico   1.0 px
+30.63-33.93s  tremor médio   0.5 px  pico   1.6 px

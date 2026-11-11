@@ -37,7 +37,11 @@ Atualize a ficha depois de cada aprovação.
 - Drive: "12 - SANTO BURGUER / Santo Burger Linhares" (vídeos por lanche, "⭐ MELHORES TAKES"), "03 - SANTO BURGUER - SOCIAL
   MEDIA". "SANTO BURGUER ATIBAIA" é outra loja. Takes claros, de dia, parede "SANTO BURGER" ao fundo; a maioria é HDR (HLG).
 - Já rodando antes da Audens Edição: ASMR (AD01) e depoimento contra app (GTL out/2026).
-- Feitos: reels descoberta estilo 04 v1 (11/11/2026, `santo-reels`).
+- Takes com o lanche inteiro e centralizado: 1129 (Santo Burger nas mãos), 1166/1169 (Pecador), 1290/1356/1357
+  (Salvação), 3681/3682 (Misericórdia de dia). Ruins (closes cortados nas laterais ou lanche baixo): 1107, 1164, 1165,
+  1170, 1293, 1297, 3545, 3567; 1328 treme muito de 6 s em diante. O Iluminado só foi filmado de perto (3570/3571).
+- Feitos: reels descoberta estilo 04 v1 e v2 (11/11/2026, `santo-reels`). v1 reprovada pelos takes (lanche cortado,
+  fora do centro, tremido); v2 com takes inteiros, recorte no centro e estabilização de 1 s.
 
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
