@@ -18,6 +18,23 @@ depois de ver um vídeo de um amigo feito com ela. Ainda não usada numa peça n
 - As duas são padrão: Mariana é mais enérgica ("animada", bom para oferta e fome); Malu é mais tranquila e explicada
   (descoberta, diferenciais, passo a passo). Escolher pela peça; outra voz só se o Arthur pedir.
 
+## Opções ElevenLabs para troca de voz (salvas em 12/11/2026)
+Lista testada quando o Arthur pediu "outra voz" no combo da Rota da Pizza. Todas casuais, de rede social, não locutor.
+Quando ele pedir troca de voz, mandar estas prévias primeiro (mais a padrão que não está em uso) e gerar só depois da escolha.
+
+| Voz | voice_id | Perfil | Prévia |
+|---|---|---|---|
+| **Ana Alice - Friendly and Clear** ✔ aprovada | `ORgG8rwdAiMYRug8RJwR` | Feminina, clara, simpática, casual | `amostras/elevenlabs_ana_alice_previa.mp3` |
+| Lucas - Social Media Voice | `7lu3ze7orhWaNeSPowWx` | **Masculina**, jovem, de rede social | `amostras/elevenlabs_lucas_previa.mp3` |
+| Alice - Brazilian Creator | `xMGbstDe7gGBMg3DqxOc` | Feminina, jovem, enérgica, de criadora | `amostras/elevenlabs_alice_creator_previa.mp3` |
+
+- **Ana Alice** foi a escolhida pelo Arthur e usada no `exports/rota/rota_combo_v1.mp4` (peça de oferta, estilo 11):
+  eleven_v3, `[excited]`, 1 geração com guarda "[pause] Valeu!" cortada. Primeiro take limpo: 57 palavras certas,
+  preço por extenso lido inteiro ("quarenta e nove e noventa e nove"), fim decai em silêncio sem cortar a última palavra.
+  Take cru: `amostras/elevenlabs_ana_alice_rota_combo.mp3`.
+- **Lucas** é a opção masculina casual quando a peça pedir voz de homem (antes de cair no Will, que é mais de VSL).
+- Lucas e Alice Creator ainda não foram usados numa peça: no primeiro uso, conferir tudo no Whisper.
+
 # VoiceStudio (vozes clonadas)
 
 Perfis clonados a partir de `referencias/referencias_narracao/` em 28/10/2026.

@@ -24,6 +24,12 @@
   casual e explicada. As duas são padrão: Mariana para oferta e fome (mais enérgica), Malu para descoberta, diferenciais
   e passo a passo. Outra voz só quando o Arthur pedir ou a peça exigir. A Malu ainda não foi usada numa peça nossa:
   no primeiro uso, conferir tudo no Whisper.
+- **Opções para troca de voz (12/11/2026)**, todas casuais, de rede social (prévias em `vozes/amostras/`):
+  - **"Ana Alice - Friendly and Clear"** (`ORgG8rwdAiMYRug8RJwR`), feminina e clara: **aprovada**, escolhida pelo Arthur
+    na oferta do combo da Rota da Pizza; 1º take limpo, preço por extenso lido inteiro, fim sem corte.
+  - "Lucas - Social Media Voice" (`7lu3ze7orhWaNeSPowWx`), masculina jovem: opção quando a peça pedir voz de homem.
+  - "Alice - Brazilian Creator" (`xMGbstDe7gGBMg3DqxOc`), feminina jovem e enérgica.
+  Quando o Arthur pedir outra voz, mande estas prévias (e a padrão que não está em uso) e gere só depois da escolha.
 - ElevenLabs aprovado: "Will - For VSL" (paulista, eleven_v3) na Mutinga. O "Gabriel — Friendly Brazilian Ad
   Voice" foi reprovado por parecer locutor de rádio.
 
