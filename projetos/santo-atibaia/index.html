@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+      
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      #somT { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: 2;
+              background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+      #somB { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px; z-index: 2;
+              background: linear-gradient(0deg, rgba(0,0,0,.6) 10%, rgba(0,0,0,0)); }
+      .leg { position: absolute; left: 0; right: 0; top: 1250px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+      .leg span { font-family: "Inter", sans-serif; font-weight: 800; font-size: 74px; color: #fff; letter-spacing: -0.015em; white-space: nowrap;
+                  text-shadow: 0 4px 18px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6); }
+      .leg em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.45em; color: #f3e6c4; letter-spacing: 0; line-height: 0.6; }
+      .leg em.so { font-size: 2.3em; }
+      .gig { position: absolute; left: 0; right: 0; top: 230px; display: flex; justify-content: center; z-index: 4; opacity: 0; }
+      .gig span { font-family: "Anton", sans-serif; font-size: 300px; line-height: 1; color: #ffd400; letter-spacing: 0.01em; white-space: nowrap;
+                  text-shadow: 0 10px 40px rgba(0,0,0,.55); -webkit-text-stroke: 3px rgba(255,255,255,.0); }
+      #g3 span { font-size: 240px; }
+      #preco { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 4; }
+      #preco .nome { font-family: "Instrument Serif", serif; font-style: italic; font-size: 170px; line-height: 1; color: #f3e6c4; opacity: 0;
+                     text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      #preco .valor { font-family: "Anton", sans-serif; font-size: 270px; line-height: 1; color: #ffd400; opacity: 0; margin-top: -6px;
+                      text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      #preco .valor small { font-size: 110px; margin-right: 14px; vertical-align: 0.9em; color: #fff; }
+      #preco .rot { font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 0.16em; color: #fff; opacity: 0; margin-top: 6px;
+                    text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 6; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1500px; display: flex; justify-content: center; z-index: 4; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 800; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.210" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="25.210" data-track-index="0" muted playsinline></video>
+        <div id="somT"></div><div id="somB"></div>
+        <div class="leg" id="l0"><span>duvido você ver isso</span></div>
+        <div class="leg" id="l1"><span>e não pedir <em>hoje</em></span></div>
+        <div class="leg" id="l2"><span>burger de 160 g</span></div>
+        <div class="leg" id="l3"><span>direto na grelha</span></div>
+        <div class="leg" id="l4"><span>bacon <em>estalando</em></span></div>
+        <div class="leg" id="l5"><span>e pão brioche</span></div>
+        <div class="leg" id="l6"><span>selado na manteiga</span></div>
+        <div class="leg" id="l7"><span>e olha essa</span></div>
+        <div class="leg" id="l8"><span>piscina de cheddar</span></div>
+        <div class="leg" id="l9"><span>mergulhada no cheddar</span></div>
+        <div class="leg" id="l10"><span>com farofa de bacon</span></div>
+        <div class="leg" id="l11"><span>ainda tem o Salada</span></div>
+        <div class="leg" id="l12"><span>o Bacon</span></div>
+        <div class="leg" id="l13"><span>e muito mais</span></div>
+        <div class="leg" id="l14"><span>é a Santo Burger</span></div>
+        <div class="leg" id="l15"><span>aqui em Atibaia</span></div>
+        <div class="leg" id="l16"><span>escolhe o seu</span></div>
+        <div class="leg" id="l17"><span>e pede pelo link</span></div>
+        <div class="gig" id="g1"><span>160G</span></div>
+        <div class="gig" id="g2"><span>BACON</span></div>
+        <div class="gig" id="g3"><span>CHEDDAR</span></div>
+        <div id="preco"><div class="nome">aberto</div><div class="valor">TODO DIA</div><div class="rot">A PARTIR DAS 18H · MENOS TERÇA</div></div>
+        <div id="flash"></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="bib-ig-handle">@santoburgeratibaia</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+        <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="23.210" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="4.590" data-duration="0.6" data-track-index="30" data-volume="0.14"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="9.080" data-duration="0.6" data-track-index="31" data-volume="0.14"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="3.470" data-duration="0.6" data-track-index="32" data-volume="0.22"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="5.790" data-duration="0.6" data-track-index="33" data-volume="0.2"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.320" data-duration="0.6" data-track-index="34" data-volume="0.2"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="16.035" data-duration="0.6" data-track-index="35" data-volume="0.14"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="20.110" data-duration="0.6" data-track-index="36" data-volume="0.2"></audio>
+        <audio id="sx7" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="22.020" data-duration="0.6" data-track-index="37" data-volume="0.24"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#l0", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 0.000);
+      tl.set("#l0", { opacity: 0 }, 1.380);
+      tl.fromTo("#l1", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 1.370);
+      tl.set("#l1", { opacity: 0 }, 2.930);
+      tl.fromTo("#l2", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 2.920);
+      tl.set("#l2", { opacity: 0 }, 4.670);
+      tl.fromTo("#l3", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 4.660);
+      tl.set("#l3", { opacity: 0 }, 5.810);
+      tl.fromTo("#l4", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 5.800);
+      tl.set("#l4", { opacity: 0 }, 6.810);
+      tl.fromTo("#l5", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 6.800);
+      tl.set("#l5", { opacity: 0 }, 7.660);
+      tl.fromTo("#l6", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 7.650);
+      tl.set("#l6", { opacity: 0 }, 9.160);
+      tl.fromTo("#l7", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 9.150);
+      tl.set("#l7", { opacity: 0 }, 9.660);
+      tl.fromTo("#l8", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 9.650);
+      tl.set("#l8", { opacity: 0 }, 10.860);
+      tl.fromTo("#l9", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 10.850);
+      tl.set("#l9", { opacity: 0 }, 11.860);
+      tl.fromTo("#l10", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 11.850);
+      tl.set("#l10", { opacity: 0 }, 13.295);
+      tl.fromTo("#l11", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 13.285);
+      tl.set("#l11", { opacity: 0 }, 14.440);
+      tl.fromTo("#l12", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 14.430);
+      tl.set("#l12", { opacity: 0 }, 14.870);
+      tl.fromTo("#l13", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 14.860);
+      tl.set("#l13", { opacity: 0 }, 16.115);
+      tl.fromTo("#l14", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 16.105);
+      tl.set("#l14", { opacity: 0 }, 16.970);
+      tl.fromTo("#l15", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 16.960);
+      tl.set("#l15", { opacity: 0 }, 18.050);
+      tl.fromTo("#l16", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 18.040);
+      tl.set("#l16", { opacity: 0 }, 18.660);
+      tl.fromTo("#l17", { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "back.out(2.2)", immediateRender: false }, 18.650);
+      tl.set("#l17", { opacity: 0 }, 19.915);
+      tl.fromTo("#g1", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out", immediateRender: false }, 3.470);
+      tl.to("#g1", { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, 4.550);
+      tl.fromTo("#g2", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out", immediateRender: false }, 5.790);
+      tl.to("#g2", { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, 6.690);
+      tl.fromTo("#g3", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out", immediateRender: false }, 10.320);
+      tl.to("#g3", { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, 10.740);
+      tl.fromTo("#preco .nome", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, 19.895);
+      tl.fromTo("#preco .valor", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "expo.out", immediateRender: false }, 20.110);
+      tl.fromTo("#preco .rot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "expo.out", immediateRender: false }, 21.080);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 22.020);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 22.020);
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, 4.690);
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, 9.180);
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, 16.135);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

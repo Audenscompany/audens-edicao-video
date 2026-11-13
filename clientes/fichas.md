@@ -43,6 +43,16 @@ Atualize a ficha depois de cada aprovação.
 - Feitos: reels descoberta estilo 04 v1 e v2 (11/11/2026, `santo-reels`). v1 reprovada pelos takes (lanche cortado,
   fora do centro, tremido); v2 com takes inteiros, recorte no centro e estabilização de 1 s.
 
+## Santo Burger · Atibaia (SP)
+- Outra loja da marca (não é a de Linhares). Instagram [@santoburgeratibaia](https://www.instagram.com/santoburgeratibaia/) · cardápio
+  [Cardápio Web](https://app.cardapioweb.com/santo_burgerr_) (dois "r"). Praça Sebastião Teixeira, 715, Atibaia Jardim. Só delivery.
+- Todo dia a partir das 18h, **terça fechado** (fechamento diverge entre cardápio e bio: na peça, só "a partir das 18h").
+- Campeão: Piscina de Cheddar. Todos com burger de 160 g e brioche selado na manteiga.
+- Drive "SANTO BURGUER ATIBAIA": 74 fotos claras e 4 vídeos (grelha; montagem do Salada com figurinha "0%/100%" queimada e
+  clarão de 13,2 a 14,2 s; dois reels já editados, inúteis). Fotos de sobremesa não estão no cardápio.
+- Voz: Mariana; "Santo Búrguer" no texto sai certo.
+- Feitos: fome estilo 01 v1 (13/11/2026, `santo-atibaia`), sem preço.
+
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
 - "Desde 1997", hambúrguer caseiro gourmet. Terça a domingo, 19h às 00h. Cor: vermelho do logo.
