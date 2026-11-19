@@ -1,0 +1,78 @@
+# Artesanato da Pizza · 3 peças premium v1 (18/11/2026)
+
+Cliente novo: Artesanato da Pizza, Alípio de Melo, Belo Horizonte (@artesanatodapizza, "desde 2015"). Ticket mais alto,
+pedido do Arthur: trabalhar o produto de forma **premium**, 3 modelos diferentes, **sem a peça de diferenciais**.
+Fatos e fontes em `copy.md`. Nenhuma peça tem preço; todas fecham com dias e horário + card do Instagram (biblioteca 01).
+
+| Peça | Estilo | Voz / som | Export |
+|---|---|---|---|
+| "Feita à mão" | 05 Editorial serifado | Malu, Pizza e Tarantella (pinegroove, 87 BPM) | `exports/artesanato/artesanato_editorial_v1.mp4` (27,0 s, -14,6 LUFS, trilha 12,4 dB sob a voz) |
+| "Do forno à mesa" | 03 ASMR sem voz | só o som dos takes (Demucs), sem música | `exports/artesanato/artesanato_asmr_v1.mp4` (25,2 s, -14,0 LUFS) |
+| "Convite" de confraternização | **novo**, candidato ao nº 19 | Mariana [excited], Italian Pizza (Kley Kley, 100 BPM) | `exports/artesanato/artesanato_convite_v1.mp4` (27,7 s, -14,4 LUFS, trilha 12,0 dB sob a voz) |
+
+## Takes
+- Drive 1vhmnArL89EmU-P8SwllKGKMveMRaWeHL: 174 arquivos (~90 vídeos iPhone HLG em pé com rotação, 4K e 1080p; ~80 fotos HEIC;
+  5 JPG do salão com luzes 1200x1600). Lista completa em `takes/ids_drive.txt`, medidas em `takes/probe.txt`.
+- Usados em `takes/ids_usar.txt` (códigos D massa, M montagem, Q queijo, F forno, C corte/mesa, V vinho, S salão, P pizza doce,
+  SF fotos do salão). `bash mezz.sh` busca de novo (libplacebo spline+perceptual: cor conferida com a miniatura do Drive).
+  Os mezaninos não usados foram apagados (D3, M2, Q1, Q3, Q4, F2, F4, P3, P4, B1, S5, S6, S7); o mezz.sh refaz se precisar.
+- Fora das peças: massas (espaguete, lasanha, canelone, conchiglione), petit gâteau e taças de sorvete. Parecem ser a "nova fase"
+  do post de 14/11, mas o cardápio é só no catálogo do WhatsApp e não deu para conferir. Dois reels já editados pelo cliente
+  (copy_4D7273D0, copy_A071288F) e os vídeos 1024x576 também ficaram fora.
+
+## Peça 1 · Editorial (`../artesanato-editorial`)
+- Voz Malu (fhtZMBwha5du5OxuvexO), eleven_v3, 1 geração com guarda "[pause] Beijo!" cortada no silêncio (27,38 s), colada em
+  1 passada (→ 24,68 s). Whisper sem pista: 75 palavras certas, 186 ppm, fim decai a -90 dB. Take cru em `vozes/malu_take1.mp3`.
+- Blocos: rótulo Inter espaçado + Playfair Black + Instrument Serif itálico creme; números (2015, 50, 18h) no amarelo do logo #f7c23a.
+  Pop/whoosh baixos em cada palavra grande. Planos de 1,3 a 2,7 s em velocidade normal; duas fotos do salão (SF1, SF4).
+- Refazer: `python build.py base`, `npx hyperframes@0.8.212 render -o renders/render_vN.mp4`,
+  `python mixar_musica.py renders/render_vN.mp4 ../../exports/artesanato/artesanato_editorial_vN.mp4`.
+
+## Peça 2 · ASMR sem voz (`../artesanato-asmr`)
+- 13 planos (massa no ar, mãos abrindo a massa, molho, pimentão, cebola, ovo e milho, queijo, forno, pizza saindo, cortador,
+  queijo puxando no salão, vinho, fatia saindo da mesa). Sussurros "queijo até a borda." e "agora olha isso.".
+- Som: Demucs (htdemucs) em cada take, bateria + baixo + outros em `assets/audio/sem_voz`, mixado com `biblioteca/11/som_asmr.py`
+  (leito do forno F2 a -38 dB). Fala: o stem de voz de cada trecho usado fica entre -53 e -89 dB; o Whisper "ouve" frases em cima
+  do raspar da pá (no_speech 0,6-0,8), é alucinação.
+- Refazer: `python build.py base`, `python build.py audio`, render, `som_asmr.exportar(...)`.
+
+## Peça 3 · Convite (`../artesanato-convite`)
+- Gancho do momento: "Já decidiu onde vai ser a confraternização de fim de ano?". Um convite de papel creme com borda dourada
+  dupla sobe girando ("Confraternização / de fim de ano / Local: ?" → "Artesanato da Pizza"), sai para o salão e a comida com
+  legendas em serifa itálica, e volta no fim sendo preenchido no tempo da voz: ocasião trocando (Aniversário → Formatura →
+  Confraternização), Reservas com o WhatsApp da Karla (31) 99797-0005 e Quando (quarta a domingo, a partir das 18h).
+- Voz Mariana (tZ2oxQJXfOrGrN7iKnta), eleven_v3, [excited], guarda "[pause] Valeu!" cortada (30,04 s), colada em 1 passada
+  (→ 25,24 s). Whisper sem pista: 80 palavras certas ("Karla" sai "Carla", que soa igual), 194 ppm, fim decai a -90 dB.
+- A Mariana saiu mais baixa aqui: `mixar_musica.py` põe o leito 5,3 dB sob a voz antes do ducking (dá 12 dB depois).
+- Se aprovado, vira o **estilo 19** ("Convite": reserva de espaço, eventos, datas) e sobe para a pasta 01 do Drive.
+
+## Para conferir com o cliente
+- Vinho: os takes mostram vinho servido na mesa e a voz do convite fala "vinho pra brindar". Confirmar que servem vinho.
+- Número de reserva: usei o da Karla (31) 99797-0005, que é o dos posts de reserva; o da caixa é (31) 98582-8505.
+- Horário: post de 08/10 (qua, qui, dom 18h-23h; sex e sáb 18h-23h30). Os vídeos dizem só "de quarta a domingo, a partir das 18h".
+
+## v2 (19/11/2026): ajustes da cliente (Alice)
+Pedido: "remover as legendas durante o vídeo e deixar só as do final" (ASMR); "mudar a voz pra mesma voz do outro vídeo, achei essa
+muito IA" (convite); "tentar melhorar a qualidade desses vídeos" (prints do convite, legendas sobre o salão). "De resto, está ok."
+- **ASMR v2** (`exports/artesanato/artesanato_asmr_v2.mp4`): sem "som ligado" e sem os dois sussurros; só o fechamento (dias,
+  horário, card do Instagram). Takes com limpeza leve + nitidez (`hqdn3d=2:2:5:5,unsharp=5:5:0.6`, cor intacta), zoom de abertura
+  1,10 → 1,05, render `--quality delivery --crf 14`. Som igual à v1.
+- **Convite v2** (`exports/artesanato/artesanato_convite_v2.mp4`): voz trocada para a **Malu** (a mesma do editorial), 1 geração
+  com guarda "[pause] Beijo!", colada (28,79 → 25,32 s), 80 palavras certas, fim a -78 dB. Take cru em `vozes/malu_take1.mp3`;
+  a Mariana da v1 ficou em `vozes/narracao_mariana_v1.wav`.
+  Qualidade: o que deixava os prints "sujos" era a faixa escura atrás das legendas e a sombra larga do texto. Agora as legendas
+  são **etiquetas de papel creme com borda dourada** (mesma linguagem do convite), uma por plano e presas aos cortes ("pizza saindo
+  do forno" caía nos azeites, agora cai no forno). Mesma limpeza/nitidez nos takes, zoom máx. 1,04, render em qualidade alta.
+  Trilha 12,0 dB sob a voz (`mixar_musica.py` voltou para 2,8 dB, valor da Malu).
+- Editorial sem mudança (v1).
+- Mandar como **documento** no WhatsApp: enviado como vídeo, o WhatsApp recomprime e a qualidade cai de novo.
+
+## v3 convite / v3 ASMR / v2 editorial (19/11/2026): takes "tremidos"
+Arthur: "tem vários vídeos que ficam meio tremidos... acho que você está mexendo na originalidade deles".
+- Causa (medida com `medir_tremor.py`, correlação de fase entre quadros): o zoom lento por quadro (`scale` com largura inteira +
+  `crop`) andava em degraus de 2 px e fazia o plano tremer 5 a 8x mais que o take (0,2 px → 0,9-1,65 px).
+- Correção nos três: vídeo entra **exatamente como gravado** (sem zoom, sem hqdn3d/unsharp). Fotos do salão com zoom suave feito
+  a 4x (zoompan em 4320x7680 → 1080x1920, 0,1 px). Conferido nos exports: mural 0,18 = take 0,18; pimentão 0,24 ≈ take 0,23.
+- Exports: `artesanato_convite_v3.mp4` (Malu, etiquetas de papel), `artesanato_asmr_v3.mp4` (sem textos no meio),
+  `artesanato_editorial_v2.mp4` (mesma montagem da v1). v1 do convite e do ASMR foram para a Lixeira.
+- O mesmo zoom em degraus está na biblioteca 10 (`cortes_zoom.py`) e nos builds de rubin, dans, santo, rota e doguito-comparacao.

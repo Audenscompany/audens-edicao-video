@@ -18,3 +18,9 @@ Export: `exports/dans/dans_time_v1.mp4` (27,5 s, 1080x1920, -14,3 LUFS, trilha 1
 
 ## v2 (11/11/2026): pronúncia do nome
 Arthur: a voz dizia "dens"; o certo é Dan's com A. Só as frases com o nome foram regeradas com a grafia "Dans" (escolhida por ele de ouvido) e emendadas nas pausas (`../dans-pronuncia/emendar_dans.py`); o resto da narração e da edição é o mesmo. Export: `exports/dans/dans_time_v2.mp4`.
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/dans/dans_time_v3.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh dans-time <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

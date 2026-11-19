@@ -62,8 +62,8 @@ def base():
             src = os.path.join(HERE, "takes", take + ".jpg")
             d = fr / FPS
             # foto 3:4 -> 9:16 com aproximação lenta de 6 %
-            vf = (f"scale=1440:1920,crop=1080:1920,scale=w='1080*(1+0.06*t/{d:.3f})':h=-2:eval=frame:flags=lanczos,"
-                  f"crop=1080:1920,format=yuv420p")
+            # 19/11/2026: avanço de 6 % feito a 4x (zoompan); o scale por quadro andava em degraus e tremia
+            vf = f"scale=4320:7680:force_original_aspect_ratio=increase:flags=lanczos,crop=4320:7680,zoompan=z='1.0+(1.06-1.0)*on/{max(fr - 1, 1)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p"
             cmd = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", src, "-vf", vf,
                    "-frames:v", str(fr), "-r", str(FPS), "-c:v", "libx264", "-preset", "fast", "-crf", "14", o]
         else:

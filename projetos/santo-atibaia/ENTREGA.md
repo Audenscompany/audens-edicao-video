@@ -16,3 +16,9 @@ Export: `exports/santo_atibaia/santo_atibaia_fome_v1.mp4` (25,2 s, 1080x1920, -1
 - Trilha: Rei do Hambúrguer - TheTrend (122 BPM, instrumental), favoritas/Hamburgueria.
 - Refazer: `bash mezz.sh` (se os takes foram apagados), `python build.py base`,
   `npx hyperframes@0.8.212 render -o renders/render_vN.mp4`, `python mixar_musica.py renders/render_vN.mp4 ../../exports/santo_atibaia/santo_atibaia_fome_vN.mp4`.
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/santo_atibaia/santo_atibaia_fome_v2.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh santo-atibaia <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

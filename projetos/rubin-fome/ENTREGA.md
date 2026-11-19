@@ -9,3 +9,9 @@ Export: `exports/rubin/rubin_fome_v2.mp4` (22,2 s, 1080x1920, -14 LUFS, trilha 1
 - Grafismo: legenda palavra por palavra em Inter; FOME, BACON e CHEDDAR em Anton vermelho; sensação em Instrument Serif creme; flash em 3 cortes; card do Instagram (biblioteca 01).
 - Trilha: musica.mp3 = rubin musica_b (ElevenLabs Music, sem vocal pelo Demucs).
 - Refazer: `python build.py base`, render, depois `python mixar_musica.py renders/render_v3.mp4 ../../exports/rubin/rubin_fome_v2.mp4`.
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/rubin/rubin_fome_v3.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh rubin-fome <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

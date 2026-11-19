@@ -12,3 +12,9 @@ Export: `exports/rubin/rubin_asmr_v1.mp4` (23 s, 1080x1920, -15,7 LUFS). Sem voz
 - Texto: "escuta esse bacon." e "agora olha o cheddar." (Instrument Serif creme), "Rubi'n Grill",
   "R$ 22,99 · todo dia a partir das 18h" (cardápio de 09/11/2026) e card do Instagram (biblioteca 01).
 - Refazer: `python build.py base`, `python build.py audio`, render, e depois juntar o asmr.wav com o loudnorm I=-14 (ver histórico).
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/rubin/rubin_asmr_v3.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh rubin-asmr <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

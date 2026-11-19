@@ -57,7 +57,7 @@ def base():
         src = os.path.join(TAKES, take + ".mp4")
         if ss + d > dur(src):
             print(f"AVISO: {take} passa do fim ({ss + d:.2f}>{dur(src):.2f}), congela o último quadro")
-        z = f"({z0}+({z1}-{z0})*min(t/{d:.3f},1))"
+        z = f"{min(z0, z1)}"   # 19/11/2026: sem zoom animado (o zoom por quadro andava em degraus e tremia); enquadramento fixo, o mais aberto dos dois
         vf = (f"tpad=stop_mode=clone:stop_duration=6,scale=w='trunc(1080*{z}/2)*2':h=-2:eval=frame:flags=bicubic,"
               f"crop=1080:1920,setsar=1,format=yuv420p")
         o = os.path.join(foot, f"shot_{i:02d}.mp4")

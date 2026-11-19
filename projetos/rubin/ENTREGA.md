@@ -36,3 +36,9 @@ Os VID_2025* são stories antigos com texto queimado; ficaram fora.
 - Preço R$ 22,99 lido no anota.ai em 09/11/2026: reconferir se o anúncio demorar a subir.
 - A foto do letreiro tem um outro burger (duplo com salada) e uma lata de Fanta ao fundo.
 - O cardápio do anota.ai não tem pizza, embora o Instagram anuncie; pizza ficou fora.
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/rubin/rubin_diferenciais_v4.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh rubin <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

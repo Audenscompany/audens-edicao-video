@@ -13,6 +13,9 @@ O vídeo de referência de cada estilo está no Drive, com o mesmo número e nom
 - **Preço:** só entra quando é o argumento da peça (oferta real, concorrência, "a conta"), e um só. Desejo, marca,
   diferenciais e ASMR fecham com dias e horário de funcionamento + card do Instagram (biblioteca 01).
 
+> **19/11/2026:** as referências 01, 03, 17 e 18 da pasta do Drive foram trocadas pelas versões sem zoom (mesmo link).
+> Nenhum estilo usa mais zoom animado no vídeo (ver [takes, imagem e cor](05_takes_imagem_e_cor.md#sem-zoom-animado-19112026)).
+
 | Nº | Estilo | Do que se trata | Quando usar | Preço | Modelo | Referência |
 |---|---|---|---|---|---|---|
 | **01** | **Edição "fome"** | Corte seco a cada ~1 s no tempo da voz, take original sem zoom (desde 19/11), flash em 3 cortes. Legenda Inter branca de 2 a 4 palavras, palavra gigante em Anton amarelo vivo só nos gatilhos (FOME, BACON, CHEDDAR), sensação em Instrument Serif creme (*estalando*). Voz enérgica do dia a dia | Desejo narrado, preparo do lanche; oferta do dia | Só se for oferta real (um, "os dois por R$ X") | `dans-promo` (referência desde 10/11, **oferta**), `rubin-fome` (desejo, sem preço) · [bib. 10](../biblioteca/10_edicao_fome/LEIAME.md) | [▶ 01](https://drive.google.com/file/d/1sBG5A1IBeynQPpZKHSMLC_QBSR-wWCjz/view) |

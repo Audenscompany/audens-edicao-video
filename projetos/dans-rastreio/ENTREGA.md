@@ -30,3 +30,9 @@ Na v3 a primeira frase regerada saiu "pé...de no Dans" (silêncio dentro do "pe
 
 ## v5 (11/11/2026): "Dans" sem esticar, aprovado
 Na v4 o "Dans" no fim da frase saía esticado ("daaans", 0,5 s). Regerei "...pede no Dans: pedido confirmado..." (nome no meio da frase, ~0,3 s) e usei só o trecho até o "Dans" (`../dans-pronuncia/emendar_rastreio5.py`); o "Pedido confirmado..." é o original. Arthur aprovou a narração antes de remontar. Export: `exports/dans/dans_rastreio_v5.mp4`, também a referência 17 no Drive.
+
+## Sem zoom (19/11/2026)
+Arthur viu os takes "tremidos": o zoom lento por quadro andava em degraus de 2 px. `base()` agora usa enquadramento fixo
+(o mais aberto dos dois zooms, na prática o take original); fotos com avanço suave feito a 4x (zoompan). Mesma montagem,
+voz, textos e trilha da versão aprovada; render `--quality delivery --crf 14`. Export: `exports/dans/dans_rastreio_v6.mp4`. Refazer:
+`bash ../refazer_sem_zoom.sh dans-rastreio <cliente>/<arquivo>.mp4` (depois de `python build.py base`).

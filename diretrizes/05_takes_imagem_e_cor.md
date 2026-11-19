@@ -56,6 +56,12 @@
 - **Meça:** `biblioteca/10_edicao_fome/medir_tremor.py <video> <início> <duração>` no take e no plano montado. Os dois
   números têm de bater. Pedido de "mais qualidade": tire faixas escuras e sombras largas atrás do texto, renderize
   com `--quality delivery --crf 14` e mande como documento no WhatsApp (como vídeo ele recomprime).
+- **Peças antigas refeitas (19/11/2026):** Dan's (promo v3, dividir v3, rastreio v6, times v3), Doguito comparação v2,
+  Rota (fome v2, combo v2), Rubi'n (diferenciais v4, ASMR v3, fome v3) e Santo Atibaia (fome v2, rastreio v3) saíram de
+  novo sem zoom: no `base()` de cada uma, `z = min(z0, z1)` (enquadramento fixo, na prática o take original) e foto com
+  zoompan a 4x. Script: `projetos/refazer_sem_zoom.sh projeto cliente/arquivo.mp4 ...`. Confira plano montado contra o
+  take (diferença de 1-3 níveis = só compressão); medir tremido no vídeo final engana (cortes, texto animado, take com
+  taxa de quadros variável, como o RD3 da Rota a ~39,5 fps). Projeto antigo que você for reaproveitar: troque o zoom antes.
 
 ## Cor
 - **Nenhum filtro.** Sem LUT, contraste, saturação ou "Aprimorar" do CapCut. "Tire todo o filtro, deixe original."

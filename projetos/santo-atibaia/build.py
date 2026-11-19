@@ -57,12 +57,14 @@ def base():
         t1 = END if i == len(SHOTS) - 1 else CUTS[i + 1]
         fr = round(t1 * FPS) - round(t0 * FPS)
         d = fr / FPS
-        z = f"({z0}+({z1}-{z0})*min(t/{d:.3f},1))"
+        z = f"{min(z0, z1)}"   # 19/11/2026: sem zoom animado (o zoom por quadro andava em degraus e tremia); enquadramento fixo, o mais aberto dos dois
         zoom = (f"scale=w='trunc(1080*{z}/2)*2':h=-2:eval=frame:flags=bicubic,crop=1080:1920,setsar=1,format=yuv420p")
         o = os.path.join(foot, f"shot_{i:02d}.mp4")
         if take.startswith("F"):
             entrada = ["-loop", "1", "-framerate", str(FPS), "-i", os.path.join(HERE, "takes", take + ".jpg")]
-            vf = "scale=1080:1920:flags=lanczos,setsar=1," + zoom
+            # foto: avanço suave feito a 4x (zoompan), sem degrau
+            vf = (
+                f"scale=4320:7680:force_original_aspect_ratio=increase:flags=lanczos,crop=4320:7680,zoompan=z='{z0}+({z1}-{z0})*on/{max(fr - 1, 1)}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p")
         else:
             src = os.path.join(HERE, "takes", take + ".mp4")
             if ss + d > dur(src):
