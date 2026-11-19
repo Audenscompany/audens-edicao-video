@@ -36,13 +36,26 @@
 - **Estabilize os takes de mão.** Suavização de 1 s (`ESTAB = 30`) em todo plano e 2 s nos de mão mais solta; 0,5 s
   ainda deixou tremor (Santo v1). Meça o take bruto também: trecho que já treme mais de ~4 px não salva, troque. Tremor de celular apareceu e foi pedido para tirar (Tia Penha v2, 11/11/2026).
   O `montar_base` de `projetos/tiapenha-stories/comum/pipeline.py` estabiliza todo plano em 2 passadas (vidstab,
-  suavização de 0,5 s para manter o movimento de câmera, `optzoom`) antes do zoom do plano, e devolve a nitidez
+  suavização de 0,5 s para manter o movimento de câmera, `optzoom`) antes do zoom do plano (zoom que hoje não se usa mais,
+  ver "Sem zoom animado"), e devolve a nitidez
   com um `unsharp` leve (a interpolação tirava ~30%). Meça antes e depois com `comum/medir_tremida.py`:
   tremor médio abaixo de ~1 px por plano.
 - **Lanche no centro do quadro.** "Os hambúrgueres estão fora de enquadramento" (Tia Penha v3, 11/11/2026). Marque o
   centro do lanche no começo, meio e fim de cada plano (base `ENQ_DEBUG=1`, grade 10x10) e use `quadro=` no build: o
   recorte 9:16 segue o lanche. Take 4:3 entra inteiro (1440 px) para sobrar espaço. Se o lanche já está cortado na borda
   do take original, troque o trecho ou o take: recorte não inventa o que não foi filmado.
+
+## Sem zoom animado (19/11/2026)
+- **O take entra exatamente como foi gravado.** Nada de zoom lento por plano, nem `unsharp`/`hqdn3d` para "melhorar".
+  O zoom com `scale=w='trunc(1080*z/2)*2':eval=frame,crop` anda em degraus de 2 px: os planos tremiam 5 a 8x mais
+  que o take (0,2 px → 0,9-1,65 px) e o Arthur viu na hora ("vídeos meio tremidos... você está mexendo na
+  originalidade"). Nem o zoom supersampled (zoompan a 4x) volta ao original (0,41 contra 0,23 px).
+- Recorte **fixo** (enquadrar o lanche, até ~1,3x) continua valendo: o que treme é o zoom que muda a cada quadro.
+- **Foto parada** pode ter avanço suave: amplie a foto a 4320x7680 e use `zoompan` para 1080x1920 (`foto()` em
+  `biblioteca/10_edicao_fome/cortes_zoom.py`, mede 0,1 px).
+- **Meça:** `biblioteca/10_edicao_fome/medir_tremor.py <video> <início> <duração>` no take e no plano montado. Os dois
+  números têm de bater. Pedido de "mais qualidade": tire faixas escuras e sombras largas atrás do texto, renderize
+  com `--quality delivery --crf 14` e mande como documento no WhatsApp (como vídeo ele recomprime).
 
 ## Cor
 - **Nenhum filtro.** Sem LUT, contraste, saturação ou "Aprimorar" do CapCut. "Tire todo o filtro, deixe original."

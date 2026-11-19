@@ -48,10 +48,13 @@ Atualize a ficha depois de cada aprovação.
   [Cardápio Web](https://app.cardapioweb.com/santo_burgerr_) (dois "r"). Praça Sebastião Teixeira, 715, Atibaia Jardim. Só delivery.
 - Todo dia a partir das 18h, **terça fechado** (fechamento diverge entre cardápio e bio: na peça, só "a partir das 18h").
 - Campeão: Piscina de Cheddar. Todos com burger de 160 g e brioche selado na manteiga.
-- Drive "SANTO BURGUER ATIBAIA": 74 fotos claras e 4 vídeos (grelha; montagem do Salada com figurinha "0%/100%" queimada e
-  clarão de 13,2 a 14,2 s; dois reels já editados, inúteis). Fotos de sobremesa não estão no cardápio.
-- Voz: Mariana; "Santo Búrguer" no texto sai certo.
-- Feitos: fome estilo 01 v1 (13/11/2026, `santo-atibaia`), sem preço.
+- Drive "SANTO BURGUER ATIBAIA": 74 fotos claras e, desde 13/11, 45 vídeos (grelha com fumaça, torre de burgers na espátula,
+  queijo na grelha em paisagem, montagens do Bacon e do Salada duplos, Batata Supreme sendo feita e embalada, Piscina na caixa,
+  clientes comendo (DJI e IMG_02xx vêm 1920x1080 com rotação: são verticais, não recortar)). A montagem f20aca2a tem figurinha "0%/100%" queimada e clarão de 13,2 a 14,2 s; 4E99C583 tem
+  "CLICA AQUI E PEDE O SEU"; reels do CapCut com texto ficam fora. Sobremesas das fotos e vídeos não estão no cardápio.
+- Listar a pasta inteira: `fetch('/embeddedfolderview?id=ID')` numa aba do Drive (a lista virtualiza e só mostra 50).
+- Voz: Mariana e Malu; "Santo Búrguer" no texto sai certo. A Malu sai ~5 dB mais alta: acertar a trilha pela voz.
+- Feitos: fome estilo 01 v1 (`santo-atibaia`) e rastreio estilo 17 v2 (`santo-rastreio`, fecho com o menino sorrindo), ambos 13/11/2026, sem preço.
 
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
@@ -136,6 +139,14 @@ Atualize a ficha depois de cada aprovação.
 
 ## Turco · Goiânia (GO)
 - Black Week (todos os burgers). Voz guia local.
+
+## Artesanato da Pizza · Alípio de Melo, Belo Horizonte (MG)
+- @artesanatodapizza, "desde 2015", mais de 50 sabores, salão ampliado para aniversários e confraternizações. Ticket alto:
+  peças **premium**. Horário: quarta a domingo a partir das 18h (qua, qui, dom até 23h; sex e sáb até 23h30). Reservas
+  só por WhatsApp, (31) 99797-0005 Karla. Cardápio só no catálogo do WhatsApp (massas e sobremesas do Drive não conferidas).
+- BH: voz guia local proibida. A cliente achou a Mariana "muito IA": use a **Malu**. Ela pediu ASMR sem texto no meio e
+  legenda sem faixa escura atrás. Peças (18-19/11/2026): editorial (05), ASMR (03) e "Convite" (estilo novo, cartão de
+  papel creme preenchido pela voz).
 
 ## Audens Finance / canal do Lucas (YouTube)
 - [youtube.com/@LucasRamong](https://youtube.com/@LucasRamong), audensfinance.com.br. Roxo #5B3DF5, tinta #161424,

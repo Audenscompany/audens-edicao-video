@@ -2,7 +2,7 @@
 
 ![referência](referencia_tela.jpg)
 
-**Vídeo de referência:** estilo 03 na [lista de estilos](../../diretrizes/07_estilos_aprovados.md), [assistir no Drive](https://drive.google.com/file/d/1nthGY58ePm2HPz8xE4D-dxvcdT9uTbUH/view).
+**Vídeo de referência:** estilo 03 na [lista de estilos](../../estilos.md), [assistir no Drive](https://drive.google.com/file/d/1nthGY58ePm2HPz8xE4D-dxvcdT9uTbUH/view).
 
 Anúncio **sem narração, sem voz e sem música**: só o som original da chapa, a montagem inteira do lanche em planos
 de ~1,5 s e texto mínimo. Aprovado pelo Arthur em 09/11/2026 ("gostei muito do estilo"), Rubi'n Burguer,
@@ -32,8 +32,10 @@ igualar (subiria o ruído da cozinha).
 
 ## Corte e imagem
 - **Corte seco**, velocidade normal (os takes do iPhone vêm a 30 fps: câmera lenta trava). Sem flash, sem transição.
-- **Zoom lento alternado** em todo plano (`1,05→1,00`, depois `1,00→1,05`; abertura `1,10→1,00`). É o mesmo zoom
-  do `cortes_zoom.py` da biblioteca 10, mas com a duração fixa do plano, já que não tem voz para marcar o tempo.
+- **Take sem zoom (19/11/2026).** O vídeo entra exatamente como foi gravado: sem zoom, sem filtro de nitidez ou ruído, sem grade.
+  O zoom lento por quadro do ffmpeg anda em degraus de 2 px e deixava os planos "tremidos" (5 a 8x o tremido do take, medido
+  com `medir_tremor.py`). Só foto parada pode ter zoom suave, feito a 4x (`foto()` no `cortes_zoom.py`).
+  (O Rubi'n ASMR v2 aprovado ainda tinha zoom; a Artesanato da Pizza ASMR v3 já saiu sem.)
 - **Cor original** dos takes (HLG convertido com libplacebo spline + perceptual), sem grade nem LUT.
 
 ## Som (`som_asmr.py`)

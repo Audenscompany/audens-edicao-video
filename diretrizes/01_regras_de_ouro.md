@@ -35,6 +35,9 @@ As reprovações que mais se repetiram. Cheque esta lista antes de mandar qualqu
     duração dos planos (1,2 a 3,8 s), não de slow motion.
 15. **Cor original.** Nada de filtro, LUT, contraste ou saturação. Take HDR do iPhone passa só pela conversão
     técnica para SDR (ver [takes, imagem e cor](05_takes_imagem_e_cor.md)).
+    **E sem zoom animado no vídeo:** o take entra como foi gravado, sem zoom lento, sem nitidez nem redução de ruído.
+    O zoom por quadro do ffmpeg anda em degraus e deixou os planos "tremidos" (Artesanato da Pizza, 19/11/2026).
+    Movimento suave só em foto parada, feito a 4x.
 16. **Tela cheia, sem tarja preta.** E plano aberto no final (o lanche inteiro), não close apertado.
 
 ## Som

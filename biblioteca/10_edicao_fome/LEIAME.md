@@ -22,7 +22,8 @@ vídeo original; a `previa.html` já mostra o amarelo.
 | Arquivo | Para quê |
 |---|---|
 | `componente.html` | CSS, blocos e funções GSAP (`bibFomeLegenda`, `bibFomeGigante`, `bibFomeFlash`, `bibFomePreco`) |
-| `cortes_zoom.py` | Monta o vídeo base com ffmpeg: um plano por frase, corte seco, zoom lento alternado |
+| `cortes_zoom.py` | Monta o vídeo base com ffmpeg: um plano por frase, corte seco, take original (zoom só em foto, a 4x) |
+| `medir_tremor.py` | Mede o tremido entre quadros (px); o plano montado tem de dar o mesmo número do take |
 | `previa.html` | Toca 9 s do estilo sobre quadros do Rubi'n; clique repete |
 | `referencia_*.jpg` | Quadros do vídeo aprovado (legenda, gigante, sensação, preço) e a grade `referencia_tela.jpg` |
 | `assets/` | Anton, Inter (Medium, ExtraBold), Instrument Serif itálico, sons e 6 fundos de exemplo |
@@ -30,8 +31,10 @@ vídeo original; a `previa.html` já mostra o amarelo.
 ## Transições (o corte)
 - **Corte seco no tempo da voz**, um plano a cada ~1 s (1 a 2 palavras-chave por plano). Nada de dissolve, slide ou
   transição de CapCut: o ritmo vem do corte.
-- **Zoom lento em todo plano**, alternando o sentido: entra fechado e abre (`1,10 → 1,00`); no plano seguinte fecha
-  (`1,00 → 1,08`). Primeiro plano mais forte (`1,14 → 1,00`). Ver `cortes_zoom.py`.
+- **Take sem zoom (19/11/2026).** O vídeo entra exatamente como foi gravado: sem zoom, sem filtro de nitidez ou ruído, sem grade.
+  O zoom lento por quadro do ffmpeg anda em degraus de 2 px e deixava os planos "tremidos" (5 a 8x o tremido do take, medido
+  com `medir_tremor.py`). Só foto parada pode ter zoom suave, feito a 4x (`foto()` no `cortes_zoom.py`).
+  (Até 18/11 o estilo tinha zoom lento alternado em todo plano; foi retirado.)
 - **Flash branco** (55 % caindo em 0,14 s) só em 3 cortes: os dois primeiros cortes do gancho e a virada para o preço.
   Mais que isso cansa.
 - Os cortes caem no início da palavra (`narracao_palavras.json`, campo `s`), em quadros inteiros a 30 fps.
