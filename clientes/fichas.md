@@ -55,6 +55,11 @@ Atualize a ficha depois de cada aprovação.
 - Listar a pasta inteira: `fetch('/embeddedfolderview?id=ID')` numa aba do Drive (a lista virtualiza e só mostra 50).
 - Voz: Mariana e Malu; "Santo Búrguer" no texto sai certo. A Malu sai ~5 dB mais alta: acertar a trilha pela voz.
 - Feitos: fome estilo 01 v1 (`santo-atibaia`) e rastreio estilo 17 v2 (`santo-rastreio`, fecho com o menino sorrindo), ambos 13/11/2026, sem preço.
+- 21/11/2026: arte "[AUDENS] FLYER PROMO" na pasta ANÚNCIOS (Santo Trio R$ 59,90 de segunda a quinta); no cardápio o Trio custa R$ 75.
+  A peça de fim de semana usa o preço cheio R$ 75 (pedido do Arthur). Cupom PRIMEIROPEDIDO: 10% para novos clientes, não vale em promoções.
+- Fotos do Trio que funcionam: F21 e F59 (os três nas mãos). F30 é horizontal; F01 esconde o lanche de cima atrás do texto.
+- Feitos também (21/11/2026): Santo Trio fim de semana estilo 05 v1 (`santo-trio`, Malu, "o de anéis de cebola" na voz) e
+  1º pedido estilo 11 v1 (`santo-primeiro`, Mariana). A Mariana sai ~6 dB mais baixa que a Malu: leito da trilha 5,8 dB sob a voz.
 
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)

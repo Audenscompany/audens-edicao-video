@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-Black.ttf"); font-weight: 900; font-style: normal; }
+      
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      .cap { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; }
+      .cap .box { position: absolute; left: 0; width: 1080px; top: 1250px; display: flex; justify-content: center; }
+      .cap .box span.t { display: inline-block; max-width: 980px; text-align: center; background: #fff; color: #111; white-space: nowrap;
+                         font-family: "Inter", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.22; padding: 16px 30px 18px;
+                         border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+      .cap mark { background: linear-gradient(180deg, transparent 52%, #ffe45c 52%, #ffe45c 92%, transparent 92%); color: inherit; padding: 0 4px; }
+      .bib-gancho-row { position: absolute; left: 0; width: 1080px; top: 200px; display: flex; justify-content: center; z-index: 5; }
+      .bib-gancho { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 46px; letter-spacing: 0.02em; color: #111; opacity: 0;
+                    background: #ffe45c; padding: 14px 30px; border-radius: 16px; transform: rotate(-2deg); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+      .bib-notif { position: absolute; left: 50px; width: 980px; top: 110px; display: flex; gap: 24px; align-items: center; z-index: 5; opacity: 0;
+                   background: rgba(250,250,250,.97); border-radius: 40px; padding: 26px 30px; box-shadow: 0 18px 50px rgba(0,0,0,.35); box-sizing: border-box; }
+      .bib-notif-app { flex: none; width: 104px; height: 104px; border-radius: 26px; overflow: hidden; background: #111; }
+      .bib-notif-app img { width: 104px; height: 104px; display: block; }
+      .bib-notif-hd { display: flex; justify-content: space-between; font-family: "Inter", sans-serif; font-weight: 600; font-size: 30px; color: #6b6b6b; }
+      .bib-notif-tt { font-family: "Inter", sans-serif; font-weight: 800; font-size: 46px; color: #111; margin-top: 4px; }
+      .bib-notif-tt b { background: linear-gradient(180deg, transparent 50%, #ffe45c 50%, #ffe45c 92%, transparent 92%); padding: 0 4px; }
+      .bib-notif-tx { font-family: "Inter", sans-serif; font-weight: 500; font-size: 34px; color: #333; margin-top: 2px; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; z-index: 4; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.62); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 800; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.840" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="19.840" data-track-index="0" muted playsinline></video>
+        <div class="cap" id="l0"><div class="box"><span class="t">nunca pediu na <mark>Santo Burger</mark>?</span></div></div>
+        <div class="cap" id="l1"><div class="box"><span class="t">então presta atenção</span></div></div>
+        <div class="cap" id="l2"><div class="box"><span class="t">no seu <mark>primeiro pedido</mark></span></div></div>
+        <div class="cap" id="l3"><div class="box"><span class="t">você ganha</span></div></div>
+        <div class="cap" id="l4"><div class="box"><span class="t"><mark>10% de desconto</mark></span></div></div>
+        <div class="cap" id="l5"><div class="box"><span class="t">é só usar o cupom</span></div></div>
+        <div class="cap" id="l6"><div class="box"><span class="t"><mark>PRIMEIROPEDIDO</mark></span></div></div>
+        <div class="cap" id="l7"><div class="box"><span class="t">na hora de finalizar</span></div></div>
+        <div class="cap" id="l8"><div class="box"><span class="t">burger de <mark>160 g</mark> na grelha</span></div></div>
+        <div class="cap" id="l9"><div class="box"><span class="t"><mark>queijo</mark> derretendo</span></div></div>
+        <div class="cap" id="l10"><div class="box"><span class="t">e a batata coberta</span></div></div>
+        <div class="cap" id="l11"><div class="box"><span class="t">de <mark>cheddar</mark></span></div></div>
+        <div class="cap" id="l12"><div class="box"><span class="t">com farofa de bacon</span></div></div>
+        <div class="cap" id="l13"><div class="box"><span class="t">escolhe o seu</span></div></div>
+        <div class="cap" id="l14"><div class="box"><span class="t">e <mark>pede pelo link!</mark></span></div></div>
+        <div class="bib-gancho-row"><div class="bib-gancho">PRA QUEM NUNCA PEDIU</div></div>
+        <div class="bib-notif"><div class="bib-notif-app"><img src="assets/img/perfil.jpg" alt="" /></div><div style="flex:1"><div class="bib-notif-hd"><span>SANTO BURGER</span><span>agora</span></div><div class="bib-notif-tt"><b>10% OFF</b> no 1º pedido</div><div class="bib-notif-tx">cupom PRIMEIROPEDIDO · exceto promoções</div></div></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="bib-ig-handle">@santoburgeratibaia</div><div class="bib-ig-sub">peça no link abaixo</div></div></div></div>
+        <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="17.640" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="0.120" data-duration="0.9" data-track-index="30" data-volume="0.26"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/notification.mp3" data-start="4.030" data-duration="0.9" data-track-index="31" data-volume="0.34"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="16.280" data-duration="0.9" data-track-index="32" data-volume="0.24"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="0.000" data-duration="0.9" data-track-index="33" data-volume="0.12"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="1.570" data-duration="0.9" data-track-index="34" data-volume="0.12"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="2.805" data-duration="0.9" data-track-index="35" data-volume="0.12"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="3.750" data-duration="0.9" data-track-index="36" data-volume="0.12"></audio>
+        <audio id="sx7" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="4.250" data-duration="0.9" data-track-index="37" data-volume="0.12"></audio>
+        <audio id="sx8" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="6.030" data-duration="0.9" data-track-index="38" data-volume="0.12"></audio>
+        <audio id="sx9" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="7.060" data-duration="0.9" data-track-index="39" data-volume="0.12"></audio>
+        <audio id="sx10" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="8.040" data-duration="0.9" data-track-index="40" data-volume="0.12"></audio>
+        <audio id="sx11" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="9.235" data-duration="0.9" data-track-index="41" data-volume="0.12"></audio>
+        <audio id="sx12" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="11.480" data-duration="0.9" data-track-index="42" data-volume="0.12"></audio>
+        <audio id="sx13" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="12.680" data-duration="0.9" data-track-index="43" data-volume="0.12"></audio>
+        <audio id="sx14" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="13.760" data-duration="0.9" data-track-index="44" data-volume="0.12"></audio>
+        <audio id="sx15" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="14.200" data-duration="0.9" data-track-index="45" data-volume="0.12"></audio>
+        <audio id="sx16" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="15.695" data-duration="0.9" data-track-index="46" data-volume="0.12"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#l0", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 0.000);
+      tl.set("#l0", { opacity: 0 }, 1.580);
+      tl.fromTo("#l1", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 1.570);
+      tl.set("#l1", { opacity: 0 }, 2.815);
+      tl.fromTo("#l2", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 2.805);
+      tl.set("#l2", { opacity: 0 }, 3.760);
+      tl.fromTo("#l3", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 3.750);
+      tl.set("#l3", { opacity: 0 }, 4.260);
+      tl.fromTo("#l4", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 4.250);
+      tl.set("#l4", { opacity: 0 }, 6.040);
+      tl.fromTo("#l5", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 6.030);
+      tl.set("#l5", { opacity: 0 }, 7.070);
+      tl.fromTo("#l6", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 7.060);
+      tl.set("#l6", { opacity: 0 }, 8.050);
+      tl.fromTo("#l7", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 8.040);
+      tl.set("#l7", { opacity: 0 }, 9.245);
+      tl.fromTo("#l8", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 9.235);
+      tl.set("#l8", { opacity: 0 }, 11.490);
+      tl.fromTo("#l9", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 11.480);
+      tl.set("#l9", { opacity: 0 }, 12.690);
+      tl.fromTo("#l10", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 12.680);
+      tl.set("#l10", { opacity: 0 }, 13.770);
+      tl.fromTo("#l11", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 13.760);
+      tl.set("#l11", { opacity: 0 }, 14.210);
+      tl.fromTo("#l12", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 14.200);
+      tl.set("#l12", { opacity: 0 }, 15.705);
+      tl.fromTo("#l13", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 15.695);
+      tl.set("#l13", { opacity: 0 }, 16.260);
+      tl.fromTo("#l14", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)", immediateRender: false }, 16.250);
+      tl.set("#l14", { opacity: 0 }, 19.820);
+      tl.fromTo(".bib-gancho", { scale: 0.4, opacity: 0, rotation: -10 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, 0.120);
+      tl.to(".bib-gancho", { opacity: 0, y: -20, duration: 0.16, ease: "power2.in" }, 1.500);
+      tl.fromTo(".bib-notif", { y: -320, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.4)", immediateRender: false }, 4.030);
+      tl.to(".bib-notif", { y: -320, opacity: 0, duration: 0.3, ease: "power3.in" }, 9.145);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 16.280);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 16.280);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
