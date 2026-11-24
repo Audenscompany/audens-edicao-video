@@ -23,3 +23,10 @@ Ver `narracao.txt` (números por extenso: "cem gramas", "um real", "seis da tard
   Ouvido em trechos: "e marcar a Tia Penha" ok; "Smash Angus de cem gramas" com o "de" colado (conferir de ouvido).
 - `colar_narracao.py` (fim pelo som, -38 dB + 0,2 s): 35,9 s → `assets/audio/narracao.wav` + `narracao_palavras.json`.
   As pausas de 0,8 s (depois de "é hoje!") e 0,64 s ficaram porque têm respiração (não são silêncio).
+
+## Versão com "É BOMBA!" (24/11/2026, pedido do time)
+- O segundo áudio enviado (ytsave_vgE8bChg.mp3, 84 s) **não tem "É bomba"**: transcrito palavra a palavra e com a voz
+  separada no Demucs; o único trecho sem palavra (77,6-79,9 s) é risada, logo depois de "eu tô sorrindo mesmo".
+- Gerado com o clone: `[shouting] É BOMMMMMBA!` (eleven_v3, 1 geração, 1,5 s, Whisper "É bomba!" 0,83), mesmo volume da
+  narração (-15,2 x -15,4 LUFS), fade de 80 ms no fim, respiro de 0,22 s e a narração colada.
+  → `assets/audio/narracao_bomba.wav` (37,6 s) + `narracao_palavras_bomba.json` (narração deslocada em +1,66 s).
