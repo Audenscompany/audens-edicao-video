@@ -23,6 +23,11 @@ Atualize a ficha depois de cada aprovação.
   brutos em `02 - TIA PENHA / 01 - MATERIAL BRUTO` (CAPTAÇÃO 09.11, ENTRADAS, MATERIAIS GERAIS).
 - Takes com o lanche cortado na borda (evitar ou só no trecho bom): 8947 depois de ~1 s (direita), 8954 antes de 4 s
   (esquerda), 0373 de 3 s em diante (a mão mexe o lanche).
+- Black 24/11/2026 (arte oficial no Drive): Smash Angus 100 g, queijo prato e molho da casa, R$ 1, 100 primeiros, um por
+  pessoa, só consumo no local, sem batata. A arte escreve **Avenida** Contagem, 1743 (usado na peça). Feito: story "É BOMBA!"
+  v1 (`tiapenha-black-bomba`, áudio do pedido, trilha BURGER SHACK).
+- Takes SDR (servem na nuvem, onde o HDR não converte): os 1920x1440 IMG_89xx/03xx e os 20261109_*.mp4 (201700 = fachada
+  com neon e gente entrando; 202038 = salão). Os 4K IMG_89xx (8914 neon, 8915, 8923 balcão…) são HDR.
 - IMG_0382 (mesa com vários lanches): o Duplo Bacon da frente parece queimado (carne escura e seca). Para Duplo Bacon
   inteiro, use o 8946 (de 3 a 7 s).
 

@@ -72,6 +72,10 @@
   Medido contra a miniatura do Drive: spline + perceptual errou 10 níveis em média; bt.2390 errou ~30 (mais
   claro e alaranjado) e foi reprovado.
 - Lote novo: compare um quadro convertido com a miniatura do Drive antes de converter tudo.
+- **Na sessão na nuvem (sem GPU) o libplacebo não serve:** com o Vulkan por software (lavapipe) ele roda, mas sai
+  uma grade de faixas claras por cima da imagem inteira (testado no IMG_8914 da Tia Penha, 24/11/2026, com e sem
+  `peak_detect`). Não troque por outro tonemap: use takes SDR do mesmo dia (`color_transfer=bt709`; confira com
+  `ffprobe` antes) ou converta o HDR numa máquina com GPU.
 - iPhone 4K costuma vir com rotação -90 (retrato): o ffmpeg aplica sozinho, mas confira.
 
 ## Tela
