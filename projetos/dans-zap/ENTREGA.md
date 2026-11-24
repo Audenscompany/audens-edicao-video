@@ -18,3 +18,6 @@ Export: `exports/dans/dans_zap_cliente_novo_v1.mp4` (27,6 s, 1080x1920, -13,9 LU
 - Trilha: American Burger - Christian Hartung (92 BPM), favoritas/Hamburgueria (o guia pede calma e baixa no estilo 12).
 - Refazer: `python build_base.py`, `python build_overlay.py`, `npx hyperframes@0.8.212 render -o renders/render_vN.mp4`,
   `python mixar_musica.py renders/render_vN.mp4 ../../exports/dans/dans_zap_cliente_novo_vN.mp4`.
+
+## v2 (11/11/2026): pronúncia do nome
+Arthur: a voz dizia "dens"; o certo é Dan's com A. Só as frases com o nome foram regeradas com a grafia "Dans" (escolhida por ele de ouvido) e emendadas nas pausas (`../dans-pronuncia/emendar_dans.py`); o resto da narração e da edição é o mesmo. Export: `exports/dans/dans_zap_cliente_novo_v2.mp4`.

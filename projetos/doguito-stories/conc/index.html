@@ -26,29 +26,48 @@
       .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
       .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
 
-      :root { --y: #ffc61a; --r: #c9090f; --cinza: #e2dfd8; --tinta: #3f3d39; }
-      #painel { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; background: var(--cinza); }
-      #painel .rot { position: absolute; left: 0; right: 0; top: 238px; text-align: center; font-family: "Anton", sans-serif; font-size: 58px; letter-spacing: .04em; color: var(--tinta); }
-      #painel svg { position: absolute; left: 180px; top: 306px; width: 720px; height: 257px; }
-      #painel svg g { opacity: 0; }
-      .fr { position: absolute; left: 0; right: 0; top: 556px; text-align: center; font-family: "Anton", sans-serif; font-size: 80px; color: var(--tinta); text-transform: uppercase; opacity: 0; }
-      #escuro { position: absolute; left: 0; top: 720px; width: 1080px; height: 1200px; background: #000; opacity: 0; }
-      #vela { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; background: rgba(226,223,216,.72); opacity: 0; }
-      #placar { position: absolute; left: 0; right: 0; top: 658px; display: flex; justify-content: center; }
-      #placar .pl { display: flex; align-items: center; gap: 20px; padding: 12px 36px; border-radius: 18px; background: #111; box-shadow: 0 12px 30px rgba(0,0,0,.35); font-family: "Anton", sans-serif; font-size: 50px; color: #fff; }
-      #placar .pl span.c { color: #9b9890; }
-      #placar .dg { position: relative; width: 56px; height: 84px; overflow: hidden; }
-      #placar .dg b { position: absolute; inset: 0; text-align: center; font-weight: 400; font-size: 76px; line-height: 84px; color: var(--y); opacity: 0; }
-      #placar .zero { font-size: 76px; color: #9b9890; width: 50px; text-align: center; }
-      .gr { position: absolute; left: 60px; right: 60px; top: 1120px; text-align: center; }
-      .gr .an { display: inline-block; padding: 6px 30px 12px; border-radius: 16px; background: rgba(17,17,17,.9); font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--y); font-size: 124px; line-height: 1.08; }
-      .tags { position: absolute; left: 0; right: 0; top: 1130px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; padding: 0 70px; }
-      .tag { display: flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 14px; background: var(--y); color: #111; font-family: "Anton", sans-serif; font-size: 58px; text-transform: uppercase; opacity: 0; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      :root { --y: #ffc61a; --r: #d4161b; --papel: #e9e6df; --tinta: #2b2a27; --apagado: #8e8a82; }
+      #painel { position: absolute; left: 0; top: 0; width: 1080px; height: 980px;
+                 background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,0) 100%); }
+      #painel .topo { position: absolute; left: 90px; right: 90px; top: 236px; display: flex; justify-content: space-between; align-items: center;
+                       font-family: "Plex Mono", monospace; font-size: 30px; letter-spacing: .18em; color: #fff; text-transform: uppercase; }
+      #painel .topo .rd { position: relative; width: 300px; height: 40px; text-align: right; color: rgba(255,255,255,.62); }
+      #painel .topo .rd i { position: absolute; right: 0; top: 0; font-style: normal; opacity: 0; }
+      #painel .fio { position: absolute; left: 90px; right: 90px; top: 292px; height: 3px; background: #fff; opacity: .8; transform-origin: 0 50%; }
+      .st { position: absolute; left: 0; right: 0; top: 330px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      .st span { position: relative; font-family: "Anton", sans-serif; font-size: 168px; line-height: 1; color: #fff; text-transform: uppercase; letter-spacing: .005em; white-space: nowrap; text-shadow: 0 8px 34px rgba(0,0,0,.55); }
+      .st svg { position: absolute; left: -40px; top: 50%; width: calc(100% + 80px); height: 90px; transform: translateY(-38%); overflow: visible; }
+      .st svg path { fill: none; stroke: var(--r); stroke-width: 18; stroke-linecap: round; }
+      #c0 span { font-size: 190px; }
+      #c0 .vs { margin-top: 6px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 64px; color: rgba(255,255,255,.8); text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+      #escuro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: rgba(0,0,0,.72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; }
+      #vela { position: absolute; left: 0; top: 0; width: 1080px; height: 720px; background: rgba(233,230,223,.55); opacity: 0; }
+      #placar .pl { display: flex; align-items: center; gap: 18px; padding: 10px 30px 10px 34px; border-radius: 999px; background: #121212;
+                     border: 2px solid rgba(255,255,255,.12); box-shadow: 0 14px 34px rgba(0,0,0,.4); font-family: "Anton", sans-serif; font-size: 44px; color: #fff; letter-spacing: .02em; }
+      #placar .pl span.c { color: #8f8c86; }
+      #placar .dg { position: relative; width: 52px; height: 78px; overflow: hidden; }
+      #placar .dg b { position: absolute; inset: 0; text-align: center; font-weight: 400; font-size: 70px; line-height: 78px; color: var(--y); opacity: 0; }
+      #placar .zero { font-size: 70px; color: #8f8c86; width: 46px; text-align: center; }
+      #placar .x { color: #5d5a55; font-size: 34px; }
+      .gr { position: absolute; left: 60px; right: 60px; top: 1110px; text-align: center; }
+      .gr .an { display: inline-flex; align-items: center; gap: 22px; padding: 8px 36px 14px; border-radius: 22px; background: rgba(14,14,14,.86);
+                 font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--y); font-size: 118px; line-height: 1.06; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+      .ck { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: var(--y); }
+      .ck svg { width: 38px; height: 38px; }
+      .ck svg path { fill: none; stroke: #121212; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+      .tags { position: absolute; left: 0; right: 0; top: 1120px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 18px; padding: 0 80px; }
+      .tag { display: flex; align-items: center; gap: 14px; padding: 10px 28px 10px 12px; border-radius: 999px; background: rgba(14,14,14,.86);
+              color: #fff; font-family: "Anton", sans-serif; font-size: 54px; text-transform: uppercase; letter-spacing: .01em; opacity: 0; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+      .tag .ck { width: 52px; height: 52px; }
+      .tag .ck svg { width: 30px; height: 30px; }
       #preco { position: absolute; left: 0; right: 0; top: 300px; display: flex; flex-direction: column; align-items: center; }
-      #preco .lb { font-family: "Plex Mono", monospace; font-size: 38px; letter-spacing: .14em; color: #fff; background: #111; padding: 10px 22px; }
-      #preco .vl { margin-top: 14px; padding: 6px 44px 14px; background: var(--r); border: 8px solid var(--y); border-radius: 22px; font-family: "Anton", sans-serif; font-size: 190px; color: #fff; line-height: 1.08; transform-origin: 50% 50%; }
+      #preco .lb { font-family: "Plex Mono", monospace; font-size: 34px; letter-spacing: .18em; color: #fff; background: rgba(14,14,14,.86); padding: 10px 24px; border-radius: 10px; }
+      #preco .vl { position: relative; margin-top: 6px; font-family: "Anton", sans-serif; font-size: 230px; line-height: 1.04; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      #preco .vl small { font-size: 96px; margin-right: 16px; vertical-align: .95em; color: var(--y); }
+      #preco .sub { position: absolute; left: 4%; right: 4%; bottom: 18px; height: 18px; border-radius: 9px; background: var(--y); transform-origin: 0 50%; z-index: -1; }
       #fim3 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
-      #fim3 .pl3 { display: inline-block; padding: 16px 44px; border-radius: 20px; background: #111; font-family: "Anton", sans-serif; font-size: 66px; color: #fff; }
+      #fim3 .pl3 { display: inline-flex; align-items: center; gap: 16px; padding: 12px 40px; border-radius: 999px; background: #121212; border: 2px solid rgba(255,255,255,.12); font-family: "Anton", sans-serif; font-size: 64px; color: #fff; }
+      #fim3 .pl3 .c { color: #8f8c86; }
       #fim3 .pl3 b { font-weight: 400; color: var(--y); }
       #fim3 .lc { margin-top: 20px; font-family: "Instrument Serif", serif; font-style: italic; font-size: 88px; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.7); }
       #topof { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.35) 60%, rgba(0,0,0,0)); }
@@ -59,54 +78,41 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="20.180" data-width="1080" data-height="1920">
       <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="20.180" data-track-index="0" muted playsinline></video>
       <div id="escuro" class="clip" data-start="0" data-duration="13.770" data-track-index="2"></div>
-      <div id="painelbox" class="clip" data-start="0" data-duration="14.170" data-track-index="3" data-layout-allow-overflow style="position:absolute;inset:0"><div id="painel"><div class="rot">DOG COMUM</div><svg id="dg" viewBox="40 76 560 200">
-  <g id="s1" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M70 150c0-40 40-62 120-62h260c80 0 120 22 120 62" fill="#cfcbc2"/>
-    <rect x="52" y="146" width="536" height="46" rx="23" fill="#a9a59b"/>
-    <path d="M70 196c0 34 40 52 120 52h260c80 0 120-18 120-52z" fill="#cfcbc2"/>
-  </g>
-  <g id="s2" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M70 150c0-40 40-62 120-62h170l24 30 34-34 30 24 26-20c60 2 96 24 96 62" fill="#cfcbc2"/>
-    <rect x="52" y="146" width="330" height="46" rx="23" fill="#a9a59b"/>
-    <path d="M70 196c0 34 40 52 120 52h170l20-26 30 24 34-30 24 24c52-4 102-22 102-44z" fill="#cfcbc2"/>
-    <path d="M470 120l10 10M520 262l8 8M430 276l6 6"/>
-  </g>
-  <g id="s3" fill="none" stroke="#55534e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M90 190h460l-40 62H130z" fill="#cfcbc2"/>
-    <path d="M250 176l8 8M330 170l6 6M392 180l8 8"/>
-  </g>
-</svg><div id="f1" class="fr">Uma salsicha</div><div id="f2" class="fr">O recheio some</div><div id="f3" class="fr">Acabou aí</div><div id="vela"></div></div></div>
+      <div id="painelbox" class="clip" data-start="0" data-duration="14.170" data-track-index="3" data-layout-allow-overflow style="position:absolute;inset:0"><div id="painel"><div class="topo"><span>Dog comum</span><span class="rd"><i id="rd1">rodada 1/3</i><i id="rd2">rodada 2/3</i><i id="rd3">rodada 3/3</i></span></div><div class="fio"></div><div id="c0" class="st"><span>Dog comum</span><div class="vs">ou…</div></div><div id="c1" class="st"><span style="font-size:168px">1 salsicha<svg viewBox="0 0 1000 90" preserveAspectRatio="none"><path pathLength="1" d="M10 52 C 180 30, 330 64, 500 44 S 820 28, 990 46"/></svg></span></div><div id="c2" class="st"><span style="font-size:148px">Recheio some<svg viewBox="0 0 1000 90" preserveAspectRatio="none"><path pathLength="1" d="M10 52 C 180 30, 330 64, 500 44 S 820 28, 990 46"/></svg></span></div><div id="c3" class="st"><span style="font-size:168px">Acabou aí<svg viewBox="0 0 1000 90" preserveAspectRatio="none"><path pathLength="1" d="M10 52 C 180 30, 330 64, 500 44 S 820 28, 990 46"/></svg></span></div></div></div>
       <div id="g0" class="clip gr" data-start="0" data-duration="1.850" data-track-index="4"><div class="an" style="font-size:150px">ou Doguito?</div></div>
-      <div id="g1" class="clip gr" data-start="2.970" data-duration="1.000" data-track-index="4"><div class="an">Duas salsichas</div></div>
-      <div id="g2" class="clip tags" data-start="6.130" data-duration="2.980" data-track-index="4"><div id="tg0" class="tag">Vinagrete</div><div id="tg1" class="tag">Milho</div><div id="tg2" class="tag">Ervilha</div><div id="tg3" class="tag">Batata palha</div></div>
-      <div id="g3" class="clip tags" data-start="10.030" data-duration="3.740" data-track-index="4"><div id="th0" class="tag">Alcatra</div><div id="th1" class="tag">Bacon</div><div id="th2" class="tag">Coração</div><div id="th3" class="tag">Na chapa</div></div>
-      <div id="placar" class="clip" data-start="0" data-duration="13.650" data-track-index="6" style="position:absolute;left:0;right:0;top:658px;display:flex;justify-content:center"><div class="pl"><span class="c">COMUM</span><span class="zero">0</span><span class="c">×</span><div class="dg"><b id="p0">0</b><b id="p1">1</b><b id="p2">2</b><b id="p3">3</b></div><span>DOGUITO</span></div></div>
+      <div id="g1" class="clip gr" data-start="2.970" data-duration="1.000" data-track-index="4"><div class="an"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Duas salsichas</div></div>
+      <div id="g2" class="clip tags" data-start="6.130" data-duration="2.980" data-track-index="4"><div id="tg0" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Vinagrete</div><div id="tg1" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Milho</div><div id="tg2" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Ervilha</div><div id="tg3" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Batata palha</div></div>
+      <div id="g3" class="clip tags" data-start="10.030" data-duration="3.740" data-track-index="4"><div id="th0" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Alcatra</div><div id="th1" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Bacon</div><div id="th2" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Coração</div><div id="th3" class="tag"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>Na chapa</div></div>
+      <div id="placar" class="clip" data-start="0" data-duration="13.650" data-track-index="6" style="position:absolute;left:0;right:0;top:658px;display:flex;justify-content:center"><div class="pl"><span class="c">COMUM</span><span class="zero">0</span><span class="x">×</span><div class="dg"><b id="p0">0</b><b id="p1">1</b><b id="p2">2</b><b id="p3">3</b></div><span>DOGUITO</span></div></div>
       <div id="topof" class="clip" data-start="13.770" data-duration="6.410" data-track-index="2"></div>
-      <div id="preco" class="clip" data-start="13.770" data-duration="1.860" data-track-index="5"><div class="lb">DOG TRADICIONAL</div><div class="vl">R$ 27</div></div>
-      <div id="fim3" class="clip" data-start="15.630" data-duration="4.550" data-track-index="5"><div class="pl3">COMUM 0 × <b>3 DOGUITO</b></div><div class="lc">no Taboão, em Rio do Sul</div></div>
+      <div id="preco" class="clip" data-start="13.770" data-duration="1.860" data-track-index="5"><div class="lb">DOG TRADICIONAL</div><div class="vl"><small>R$</small>27<i class="sub"></i></div></div>
+      <div id="fim3" class="clip" data-start="15.630" data-duration="4.550" data-track-index="5"><div class="pl3"><span class="c">COMUM 0</span><span class="c">×</span><b>3 DOGUITO</b></div><div class="lc">no Taboão, em Rio do Sul</div></div>
       <div id="card" class="clip" data-start="17.300" data-duration="2.880" data-track-index="7"><div class="bib-ig-row"><div class="bib-ig">
           <div class="bib-ig-ring"><img src="assets/img/logo.png" alt="" /></div>
           <div><div class="bib-ig-handle">@doguitohotdogxis</div><div class="bib-ig-sub">peça no link abaixo</div></div>
         </div></div></div>
       <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.000" data-duration="19.080" data-track-index="10" data-volume="1"></audio>
-      <audio id="sx0" class="clip" src="assets/audio/sfx/click.mp3" data-start="1.950" data-duration="0.2" data-track-index="30" data-volume="0.14"></audio>
-      <audio id="sx1" class="clip" src="assets/audio/sfx/click.mp3" data-start="4.070" data-duration="0.2" data-track-index="31" data-volume="0.14"></audio>
-      <audio id="sx2" class="clip" src="assets/audio/sfx/click.mp3" data-start="9.210" data-duration="0.2" data-track-index="32" data-volume="0.14"></audio>
-      <audio id="sx3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="13.670" data-duration="0.5" data-track-index="33" data-volume="0.22"></audio>
-      <audio id="sx4" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.750" data-duration="0.3" data-track-index="34" data-volume="0.18"></audio>
-      <audio id="sx5" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.410" data-duration="0.3" data-track-index="35" data-volume="0.18"></audio>
-      <audio id="sx6" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.750" data-duration="0.3" data-track-index="36" data-volume="0.18"></audio>
-      <audio id="sx7" class="clip" src="assets/audio/sfx/pop.mp3" data-start="8.310" data-duration="0.3" data-track-index="37" data-volume="0.18"></audio>
-      <audio id="sx8" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.750" data-duration="0.3" data-track-index="38" data-volume="0.18"></audio>
-      <audio id="sx9" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.330" data-duration="0.3" data-track-index="39" data-volume="0.18"></audio>
-      <audio id="sx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.050" data-duration="0.3" data-track-index="40" data-volume="0.18"></audio>
-      <audio id="sx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="13.390" data-duration="0.3" data-track-index="41" data-volume="0.18"></audio>
-      <audio id="sx12" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="3.630" data-duration="0.6" data-track-index="42" data-volume="0.13"></audio>
-      <audio id="sx13" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="8.760" data-duration="0.6" data-track-index="43" data-volume="0.13"></audio>
-      <audio id="sx14" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="13.530" data-duration="0.6" data-track-index="44" data-volume="0.13"></audio>
-      <audio id="sx15" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="14.450" data-duration="0.8" data-track-index="45" data-volume="0.22"></audio>
-      <audio id="sx16" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.650" data-duration="0.3" data-track-index="46" data-volume="0.22"></audio>
-      <audio id="sx17" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.320" data-duration="0.37" data-track-index="47" data-volume="0.3"></audio>
+      <audio id="sx0" class="clip" src="assets/audio/sfx/click.mp3" data-start="1.870" data-duration="0.2" data-track-index="30" data-volume="0.14"></audio>
+      <audio id="sx1" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="3.010" data-duration="0.4" data-track-index="31" data-volume="0.1"></audio>
+      <audio id="sx2" class="clip" src="assets/audio/sfx/click.mp3" data-start="3.990" data-duration="0.2" data-track-index="32" data-volume="0.14"></audio>
+      <audio id="sx3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="6.170" data-duration="0.4" data-track-index="33" data-volume="0.1"></audio>
+      <audio id="sx4" class="clip" src="assets/audio/sfx/click.mp3" data-start="9.130" data-duration="0.2" data-track-index="34" data-volume="0.14"></audio>
+      <audio id="sx5" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="10.070" data-duration="0.4" data-track-index="35" data-volume="0.1"></audio>
+      <audio id="sx6" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="13.670" data-duration="0.5" data-track-index="36" data-volume="0.22"></audio>
+      <audio id="sx7" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.750" data-duration="0.3" data-track-index="37" data-volume="0.18"></audio>
+      <audio id="sx8" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.410" data-duration="0.3" data-track-index="38" data-volume="0.18"></audio>
+      <audio id="sx9" class="clip" src="assets/audio/sfx/pop.mp3" data-start="7.750" data-duration="0.3" data-track-index="39" data-volume="0.18"></audio>
+      <audio id="sx10" class="clip" src="assets/audio/sfx/pop.mp3" data-start="8.310" data-duration="0.3" data-track-index="40" data-volume="0.18"></audio>
+      <audio id="sx11" class="clip" src="assets/audio/sfx/pop.mp3" data-start="10.750" data-duration="0.3" data-track-index="41" data-volume="0.18"></audio>
+      <audio id="sx12" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.330" data-duration="0.3" data-track-index="42" data-volume="0.18"></audio>
+      <audio id="sx13" class="clip" src="assets/audio/sfx/pop.mp3" data-start="12.050" data-duration="0.3" data-track-index="43" data-volume="0.18"></audio>
+      <audio id="sx14" class="clip" src="assets/audio/sfx/pop.mp3" data-start="13.390" data-duration="0.3" data-track-index="44" data-volume="0.18"></audio>
+      <audio id="sx15" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="3.630" data-duration="0.6" data-track-index="45" data-volume="0.13"></audio>
+      <audio id="sx16" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="8.760" data-duration="0.6" data-track-index="46" data-volume="0.13"></audio>
+      <audio id="sx17" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="13.530" data-duration="0.6" data-track-index="47" data-volume="0.13"></audio>
+      <audio id="sx18" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="14.450" data-duration="0.8" data-track-index="48" data-volume="0.22"></audio>
+      <audio id="sx19" class="clip" src="assets/audio/sfx/pop.mp3" data-start="15.650" data-duration="0.3" data-track-index="49" data-volume="0.22"></audio>
+      <audio id="sx20" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="17.320" data-duration="0.37" data-track-index="50" data-volume="0.3"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -115,31 +121,38 @@
         tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, at);
         tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, at);
       }
-      tl.set("#s1", { opacity: 1 }, 0);
-      tl.set("#s1", { opacity: 0 }, 3.970);
-      tl.set("#s2", { opacity: 1 }, 3.970);
-      tl.fromTo("#dg", { x: -8 }, { x: 0, duration: .22, ease: "elastic.out(1,.35)" }, 3.970);
-      tl.set("#s2", { opacity: 0 }, 9.110);
-      tl.set("#s3", { opacity: 1 }, 9.110);
-      tl.fromTo("#dg", { x: -8 }, { x: 0, duration: .22, ease: "elastic.out(1,.35)" }, 9.110);
-      tl.fromTo("#f1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 1.950);
-      tl.to("#f1", { opacity: 0, duration: .1 }, 2.950);
-      tl.fromTo("#f2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 4.070);
-      tl.to("#f2", { opacity: 0, duration: .1 }, 6.110);
-      tl.fromTo("#f3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .18, ease: "power2.out" }, 9.210);
-      tl.to("#f3", { opacity: 0, duration: .1 }, 10.010);
-      tl.to("#escuro", { opacity: .62, duration: .14 }, 1.810);
-      tl.to("#vela", { opacity: 0, duration: .14 }, 1.810);
-      tl.to("#escuro", { opacity: .62, duration: .14 }, 3.930);
-      tl.to("#vela", { opacity: 0, duration: .14 }, 3.930);
-      tl.to("#escuro", { opacity: .62, duration: .14 }, 9.070);
-      tl.to("#vela", { opacity: 0, duration: .14 }, 9.070);
+      tl.set("#c0", { opacity: 1 }, 0);
+      tl.set("#painel .topo", { opacity: 0 }, 0);
+      tl.set("#painel .fio", { scaleX: 0 }, 0);
+      tl.to("#painel .topo", { opacity: 1, duration: .2 }, 1.830);
+      tl.to("#painel .fio", { scaleX: 1, duration: .36, ease: "power3.out" }, 1.830);
+      tl.to("#c0", { opacity: 0, y: -16, duration: .14 }, 1.790);
+      tl.set("#c1 path", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+      tl.fromTo("#c1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .22, ease: "power3.out" }, 1.870);
+      tl.to("#c1 path", { strokeDashoffset: 0, duration: .32, ease: "power2.inOut" }, 3.010);
+      tl.to("#c1 span", { color: "rgba(255,255,255,.62)", duration: .25 }, 3.010);
+      tl.to("#c1", { opacity: 0, y: -16, duration: .12 }, 3.890);
+      tl.set("#rd1", { opacity: 1 }, 1.850);
+      tl.set("#rd1", { opacity: 0 }, 3.970);
+      tl.set("#c2 path", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+      tl.fromTo("#c2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .22, ease: "power3.out" }, 3.990);
+      tl.to("#c2 path", { strokeDashoffset: 0, duration: .32, ease: "power2.inOut" }, 6.170);
+      tl.to("#c2 span", { color: "rgba(255,255,255,.62)", duration: .25 }, 6.170);
+      tl.to("#c2", { opacity: 0, y: -16, duration: .12 }, 9.030);
+      tl.set("#rd2", { opacity: 1 }, 3.970);
+      tl.set("#rd2", { opacity: 0 }, 9.110);
+      tl.set("#c3 path", { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+      tl.fromTo("#c3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .22, ease: "power3.out" }, 9.130);
+      tl.to("#c3 path", { strokeDashoffset: 0, duration: .32, ease: "power2.inOut" }, 10.070);
+      tl.to("#c3 span", { color: "rgba(255,255,255,.62)", duration: .25 }, 10.070);
+      tl.to("#c3", { opacity: 0, y: -16, duration: .12 }, 13.690);
+      tl.set("#rd3", { opacity: 1 }, 9.110);
+      tl.to("#escuro", { opacity: 1, duration: .14 }, 1.810);
+      tl.to("#escuro", { opacity: 1, duration: .14 }, 3.930);
+      tl.to("#escuro", { opacity: 1, duration: .14 }, 9.070);
       tl.to("#escuro", { opacity: 0, duration: .12 }, 2.910);
-      tl.to("#vela", { opacity: 1, duration: .12 }, 2.910);
       tl.to("#escuro", { opacity: 0, duration: .12 }, 6.070);
-      tl.to("#vela", { opacity: 1, duration: .12 }, 6.070);
       tl.to("#escuro", { opacity: 0, duration: .12 }, 9.970);
-      tl.to("#vela", { opacity: 1, duration: .12 }, 9.970);
       tl.to("#painel", { y: -760, duration: .4, ease: "power3.in" }, 13.670);
       tl.fromTo("#g1 .an", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "power4.out" }, 3.070);
       tl.fromTo("#tg0", { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "back.out(2.2)" }, 6.750);
@@ -159,7 +172,8 @@
       tl.fromTo("#p2", { yPercent: 0, opacity: 1 }, { yPercent: -100, opacity: 0, duration: .2, ease: "power2.in", immediateRender: false }, 13.430);
       tl.fromTo("#p3", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .24, ease: "back.out(2)", immediateRender: false }, 13.550);
       tl.fromTo("#preco .lb", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .24, ease: "power3.out" }, 13.950);
-      tl.fromTo("#preco .vl", { scale: 1.6, opacity: 0, rotation: -5 }, { scale: 1, opacity: 1, rotation: -2, duration: .28, ease: "power4.out" }, 14.450);
+      tl.fromTo("#preco .vl", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: .28, ease: "power4.out" }, 14.450);
+      tl.fromTo("#preco .sub", { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, 14.610);
       tl.fromTo("#fim3 .pl3", { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: "back.out(2)" }, 15.650);
       tl.fromTo("#fim3 .lc", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .26, ease: "power3.out" }, 16.110);
       igEntra(17.320);
