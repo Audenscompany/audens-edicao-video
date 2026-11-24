@@ -21,6 +21,8 @@ Atualize a ficha depois de cada aprovação.
   em 11/11/2026 sem música (só voz).
 - Drive: posts em `01 - TIA PENHA - SOCIAL MEDIA / AAAA-MM - MÊS / AAAA-MM - SEMANA NN - dd a dd MÊS / DIA - dd/mm/aaaa / FEED | STORY`;
   brutos em `02 - TIA PENHA / 01 - MATERIAL BRUTO` (CAPTAÇÃO 09.11, ENTRADAS, MATERIAIS GERAIS).
+- Black da Tia Penha (24/11/2026, `tiapenha-black`): hambúrguer por R$ 1 para os 100 primeiros, só no salão. Voz clonada
+  autorizada "Narrador Black Tia Penha" (ElevenLabs `L64gZux0CID4ryb0PIQT`), masculina e enérgica.
 - Takes com o lanche cortado na borda (evitar ou só no trecho bom): 8947 depois de ~1 s (direita), 8954 antes de 4 s
   (esquerda), 0373 de 3 s em diante (a mão mexe o lanche).
 - IMG_0382 (mesa com vários lanches): o Duplo Bacon da frente parece queimado (carne escura e seca). Para Duplo Bacon

@@ -35,6 +35,15 @@ Quando ele pedir troca de voz, mandar estas prévias primeiro (mais a padrão qu
 - **Lucas** é a opção masculina casual quando a peça pedir voz de homem (antes de cair no Will, que é mais de VSL).
 - Lucas e Alice Creator ainda não foram usados numa peça: no primeiro uso, conferir tudo no Whisper.
 
+## ElevenLabs · clone autorizado "Narrador Black Tia Penha" (24/11/2026)
+voice_id `L64gZux0CID4ryb0PIQT` (Instant Voice Clone, conta Starter). Masculina, enérgica, de criador de vídeo do YouTube
+(comentário de cinema), tom médio ~225 Hz. **Uso autorizado pelo dono da voz** (confirmado no pedido de 24/11/2026).
+- Amostra: 130 s de fala do vídeo enviado (trechos 09:00-10:00, 05:30-06:07, 02:00-02:33), voz separada da trilha com
+  Demucs htdemucs, mono, loudnorm -18. Melhor parte: 09:00-10:00 (frases curtas e enérgicas).
+- Primeiro uso: Black da Tia Penha (`projetos/tiapenha-black`), eleven_v3 + `[excited]` + `language_code: pt`, 1 geração:
+  193 ppm, todas as palavras certas, fim sem corte, tom igual ao da amostra (229 x 225 Hz).
+- Cuidados: o "de" de "Angus de cem" saiu colado ("Angusdicem"); o Whisper não o pega. Conferir de ouvido.
+
 # VoiceStudio (vozes clonadas)
 
 Perfis clonados a partir de `referencias/referencias_narracao/` em 28/10/2026.
