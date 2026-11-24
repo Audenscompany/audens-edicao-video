@@ -79,7 +79,7 @@ O conteúdo de `projetos/`, `biblioteca/`, `fontes/`, `musicas/`, `vozes/` e `di
 pasta de trabalho do Arthur:
 
 ```bash
-python ferramentas/exportar_do_edit_v2.py "C:/Users/pes1m/Desktop/edit-v2"
+python ferramentas/exportar_do_edit_v2.py "C:/Users/pes1m/Desktop/Edição Food"
 ```
 
 O resto (este README, `diretrizes/`, `clientes/`, `ferramentas/`) é escrito à mão: atualize quando surgir regra nova.

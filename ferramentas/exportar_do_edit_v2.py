@@ -1,8 +1,8 @@
-"""Copia da pasta de trabalho (edit-v2) só o que é leve e útil para o time: código, templates, textos,
+"""Copia da pasta de trabalho ("Edição Food", que até 24/11/2026 se chamava edit-v2) só o que é leve e útil para o time: código, templates, textos,
 biblioteca de elementos e fontes. Vídeo, áudio, renders, takes e caches ficam de fora.
 
 Rodar de novo sempre que quiser atualizar o repositório com o que mudou na edit-v2:
-    python ferramentas/exportar_do_edit_v2.py "C:/Users/pes1m/Desktop/edit-v2"
+    python ferramentas/exportar_do_edit_v2.py "C:/Users/pes1m/Desktop/Edição Food"
 Depois conferir com `git status` e commitar.
 
 Só reescreve as pastas que vêm da edit-v2 (projetos/, biblioteca/, fontes/, musicas/, vozes/, referencias/,
@@ -121,4 +121,4 @@ def main(edit):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\pes1m\Desktop\edit-v2")
+    main(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\pes1m\Desktop\Edição Food")
