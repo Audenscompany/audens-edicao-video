@@ -25,7 +25,8 @@ Atualize a ficha depois de cada aprovação.
   (esquerda), 0373 de 3 s em diante (a mão mexe o lanche).
 - Black 24/11/2026 (arte oficial no Drive): Smash Angus 100 g, queijo prato e molho da casa, R$ 1, 100 primeiros, um por
   pessoa, só consumo no local, sem batata. A arte escreve **Avenida** Contagem, 1743 (usado na peça). Feito: story "É BOMBA!"
-  v1 (`tiapenha-black-bomba`, áudio do pedido, trilha BURGER SHACK).
+  v1 (`tiapenha-black-bomba`, áudio do pedido, trilha BURGER SHACK). v2: o time pediu fonte "bem agressiva" (ficou Montserrat
+  Black Italic com sombra dura e tarjas vermelhas inclinadas) e os textos dentro da área segura; o fade do áudio é o time que faz.
 - Takes SDR (servem na nuvem, onde o HDR não converte): os 1920x1440 IMG_89xx/03xx e os 20261109_*.mp4 (201700 = fachada
   com neon e gente entrando; 202038 = salão). Os 4K IMG_89xx (8914 neon, 8915, 8923 balcão…) são HDR.
 - IMG_0382 (mesa com vários lanches): o Duplo Bacon da frente parece queimado (carne escura e seca). Para Duplo Bacon

@@ -37,9 +37,20 @@ não foi mexido.
 ## Refazer
 ```
 bash mezz.sh
-python comum/preparar_audio.py <vídeo de tela preta do pedido>
-WMODEL=small python -I comum/palavras.py   # depois troque "bopa!" por "bomba!" no json
+ffmpeg -i <áudio do pedido .mp4> -vn -ar 48000 -ac 2 story/assets/audio/narracao.wav   # v2: sem tratamento
+WMODEL=small python -I comum/palavras.py   # depois corrija "É bom, pai!" para "É"(0) e "bomba!"(1,2 s) no json
 python story/build.py
 cd story && npx --yes hyperframes@0.8.212 render -q delivery -f 30 -o renders/story_vN.mp4
 python comum/exportar.py story/renders/story_vN.mp4 N
 ```
+
+## v2 (24/11/2026) — feedback na v1
+"Os elementos ficaram meio fora do lugar, não gostei da fonte do texto e o fade bugou, usa esse áudio aq, mudei só o
+fade." Sobre a fonte: "quero algo bem agressivo mesmo".
+- Áudio: o do 2º pedido (`8fc39c52-1124_11.mp4`), com o fade do "É BOMBA!" feito pelo time, entra **sem tratamento**
+  (o `preparar_audio.py` da v1 fica só de histórico). Sem o whoosh que eu tinha posto em cima da emenda.
+- Fonte: Montserrat Black Italic em caixa alta com sombra dura preta, rótulo em tarja vermelha inclinada, frase de
+  apoio em tarja branca, pílulas e selos com sombra dura; entradas com "slam" e tremida nas palavras fortes.
+- Lugar: tudo num bloco centralizado a partir de 290 px (a v1 começava em 200, fora da área segura 270-1540); cada
+  título medido com a fonte para caber em 940 px; câmera/EXIF e rodapé dentro da área segura.
+- Export: `exports/tiapenha/tiapenha_black_bomba_v2.mp4`, 33,9 s, -14,1 LUFS, pico -1,4 dB.
