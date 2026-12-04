@@ -57,9 +57,16 @@ Atualize a ficha depois de cada aprovação.
 - Feitos: fome estilo 01 v1 (`santo-atibaia`) e rastreio estilo 17 v2 (`santo-rastreio`, fecho com o menino sorrindo), ambos 13/11/2026, sem preço.
 - 21/11/2026: arte "[AUDENS] FLYER PROMO" na pasta ANÚNCIOS (Santo Trio R$ 59,90 de segunda a quinta); no cardápio o Trio custa R$ 75.
   A peça de fim de semana usa o preço cheio R$ 75 (pedido do Arthur). Cupom PRIMEIROPEDIDO: 10% para novos clientes, não vale em promoções.
-- Fotos do Trio que funcionam: F21 e F59 (os três nas mãos). F30 é horizontal; F01 esconde o lanche de cima atrás do texto.
-- Feitos também (21/11/2026): Santo Trio fim de semana estilo 05 v1 (`santo-trio`, Malu, "o de anéis de cebola" na voz) e
+- Fotos do Santo Trio (as 9 que o cliente mandou): F21, F23, F59, #57 BF7F8AF4 (os três empilhados na cesta, bom para recortar cada um), #19 47987C37, #67 E23A28E4 no Drive; outras 3 só no WhatsApp. Num anúncio de combo, só fotos do próprio combo: a v1 com outros lanches foi reprovada.
+- Feitos também (21/11/2026): Santo Trio fim de semana estilo 05 v2 (`santo-trio`, Malu, "o de anéis de cebola" na voz; v2 só com fotos do Trio, ver abaixo) e
   1º pedido estilo 11 v1 (`santo-primeiro`, Mariana). A Mariana sai ~6 dB mais baixa que a Malu: leito da trilha 5,8 dB sob a voz.
+- 03/12/2026: Santo Trio **R$ 59,90 de segunda a quinta** (no cardápio: R$ 75 riscado, -20%, sem cashback no Trio). Salada, Onion e
+  Bacon com burger de 80 g no brioche e maionese da casa. Um preço só: o R$ 75 não entra.
+  Estilo 19 v1 (`santo-trio19`, 29 s, Malu, polaroides recortadas da #57) e versão curta (`santo-trio19-curto`, 17 s).
+  Flyers de story (`santo-trio-flyer`): v1 no visual do 19, v2 com a F21 em tela cheia ("mais agressivo, foto original, escrita
+  mais clean": o Arthur prefere a foto real ocupando a tela a recortes e enfeites) e "para tudo" (F59, fitas de aviso).
+- O Whisper sem pista ouve "Tibaia" e inventa "Entendeu?" no fim do "seu" na Malu: confira a palavra suspeita num trecho curto antes de cortar.
+- Estilos já usados: 01, 05, 11, 17, 19.
 
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
@@ -152,6 +159,46 @@ Atualize a ficha depois de cada aprovação.
 - BH: voz guia local proibida. A cliente achou a Mariana "muito IA": use a **Malu**. Ela pediu ASMR sem texto no meio e
   legenda sem faixa escura atrás. Peças (18-19/11/2026): editorial (05), ASMR (03) e "Convite" (estilo novo, cartão de
   papel creme preenchido pela voz).
+- Retorno 19/11: ASMR v2 sem nenhum texto no meio (só o fecho); convite v2 com a Malu e legenda em etiqueta de papel (a faixa
+  escura com brilho deixou as imagens com cara de suja). Takes 1080p com hqdn3d+unsharp leves e `render --quality delivery`.
+- Lote 2 (27/11/2026): pasta "Celular Arthur" no Drive (1XwQs_5y3AeMFWnIWjPEH7GOen6TstAmS) com o Arthur entrevistando o dono e
+  pizzaiolo **Ronaldo** enquanto ele faz as pizzas (falas transcritas em `projetos/artesanato/takes2`). Feitos v1: processo (estilo 13,
+  voz dele, `artesanato-processo`), "o que o Ronaldo não abre mão" (candidato a estilo "dono com opinião", 4 itens numerados,
+  `artesanato-opiniao`) e ASMR da pizza doce (estilo 02, `artesanato-asmr-doce`, a fala dele no fim com a frase na tela).
+- Receita para fala real do dono: só corte; imagem e voz limpa no Demucs do mesmo instante (`artesanato-processo/comum/fala.py`),
+  legenda com contorno escuro, trilha ~15 dB abaixo. O Arthur entrevista fora do quadro: as deixas dele ("pode ir") vêm logo antes da
+  fala do Ronaldo e o Whisper sem pista erra ("Vamos lá"). Comece o corte na primeira palavra do Ronaldo, conferida com transcrição
+  com pista e o vale de energia. Próxima ideia: a história dele (take 0767).
+
+## Cozinha 479 | Xis Artesanal · Indianópolis, Tramandaí (RS)
+- [@cozinha479xisartesanais](https://www.instagram.com/cozinha479xisartesanais/) ("O melhor Xis Gaúcho de Tramandaí", maionese de alho
+  caseira). Cardápio no Brendi com o endereço antigo: pedido.brendi.com.br/esfiharia-479-indianopolis. Todo dia 11h-15h e 18h-23h59.
+- Fora de BH: qualquer voz. Cardápio tem Xis Salada, Frango, Calabresa, Bacon e Coração.
+- Drive 19_wRSQzxbG67IbLmktS9014Lrj9clprL: Frango = VID_20261112 (chapa com ovo e iscas), Salada = VID_20261113 (corte de luva, metades
+  com fritas e latas Charrua), Calabresa = o dono (camiseta preta "Beach Tennis") segurando o xis aberto em IMG_0983-0994.
+  IMG_20261108 tem os xis de coração e bacon; VID_20261121 mostra sacola do 99Food; VID_20261116 é reel já editado.
+- Cor do logo #e2652c (laranja ferrugem) não lê como texto sobre comida ou fundo claro: destaque em #ff9a5c. Logo só em 120-150 px: pedir em HD.
+- 24/11/2026, promo **leve 3 pague 2 de segunda a quinta** (Salada, Frango, Calabresa), **sem preço** na voz e na tela (o cliente vai
+  mudar os preços), sem prometer mistura de sabores: fome 01 (Mariana, `cozinha479-fome`), WhatsApp 12 (Malu, `cozinha479-zap`),
+  "Qual é o seu xis?" 18 em 3 linhas (Ana Alice, `cozinha479-time`) e anúncio de evento 19 (Lucas, `cozinha479-evento`, **modelo do
+  estilo 19**). Banner do Brendi 1372x912 (espaço de 686x456) com as fotos reais, sem preço (`cozinha479-arte`).
+- 27/11/2026, fim de semana sem promo: fome 01 (Mariana), rastreio 17 (Malu), ficha 08 (Ana Alice), em `cozinha479-fds*`,
+  `cozinha479-rastreio` e `cozinha479-ficha`. **Não fazer estilo WhatsApp (12) para este cliente** ("não gostei").
+- Estilos já usados: 01, 08, 12, 17, 18, 19.
+
+## Pizzaria Rota da Pizza · Luís Eduardo Magalhães (BA)
+- [@rotadapizzalem](https://www.instagram.com/rotadapizzalem/), R. Ceará 1065, Loteamento Mimoso D'Oeste I. Cardápio
+  app.cardapioweb.com/pizzariarotadapizza. Todo dia a partir das 18h (seg-qui até 22h45, sex-dom até 23h45). M e G com 2 sabores,
+  GG com 3; combos pizza + refri com desconto (G + 1L a R$ 49,99 em 12/11). Loja nova; logo "ROTA" vermelho e preto com moto.
+- Drive 1HksJX2kynSV78wxoKCtPEXuID4hDgYdK: no começo só 6 vídeos da mesma pizza meia calabresa com cebola / meia bacon (forno com chama
+  azul, tábua, puxada de queijo); duas cópias de WhatsApp são moles (576x1024). Em 18-19/11 chegaram Fazendo Borda, Montando pizza,
+  Saindo do forno, pizza doce de M&M e 13 fotos (ids em `projetos/rota-black/takes/ids_novos.txt`).
+- Vozes: Mariana, **Ana Alice** (escolhida quando ele pediu "outra voz": primeiro take limpo, preço lido inteiro) e Lucas. O Lucas no
+  eleven_v3 engoliu o M de "Montada" depois de pausa ("Untada"): evite palavra com M no começo da frase ou confira o início no envelope.
+- Feitos: fome 01 sem preço (12/11, `rota-pizza`), combo G + refri 1L R$ 49,99 no estilo 11 TikTok nativo (12/11, `rota-combo`, preço só
+  na notificação; não há take de refri) e Black Friday "10% off + frete grátis só hoje" no estilo 19 (27/11, `rota-black`, Lucas; a oferta
+  não aparece no cardápio público, usada como o Arthur passou, sem cupom nem preço).
+- Estilos já usados: 01, 11, 19. Com pouco material, peça mais takes ou use os combos numa peça de oferta.
 
 ## Audens Finance / canal do Lucas (YouTube)
 - [youtube.com/@LucasRamong](https://youtube.com/@LucasRamong), audensfinance.com.br. Roxo #5B3DF5, tinta #161424,

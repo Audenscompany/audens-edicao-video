@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Santo Trio · flyer story v2</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/Inter-ExtraBold.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url("assets/fonts/Inter-Bold.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 900; src: url("assets/fonts/Montserrat-Black.ttf"); }
+  :root { --acc: #f7c23a; --ink: #120c03; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #somT { position: absolute; left: 0; right: 0; top: 0; height: 700px;
+          background: linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,0) 100%); }
+  #somB { position: absolute; left: 0; right: 0; bottom: 0; height: 760px;
+          background: linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 45%, rgba(0,0,0,0) 100%); }
+
+  #topo { position: absolute; left: 0; right: 0; top: 196px; text-align: center; }
+  .rot { font-family: "Inter", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.32em; color: #fff; }
+  .rot b { color: var(--acc); font-weight: 800; }
+  .tit { font-family: "Anton", sans-serif; font-size: 240px; line-height: 0.9; color: #fff; letter-spacing: -0.005em; white-space: nowrap;
+         margin-top: 6px; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+  .tit em { font-style: normal; color: var(--acc); }
+
+  #tag { position: absolute; left: 470px; top: 1290px; width: 570px; transform: rotate(-5deg); transform-origin: 50% 50%;
+         background: var(--acc); border-radius: 22px; padding: 26px 0 30px; text-align: center; box-shadow: 0 26px 60px rgba(0,0,0,.55); }
+  #tag .de { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 40px; letter-spacing: 0.04em; color: var(--ink); }
+  #tag .val { display: flex; justify-content: center; align-items: flex-start; font-family: "Anton", sans-serif; color: var(--ink); line-height: 0.86; margin-top: 8px; }
+  #tag .val small { font-size: 78px; margin: 14px 10px 0 0; }
+  #tag .val span { font-size: 200px; letter-spacing: -0.01em; }
+
+  #dias { position: absolute; left: 0; right: 0; top: 1640px; text-align: center; font-family: "Montserrat", sans-serif; font-weight: 900;
+          font-size: 50px; color: #fff; letter-spacing: 0.01em; text-shadow: 0 4px 20px rgba(0,0,0,.6); }
+  #dias em { font-style: normal; color: var(--acc); }
+  #hora { position: absolute; left: 0; right: 0; top: 1706px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700;
+          font-size: 30px; letter-spacing: 0.08em; color: rgba(255,255,255,.82); }
+</style>
+</head>
+<body>
+<div id="root">
+  <img id="foto" src="assets/img/F21.jpg" alt="" />
+  <div id="somT"></div>
+  <div id="somB"></div>
+
+  <div id="topo">
+    <div class="rot">SANTO BURGER <b>·</b> ATIBAIA</div>
+    <div class="tit">SANTO <em>TRIO</em></div>
+  </div>
+
+  <div id="tag">
+    <div class="de">3 BURGERS POR</div>
+    <div class="val"><small>R$</small><span>59,90</span></div>
+  </div>
+
+  <div id="dias">DE <em>SEGUNDA</em> A <em>QUINTA</em></div>
+  <div id="hora">A PARTIR DAS 18H · PEÇA PELO LINK</div>
+</div>
+</body>
+</html>

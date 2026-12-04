@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-ExtraBold.ttf"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "Playfair Black"; src: url("assets/fonts/PlayfairDisplay-Black.ttf"); font-weight: 900; font-style: normal; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-weight: 400; font-style: italic; }
+      
+      :root { --paper: #f8f1e2; --ink: #2a1a12; --gold: #b8913f; --yellow: #f7c23a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #120d0a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #120d0a; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .leg { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; z-index: 8; opacity: 0;
+             font-family: "Inter", sans-serif; font-weight: 800; font-size: 70px; line-height: 1.1; color: #fff; letter-spacing: -0.015em;
+             -webkit-text-stroke: 12px rgba(10,7,5,.9); paint-order: stroke fill;
+             text-shadow: 0 4px 10px rgba(0,0,0,.45); }
+      .etq { position: absolute; left: 0; right: 0; top: 250px; z-index: 9; opacity: 0; display: flex; justify-content: center; }
+      .etq span { position: relative; padding: 18px 42px 20px; border-radius: 6px; font-family: "Instrument Serif", serif; font-style: italic;
+                  font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap;
+                  background: radial-gradient(ellipse at 30% 20%, #fffaf0 0%, var(--paper) 60%, #efe4cc 100%);
+                  box-shadow: 0 14px 34px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.25); }
+      .etq span::after { content: ""; position: absolute; inset: 7px; border: 1.5px solid rgba(184,145,63,.8); border-radius: 3px; }
+      #gancho { position: absolute; left: 0; right: 0; top: 230px; text-align: center; z-index: 9; }
+      #gancho .g1 { font-family: "Instrument Serif", serif; font-style: italic; font-size: 96px; line-height: 1; color: #f6ead2; opacity: 0;
+                    text-shadow: 0 4px 24px rgba(0,0,0,.75), 0 2px 4px rgba(0,0,0,.6); }
+      #gancho .g2 { font-family: "Playfair Black", serif; font-size: 132px; line-height: 1; color: #f7c23a; opacity: 0; margin-top: 4px;
+                    -webkit-text-stroke: 10px rgba(10,7,5,.85); paint-order: stroke fill; text-shadow: 0 8px 30px rgba(0,0,0,.5); }
+      .item i { font-family: "Playfair Black", serif; font-style: normal; font-size: 1.1em; color: #9e2a22; margin-right: 22px; }
+      .etq b { font-family: "Playfair Black", serif; font-style: normal; font-weight: 900; font-size: 0.86em; color: #9e2a22; }
+      #nome { position: absolute; left: 56px; top: 1130px; z-index: 9; opacity: 0; padding: 18px 28px 20px; border-radius: 8px;
+              background: rgba(248,241,226,.96); box-shadow: 0 12px 30px rgba(0,0,0,.35); border-left: 8px solid #9e2a22; }
+      #nome .n { font-family: "Playfair Black", serif; font-size: 58px; line-height: 1; color: var(--ink); }
+      #nome .c { font-family: "Inter", sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a6348; margin-top: 8px; }
+      #somB { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 7; opacity: 0;
+               background: linear-gradient(0deg, rgba(12,9,7,.78) 25%, rgba(12,9,7,0)); }
+      #dias { position: absolute; left: 0; right: 0; top: 1160px; text-align: center; z-index: 9; opacity: 0; font-family: "Instrument Serif", serif;
+               font-style: italic; font-size: 112px; line-height: 1; color: #f6ead2; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+      #hora { position: absolute; left: 0; right: 0; top: 1310px; text-align: center; z-index: 9; opacity: 0; font-family: "Inter", sans-serif;
+               font-weight: 600; font-size: 34px; letter-spacing: 0.16em; color: #fff; white-space: nowrap; }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; z-index: 10; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0;
+                background: rgba(11,9,8,.66); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; background: #000; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 800; font-size: 50px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.82); margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.500" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="44.500" data-track-index="0" muted playsinline></video>
+      <audio id="vo" class="clip" src="assets/audio/fala.wav" data-start="0" data-duration="44.500" data-track-index="10" data-volume="1"></audio>
+      <div id="somB"></div>
+      <div class="leg" id="g0"><span id="w0_0">Tem</span> <span id="w0_1">gente</span> <span id="w0_2">que</span></div>
+      <div class="leg" id="g1"><span id="w1_0">gosta</span> <span id="w1_1">de...</span></div>
+      <div class="leg" id="g2"><span id="w2_0">Pizza</span> <span id="w2_1">com</span> <span id="w2_2">a</span></div>
+      <div class="leg" id="g3"><span id="w3_0">mussarela</span> <span id="w3_1">por</span> <span id="w3_2">baixo.</span></div>
+      <div class="leg" id="g4"><span id="w4_0">Eu</span> <span id="w4_1">prefiro</span> <span id="w4_2">ela</span></div>
+      <div class="leg" id="g5"><span id="w5_0">por</span> <span id="w5_1">cima</span></div>
+      <div class="leg" id="g6"><span id="w6_0">pra</span> <span id="w6_1">ela</span> <span id="w6_2">não</span></div>
+      <div class="leg" id="g7"><span id="w7_0">queimar.</span></div>
+      <div class="leg" id="g8"><span id="w8_0">E</span> <span id="w8_1">na</span> <span id="w8_2">hora</span></div>
+      <div class="leg" id="g9"><span id="w9_0">que</span> <span id="w9_1">você</span> <span id="w9_2">come</span></div>
+      <div class="leg" id="g10"><span id="w10_0">tá</span> <span id="w10_1">tudo</span> <span id="w10_2">fresquinho.</span></div>
+      <div class="leg" id="g11"><span id="w11_0">Eu</span> <span id="w11_1">coloco</span> <span id="w11_2">o</span></div>
+      <div class="leg" id="g12"><span id="w12_0">bacon</span> <span id="w12_1">cru</span> <span id="w12_2">por</span></div>
+      <div class="leg" id="g13"><span id="w13_0">cima</span> <span id="w13_1">da</span> <span id="w13_2">pizza.</span></div>
+      <div class="leg" id="g14"><span id="w14_0">Tem</span> <span id="w14_1">gente</span> <span id="w14_2">que</span></div>
+      <div class="leg" id="g15"><span id="w15_0">prefere</span> <span id="w15_1">pré</span> <span id="w15_2">-assar</span></div>
+      <div class="leg" id="g16"><span id="w16_0">ele.</span></div>
+      <div class="leg" id="g17"><span id="w17_0">Eu</span> <span id="w17_1">não</span> <span id="w17_2">gosto</span></div>
+      <div class="leg" id="g18"><span id="w18_0">ele</span> <span id="w18_1">assa</span> <span id="w18_2">em</span></div>
+      <div class="leg" id="g19"><span id="w19_0">cima</span> <span id="w19_1">da</span> <span id="w19_2">pizza</span></div>
+      <div class="leg" id="g20"><span id="w20_0">e</span> <span id="w20_1">acaba</span> <span id="w20_2">soltando</span></div>
+      <div class="leg" id="g21"><span id="w21_0">o</span> <span id="w21_1">sabor</span> <span id="w21_2">dele</span></div>
+      <div class="leg" id="g22"><span id="w22_0">em</span> <span id="w22_1">cima</span> <span id="w22_2">da</span></div>
+      <div class="leg" id="g23"><span id="w23_0">própria</span> <span id="w23_1">pizza</span></div>
+      <div class="leg" id="g24"><span id="w24_0">Outra</span> <span id="w24_1">coisa</span> <span id="w24_2">que</span></div>
+      <div class="leg" id="g25"><span id="w25_0">a</span> <span id="w25_1">gente</span> <span id="w25_2">faz</span></div>
+      <div class="leg" id="g26"><span id="w26_0">eu</span> <span id="w26_1">também</span> <span id="w26_2">faço</span></div>
+      <div class="leg" id="g27"><span id="w27_0">a</span> <span id="w27_1">minha</span> <span id="w27_2">carne</span></div>
+      <div class="leg" id="g28"><span id="w28_0">seca</span></div>
+      <div class="leg" id="g29"><span id="w29_0">Eu</span> <span id="w29_1">gosto</span> <span id="w29_2">de</span></div>
+      <div class="leg" id="g30"><span id="w30_0">comprar</span> <span id="w30_1">a</span> <span id="w30_2">carne</span></div>
+      <div class="leg" id="g31"><span id="w31_0">temperar</span> <span id="w31_1">ela</span></div>
+      <div class="leg" id="g32"><span id="w32_0">curtir</span> <span id="w32_1">ela</span></div>
+      <div class="leg" id="g33"><span id="w33_0">depois</span> <span id="w33_1">a</span> <span id="w33_2">gente</span></div>
+      <div class="leg" id="g34"><span id="w34_0">cozinha</span> <span id="w34_1">ela.</span></div>
+      <div class="leg" id="g35"><span id="w35_0">Uma</span> <span id="w35_1">coisa</span> <span id="w35_2">mais</span></div>
+      <div class="leg" id="g36"><span id="w36_0">artesanal</span></div>
+      <div class="leg" id="g37"><span id="w37_0">que</span> <span id="w37_1">é</span> <span id="w37_2">a</span></div>
+      <div class="leg" id="g38"><span id="w38_0">proposta</span> <span id="w38_1">que</span> <span id="w38_2">a</span></div>
+      <div class="leg" id="g39"><span id="w39_0">gente</span> <span id="w39_1">tem</span> <span id="w39_2">aqui.</span></div>
+      <div class="leg" id="g40"><span id="w40_0">Eu</span> <span id="w40_1">gosto</span> <span id="w40_2">sempre</span></div>
+      <div class="leg" id="g41"><span id="w41_0">de</span> <span id="w41_1">comprar</span> <span id="w41_2">as</span></div>
+      <div class="leg" id="g42"><span id="w42_0">mesmas</span> <span id="w42_1">marcas</span></div>
+      <div class="leg" id="g43"><span id="w43_0">na</span> <span id="w43_1">hora</span> <span id="w43_2">que</span></div>
+      <div class="leg" id="g44"><span id="w44_0">ele</span> <span id="w44_1">voltar</span></div>
+      <div class="leg" id="g45"><span id="w45_0">ele</span> <span id="w45_1">vai</span> <span id="w45_2">sentir</span></div>
+      <div class="leg" id="g46"><span id="w46_0">o</span> <span id="w46_1">mesmo</span> <span id="w46_2">sabor.</span></div>
+      <div id="gancho"><div class="g1">o que o Ronaldo</div><div class="g2">não abre mão</div></div>
+      <div class="etq item" id="i1"><span><i>1</i>mussarela <b>por cima</b></span></div>
+      <div class="etq item" id="i2"><span><i>2</i>bacon <b>cru</b> por cima</span></div>
+      <div class="etq item" id="i3"><span><i>3</i>carne seca <b>feita aqui</b></span></div>
+      <div class="etq item" id="i4"><span><i>4</i>sempre <b>as mesmas marcas</b></span></div>
+      <div id="nome"><div class="n">Ronaldo</div><div class="c">pizzaiolo e dono · Artesanato da Pizza</div></div>
+      <div id="dias">de quarta a domingo</div>
+      <div id="hora">A PARTIR DAS 18H · ALÍPIO DE MELO</div>
+      <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="bib-ig-handle">@artesanatodapizza</div><div class="bib-ig-sub">reserve ou peça pelo WhatsApp</div></div></div></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#g0", { opacity: 1 }, 0.040); tl.set("#g0", { opacity: 0 }, 0.900);
+      tl.set("#w0_0", { color: "#f7c23a" }, 0.060); tl.set("#w0_0", { color: "#ffffff" }, 0.630);
+      tl.set("#w0_1", { color: "#f7c23a" }, 0.580); tl.set("#w0_1", { color: "#ffffff" }, 0.830);
+      tl.set("#w0_2", { color: "#f7c23a" }, 0.780); tl.set("#w0_2", { color: "#ffffff" }, 1.010);
+      tl.set("#g1", { opacity: 1 }, 0.940); tl.set("#g1", { opacity: 0 }, 1.860);
+      tl.set("#w1_0", { color: "#f7c23a" }, 0.960); tl.set("#w1_0", { color: "#ffffff" }, 1.250);
+      tl.set("#w1_1", { color: "#f7c23a" }, 1.200); tl.set("#w1_1", { color: "#ffffff" }, 1.550);
+      tl.set("#g2", { opacity: 1 }, 1.900); tl.set("#g2", { opacity: 0 }, 2.500);
+      tl.set("#w2_0", { color: "#f7c23a" }, 1.920); tl.set("#w2_0", { color: "#ffffff" }, 2.370);
+      tl.set("#w2_1", { color: "#f7c23a" }, 2.320); tl.set("#w2_1", { color: "#ffffff" }, 2.510);
+      tl.set("#w2_2", { color: "#f7c23a" }, 2.460); tl.set("#w2_2", { color: "#ffffff" }, 2.610);
+      tl.set("#g3", { opacity: 1 }, 2.540); tl.set("#g3", { opacity: 0 }, 3.580);
+      tl.set("#w3_0", { color: "#f7c23a" }, 2.560); tl.set("#w3_0", { color: "#ffffff" }, 3.050);
+      tl.set("#w3_1", { color: "#f7c23a" }, 3.000); tl.set("#w3_1", { color: "#ffffff" }, 3.210);
+      tl.set("#w3_2", { color: "#f7c23a" }, 3.160); tl.set("#w3_2", { color: "#ffffff" }, 3.570);
+      tl.set("#g4", { opacity: 1 }, 3.620); tl.set("#g4", { opacity: 0 }, 4.560);
+      tl.set("#w4_0", { color: "#f7c23a" }, 3.640); tl.set("#w4_0", { color: "#ffffff" }, 4.090);
+      tl.set("#w4_1", { color: "#f7c23a" }, 4.040); tl.set("#w4_1", { color: "#ffffff" }, 4.530);
+      tl.set("#w4_2", { color: "#f7c23a" }, 4.480); tl.set("#w4_2", { color: "#ffffff" }, 4.670);
+      tl.set("#g5", { opacity: 1 }, 4.600); tl.set("#g5", { opacity: 0 }, 5.240);
+      tl.set("#w5_0", { color: "#f7c23a" }, 4.620); tl.set("#w5_0", { color: "#ffffff" }, 4.830);
+      tl.set("#w5_1", { color: "#f7c23a" }, 4.780); tl.set("#w5_1", { color: "#ffffff" }, 5.290);
+      tl.set("#g6", { opacity: 1 }, 5.280); tl.set("#g6", { opacity: 0 }, 6.800);
+      tl.set("#w6_0", { color: "#f7c23a" }, 5.300); tl.set("#w6_0", { color: "#ffffff" }, 6.430);
+      tl.set("#w6_1", { color: "#f7c23a" }, 6.380); tl.set("#w6_1", { color: "#ffffff" }, 6.670);
+      tl.set("#w6_2", { color: "#f7c23a" }, 6.620); tl.set("#w6_2", { color: "#ffffff" }, 6.910);
+      tl.set("#g7", { opacity: 1 }, 6.840); tl.set("#g7", { opacity: 0 }, 7.700);
+      tl.set("#w7_0", { color: "#f7c23a" }, 6.860); tl.set("#w7_0", { color: "#ffffff" }, 7.510);
+      tl.set("#g8", { opacity: 1 }, 7.773); tl.set("#g8", { opacity: 0 }, 8.433);
+      tl.set("#w8_0", { color: "#f7c23a" }, 7.793); tl.set("#w8_0", { color: "#ffffff" }, 8.243);
+      tl.set("#w8_1", { color: "#f7c23a" }, 8.193); tl.set("#w8_1", { color: "#ffffff" }, 8.403);
+      tl.set("#w8_2", { color: "#f7c23a" }, 8.353); tl.set("#w8_2", { color: "#ffffff" }, 8.543);
+      tl.set("#g9", { opacity: 1 }, 8.473); tl.set("#g9", { opacity: 0 }, 8.933);
+      tl.set("#w9_0", { color: "#f7c23a" }, 8.493); tl.set("#w9_0", { color: "#ffffff" }, 8.623);
+      tl.set("#w9_1", { color: "#f7c23a" }, 8.573); tl.set("#w9_1", { color: "#ffffff" }, 8.743);
+      tl.set("#w9_2", { color: "#f7c23a" }, 8.693); tl.set("#w9_2", { color: "#ffffff" }, 9.003);
+      tl.set("#g10", { opacity: 1 }, 8.973); tl.set("#g10", { opacity: 0 }, 10.033);
+      tl.set("#w10_0", { color: "#f7c23a" }, 8.993); tl.set("#w10_0", { color: "#ffffff" }, 9.103);
+      tl.set("#w10_1", { color: "#f7c23a" }, 9.053); tl.set("#w10_1", { color: "#ffffff" }, 9.323);
+      tl.set("#w10_2", { color: "#f7c23a" }, 9.273); tl.set("#w10_2", { color: "#ffffff" }, 9.843);
+      tl.set("#g11", { opacity: 1 }, 10.173); tl.set("#g11", { opacity: 0 }, 11.213);
+      tl.set("#w11_0", { color: "#f7c23a" }, 10.193); tl.set("#w11_0", { color: "#ffffff" }, 10.823);
+      tl.set("#w11_1", { color: "#f7c23a" }, 10.773); tl.set("#w11_1", { color: "#ffffff" }, 11.223);
+      tl.set("#w11_2", { color: "#f7c23a" }, 11.173); tl.set("#w11_2", { color: "#ffffff" }, 11.323);
+      tl.set("#g12", { opacity: 1 }, 11.253); tl.set("#g12", { opacity: 0 }, 12.233);
+      tl.set("#w12_0", { color: "#f7c23a" }, 11.273); tl.set("#w12_0", { color: "#ffffff" }, 11.583);
+      tl.set("#w12_1", { color: "#f7c23a" }, 11.533); tl.set("#w12_1", { color: "#ffffff" }, 12.083);
+      tl.set("#w12_2", { color: "#f7c23a" }, 12.033); tl.set("#w12_2", { color: "#ffffff" }, 12.343);
+      tl.set("#g13", { opacity: 1 }, 12.273); tl.set("#g13", { opacity: 0 }, 13.233);
+      tl.set("#w13_0", { color: "#f7c23a" }, 12.293); tl.set("#w13_0", { color: "#ffffff" }, 12.543);
+      tl.set("#w13_1", { color: "#f7c23a" }, 12.493); tl.set("#w13_1", { color: "#ffffff" }, 12.703);
+      tl.set("#w13_2", { color: "#f7c23a" }, 12.653); tl.set("#w13_2", { color: "#ffffff" }, 13.123);
+      tl.set("#g14", { opacity: 1 }, 13.273); tl.set("#g14", { opacity: 0 }, 14.073);
+      tl.set("#w14_0", { color: "#f7c23a" }, 13.293); tl.set("#w14_0", { color: "#ffffff" }, 13.863);
+      tl.set("#w14_1", { color: "#f7c23a" }, 13.813); tl.set("#w14_1", { color: "#ffffff" }, 14.043);
+      tl.set("#w14_2", { color: "#f7c23a" }, 13.993); tl.set("#w14_2", { color: "#ffffff" }, 14.183);
+      tl.set("#g15", { opacity: 1 }, 14.113); tl.set("#g15", { opacity: 0 }, 15.233);
+      tl.set("#w15_0", { color: "#f7c23a" }, 14.133); tl.set("#w15_0", { color: "#ffffff" }, 14.703);
+      tl.set("#w15_1", { color: "#f7c23a" }, 14.653); tl.set("#w15_1", { color: "#ffffff" }, 14.923);
+      tl.set("#w15_2", { color: "#f7c23a" }, 14.873); tl.set("#w15_2", { color: "#ffffff" }, 15.343);
+      tl.set("#g16", { opacity: 1 }, 15.273); tl.set("#g16", { opacity: 0 }, 15.513);
+      tl.set("#w16_0", { color: "#f7c23a" }, 15.293); tl.set("#w16_0", { color: "#ffffff" }, 15.563);
+      tl.set("#g17", { opacity: 1 }, 15.553); tl.set("#g17", { opacity: 0 }, 16.167);
+      tl.set("#w17_0", { color: "#f7c23a" }, 15.573); tl.set("#w17_0", { color: "#ffffff" }, 15.703);
+      tl.set("#w17_1", { color: "#f7c23a" }, 15.653); tl.set("#w17_1", { color: "#ffffff" }, 15.763);
+      tl.set("#w17_2", { color: "#f7c23a" }, 15.713); tl.set("#w17_2", { color: "#ffffff" }, 16.183);
+      tl.set("#g18", { opacity: 1 }, 16.207); tl.set("#g18", { opacity: 0 }, 17.227);
+      tl.set("#w18_0", { color: "#f7c23a" }, 16.227); tl.set("#w18_0", { color: "#ffffff" }, 16.757);
+      tl.set("#w18_1", { color: "#f7c23a" }, 16.707); tl.set("#w18_1", { color: "#ffffff" }, 17.237);
+      tl.set("#w18_2", { color: "#f7c23a" }, 17.187); tl.set("#w18_2", { color: "#ffffff" }, 17.337);
+      tl.set("#g19", { opacity: 1 }, 17.267); tl.set("#g19", { opacity: 0 }, 17.927);
+      tl.set("#w19_0", { color: "#f7c23a" }, 17.287); tl.set("#w19_0", { color: "#ffffff" }, 17.537);
+      tl.set("#w19_1", { color: "#f7c23a" }, 17.487); tl.set("#w19_1", { color: "#ffffff" }, 17.677);
+      tl.set("#w19_2", { color: "#f7c23a" }, 17.627); tl.set("#w19_2", { color: "#ffffff" }, 18.037);
+      tl.set("#g20", { opacity: 1 }, 17.967); tl.set("#g20", { opacity: 0 }, 19.807);
+      tl.set("#w20_0", { color: "#f7c23a" }, 17.987); tl.set("#w20_0", { color: "#ffffff" }, 18.617);
+      tl.set("#w20_1", { color: "#f7c23a" }, 18.567); tl.set("#w20_1", { color: "#ffffff" }, 19.377);
+      tl.set("#w20_2", { color: "#f7c23a" }, 19.327); tl.set("#w20_2", { color: "#ffffff" }, 19.917);
+      tl.set("#g21", { opacity: 1 }, 19.847); tl.set("#g21", { opacity: 0 }, 20.527);
+      tl.set("#w21_0", { color: "#f7c23a" }, 19.867); tl.set("#w21_0", { color: "#ffffff" }, 19.997);
+      tl.set("#w21_1", { color: "#f7c23a" }, 19.947); tl.set("#w21_1", { color: "#ffffff" }, 20.317);
+      tl.set("#w21_2", { color: "#f7c23a" }, 20.267); tl.set("#w21_2", { color: "#ffffff" }, 20.637);
+      tl.set("#g22", { opacity: 1 }, 20.567); tl.set("#g22", { opacity: 0 }, 21.047);
+      tl.set("#w22_0", { color: "#f7c23a" }, 20.587); tl.set("#w22_0", { color: "#ffffff" }, 20.817);
+      tl.set("#w22_1", { color: "#f7c23a" }, 20.767); tl.set("#w22_1", { color: "#ffffff" }, 20.997);
+      tl.set("#w22_2", { color: "#f7c23a" }, 20.947); tl.set("#w22_2", { color: "#ffffff" }, 21.157);
+      tl.set("#g23", { opacity: 1 }, 21.087); tl.set("#g23", { opacity: 0 }, 22.027);
+      tl.set("#w23_0", { color: "#f7c23a" }, 21.107); tl.set("#w23_0", { color: "#ffffff" }, 21.477);
+      tl.set("#w23_1", { color: "#f7c23a" }, 21.427); tl.set("#w23_1", { color: "#ffffff" }, 21.837);
+      tl.set("#g24", { opacity: 1 }, 22.173); tl.set("#g24", { opacity: 0 }, 22.913);
+      tl.set("#w24_0", { color: "#f7c23a" }, 22.193); tl.set("#w24_0", { color: "#ffffff" }, 22.683);
+      tl.set("#w24_1", { color: "#f7c23a" }, 22.633); tl.set("#w24_1", { color: "#ffffff" }, 22.883);
+      tl.set("#w24_2", { color: "#f7c23a" }, 22.833); tl.set("#w24_2", { color: "#ffffff" }, 23.023);
+      tl.set("#g25", { opacity: 1 }, 22.953); tl.set("#g25", { opacity: 0 }, 23.413);
+      tl.set("#w25_0", { color: "#f7c23a" }, 22.973); tl.set("#w25_0", { color: "#ffffff" }, 23.083);
+      tl.set("#w25_1", { color: "#f7c23a" }, 23.033); tl.set("#w25_1", { color: "#ffffff" }, 23.163);
+      tl.set("#w25_2", { color: "#f7c23a" }, 23.113); tl.set("#w25_2", { color: "#ffffff" }, 23.423);
+      tl.set("#g26", { opacity: 1 }, 23.453); tl.set("#g26", { opacity: 0 }, 24.113);
+      tl.set("#w26_0", { color: "#f7c23a" }, 23.473); tl.set("#w26_0", { color: "#ffffff" }, 23.603);
+      tl.set("#w26_1", { color: "#f7c23a" }, 23.553); tl.set("#w26_1", { color: "#ffffff" }, 23.763);
+      tl.set("#w26_2", { color: "#f7c23a" }, 23.713); tl.set("#w26_2", { color: "#ffffff" }, 24.223);
+      tl.set("#g27", { opacity: 1 }, 24.153); tl.set("#g27", { opacity: 0 }, 24.833);
+      tl.set("#w27_0", { color: "#f7c23a" }, 24.173); tl.set("#w27_0", { color: "#ffffff" }, 24.503);
+      tl.set("#w27_1", { color: "#f7c23a" }, 24.453); tl.set("#w27_1", { color: "#ffffff" }, 24.643);
+      tl.set("#w27_2", { color: "#f7c23a" }, 24.593); tl.set("#w27_2", { color: "#ffffff" }, 24.943);
+      tl.set("#g28", { opacity: 1 }, 24.873); tl.set("#g28", { opacity: 0 }, 25.500);
+      tl.set("#w28_0", { color: "#f7c23a" }, 24.893); tl.set("#w28_0", { color: "#ffffff" }, 25.463);
+      tl.set("#g29", { opacity: 1 }, 25.540); tl.set("#g29", { opacity: 0 }, 26.220);
+      tl.set("#w29_0", { color: "#f7c23a" }, 25.560); tl.set("#w29_0", { color: "#ffffff" }, 26.050);
+      tl.set("#w29_1", { color: "#f7c23a" }, 26.000); tl.set("#w29_1", { color: "#ffffff" }, 26.230);
+      tl.set("#w29_2", { color: "#f7c23a" }, 26.180); tl.set("#w29_2", { color: "#ffffff" }, 26.330);
+      tl.set("#g30", { opacity: 1 }, 26.260); tl.set("#g30", { opacity: 0 }, 27.060);
+      tl.set("#w30_0", { color: "#f7c23a" }, 26.280); tl.set("#w30_0", { color: "#ffffff" }, 26.510);
+      tl.set("#w30_1", { color: "#f7c23a" }, 26.460); tl.set("#w30_1", { color: "#ffffff" }, 26.670);
+      tl.set("#w30_2", { color: "#f7c23a" }, 26.620); tl.set("#w30_2", { color: "#ffffff" }, 27.090);
+      tl.set("#g31", { opacity: 1 }, 27.100); tl.set("#g31", { opacity: 0 }, 27.960);
+      tl.set("#w31_0", { color: "#f7c23a" }, 27.120); tl.set("#w31_0", { color: "#ffffff" }, 27.690);
+      tl.set("#w31_1", { color: "#f7c23a" }, 27.640); tl.set("#w31_1", { color: "#ffffff" }, 27.970);
+      tl.set("#g32", { opacity: 1 }, 28.000); tl.set("#g32", { opacity: 0 }, 28.940);
+      tl.set("#w32_0", { color: "#f7c23a" }, 28.020); tl.set("#w32_0", { color: "#ffffff" }, 28.490);
+      tl.set("#w32_1", { color: "#f7c23a" }, 28.440); tl.set("#w32_1", { color: "#ffffff" }, 28.870);
+      tl.set("#g33", { opacity: 1 }, 28.980); tl.set("#g33", { opacity: 0 }, 30.660);
+      tl.set("#w33_0", { color: "#f7c23a" }, 29.000); tl.set("#w33_0", { color: "#ffffff" }, 30.390);
+      tl.set("#w33_1", { color: "#f7c23a" }, 30.340); tl.set("#w33_1", { color: "#ffffff" }, 30.570);
+      tl.set("#w33_2", { color: "#f7c23a" }, 30.520); tl.set("#w33_2", { color: "#ffffff" }, 30.770);
+      tl.set("#g34", { opacity: 1 }, 30.700); tl.set("#g34", { opacity: 0 }, 31.333);
+      tl.set("#w34_0", { color: "#f7c23a" }, 30.720); tl.set("#w34_0", { color: "#ffffff" }, 31.170);
+      tl.set("#w34_1", { color: "#f7c23a" }, 31.120); tl.set("#w34_1", { color: "#ffffff" }, 31.390);
+      tl.set("#g35", { opacity: 1 }, 31.373); tl.set("#g35", { opacity: 0 }, 32.413);
+      tl.set("#w35_0", { color: "#f7c23a" }, 31.393); tl.set("#w35_0", { color: "#ffffff" }, 31.963);
+      tl.set("#w35_1", { color: "#f7c23a" }, 31.913); tl.set("#w35_1", { color: "#ffffff" }, 32.203);
+      tl.set("#w35_2", { color: "#f7c23a" }, 32.153); tl.set("#w35_2", { color: "#ffffff" }, 32.523);
+      tl.set("#g36", { opacity: 1 }, 32.453); tl.set("#g36", { opacity: 0 }, 33.713);
+      tl.set("#w36_0", { color: "#f7c23a" }, 32.473); tl.set("#w36_0", { color: "#ffffff" }, 33.763);
+      tl.set("#g37", { opacity: 1 }, 33.753); tl.set("#g37", { opacity: 0 }, 34.053);
+      tl.set("#w37_0", { color: "#f7c23a" }, 33.773); tl.set("#w37_0", { color: "#ffffff" }, 33.983);
+      tl.set("#w37_1", { color: "#f7c23a" }, 33.933); tl.set("#w37_1", { color: "#ffffff" }, 34.103);
+      tl.set("#w37_2", { color: "#f7c23a" }, 34.053); tl.set("#w37_2", { color: "#ffffff" }, 34.163);
+      tl.set("#g38", { opacity: 1 }, 34.093); tl.set("#g38", { opacity: 0 }, 34.713);
+      tl.set("#w38_0", { color: "#f7c23a" }, 34.113); tl.set("#w38_0", { color: "#ffffff" }, 34.583);
+      tl.set("#w38_1", { color: "#f7c23a" }, 34.533); tl.set("#w38_1", { color: "#ffffff" }, 34.683);
+      tl.set("#w38_2", { color: "#f7c23a" }, 34.633); tl.set("#w38_2", { color: "#ffffff" }, 34.823);
+      tl.set("#g39", { opacity: 1 }, 34.753); tl.set("#g39", { opacity: 0 }, 35.467);
+      tl.set("#w39_0", { color: "#f7c23a" }, 34.773); tl.set("#w39_0", { color: "#ffffff" }, 34.843);
+      tl.set("#w39_1", { color: "#f7c23a" }, 34.793); tl.set("#w39_1", { color: "#ffffff" }, 35.123);
+      tl.set("#w39_2", { color: "#f7c23a" }, 35.073); tl.set("#w39_2", { color: "#ffffff" }, 35.323);
+      tl.set("#g40", { opacity: 1 }, 35.507); tl.set("#g40", { opacity: 0 }, 36.487);
+      tl.set("#w40_0", { color: "#f7c23a" }, 35.527); tl.set("#w40_0", { color: "#ffffff" }, 36.097);
+      tl.set("#w40_1", { color: "#f7c23a" }, 36.047); tl.set("#w40_1", { color: "#ffffff" }, 36.317);
+      tl.set("#w40_2", { color: "#f7c23a" }, 36.267); tl.set("#w40_2", { color: "#ffffff" }, 36.597);
+      tl.set("#g41", { opacity: 1 }, 36.527); tl.set("#g41", { opacity: 0 }, 37.127);
+      tl.set("#w41_0", { color: "#f7c23a" }, 36.547); tl.set("#w41_0", { color: "#ffffff" }, 36.737);
+      tl.set("#w41_1", { color: "#f7c23a" }, 36.687); tl.set("#w41_1", { color: "#ffffff" }, 37.037);
+      tl.set("#w41_2", { color: "#f7c23a" }, 36.987); tl.set("#w41_2", { color: "#ffffff" }, 37.237);
+      tl.set("#g42", { opacity: 1 }, 37.167); tl.set("#g42", { opacity: 0 }, 38.100);
+      tl.set("#w42_0", { color: "#f7c23a" }, 37.187); tl.set("#w42_0", { color: "#ffffff" }, 37.617);
+      tl.set("#w42_1", { color: "#f7c23a" }, 37.567); tl.set("#w42_1", { color: "#ffffff" }, 38.157);
+      tl.set("#g43", { opacity: 1 }, 38.140); tl.set("#g43", { opacity: 0 }, 38.680);
+      tl.set("#w43_0", { color: "#f7c23a" }, 38.160); tl.set("#w43_0", { color: "#ffffff" }, 38.550);
+      tl.set("#w43_1", { color: "#f7c23a" }, 38.500); tl.set("#w43_1", { color: "#ffffff" }, 38.690);
+      tl.set("#w43_2", { color: "#f7c23a" }, 38.640); tl.set("#w43_2", { color: "#ffffff" }, 38.790);
+      tl.set("#g44", { opacity: 1 }, 38.720); tl.set("#g44", { opacity: 0 }, 39.180);
+      tl.set("#w44_0", { color: "#f7c23a" }, 38.740); tl.set("#w44_0", { color: "#ffffff" }, 38.910);
+      tl.set("#w44_1", { color: "#f7c23a" }, 38.860); tl.set("#w44_1", { color: "#ffffff" }, 39.210);
+      tl.set("#g45", { opacity: 1 }, 39.220); tl.set("#g45", { opacity: 0 }, 39.600);
+      tl.set("#w45_0", { color: "#f7c23a" }, 39.240); tl.set("#w45_0", { color: "#ffffff" }, 39.390);
+      tl.set("#w45_1", { color: "#f7c23a" }, 39.340); tl.set("#w45_1", { color: "#ffffff" }, 39.490);
+      tl.set("#w45_2", { color: "#f7c23a" }, 39.440); tl.set("#w45_2", { color: "#ffffff" }, 39.710);
+      tl.set("#g46", { opacity: 1 }, 39.640); tl.set("#g46", { opacity: 0 }, 40.550);
+      tl.set("#w46_0", { color: "#f7c23a" }, 39.660); tl.set("#w46_0", { color: "#ffffff" }, 39.870);
+      tl.set("#w46_1", { color: "#f7c23a" }, 39.820); tl.set("#w46_1", { color: "#ffffff" }, 40.070);
+      tl.set("#w46_2", { color: "#f7c23a" }, 40.020); tl.set("#w46_2", { color: "#ffffff" }, 40.410);
+      tl.fromTo("#gancho .g1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 0.05);
+      tl.fromTo("#gancho .g2", { opacity: 0, scale: 1.25, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out", immediateRender: false }, 0.35);
+      tl.to("#gancho", { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, 2.360);
+      tl.fromTo("#i1", { opacity: 0, y: -30, rotation: -5 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 2.560);
+      tl.to("#i1", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 9.993);
+      tl.fromTo("#i2", { opacity: 0, y: -30, rotation: -5 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 10.143);
+      tl.to("#i2", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 21.987);
+      tl.fromTo("#i3", { opacity: 0, y: -30, rotation: -5 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 22.143);
+      tl.to("#i3", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 35.473);
+      tl.fromTo("#i4", { opacity: 0, y: -30, rotation: -5 }, { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: "back.out(1.8)", immediateRender: false }, 35.477);
+      tl.to("#i4", { opacity: 0, y: -16, duration: 0.15, ease: "power2.in" }, 40.560);
+      tl.fromTo("#nome", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 10.393);
+      tl.to("#nome", { opacity: 0, x: -30, duration: 0.2, ease: "power2.in" }, 13.593);
+      tl.to("#somB", { opacity: 1, duration: 0.4 }, 40.510);
+      tl.fromTo("#dias", { opacity: 0, y: 26, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", immediateRender: false }, 40.710);
+      tl.fromTo("#hora", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 41.060);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 41.410);
+      tl.fromTo(".bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, 41.410);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

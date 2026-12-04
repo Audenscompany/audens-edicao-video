@@ -1,0 +1,84 @@
+C_IMG_0757 video,1920,1080,arib-std-b67,,-90 audio data data data data data 46.455000 
+C_IMG_0758 video,1920,1080,arib-std-b67,,-90 audio data data data data data 42.420000 
+C_IMG_0759 video,1920,1080,arib-std-b67,,-90 audio data data data data data 24.176700 
+C_IMG_0760 video,1920,1080,arib-std-b67,,-90 audio data data data data data 30.365000 
+C_IMG_0761 video,1920,1080,arib-std-b67,,-90 audio data data data data data 78.648333 
+C_IMG_0762 video,1920,1080,arib-std-b67,,-90 audio data data data data data 27.728333 
+C_IMG_0763 video,1920,1080,arib-std-b67,,-90 audio data data data data data 19.803333 
+C_IMG_0764 video,1920,1080,arib-std-b67,,-90 audio data data data data data 21.806667 
+C_IMG_0765 video,1920,1080,arib-std-b67,,-90 audio data data data data data 16.968333 
+C_IMG_0766 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.756700 
+C_IMG_0767 video,1920,1080,arib-std-b67,,-90 audio data data data data data 133.851667 
+C_IMG_0768 video,1920,1080,arib-std-b67,,-90 audio data data data data data 159.258333 
+C_IMG_0769 video,1920,1080,arib-std-b67,,-90 audio data data data data data 377.938333 
+C_IMG_0770 video,1920,1080,arib-std-b67,,-90 audio data data data data data 22.191667 
+C_IMG_0771 video,1920,1080,arib-std-b67,,-90 audio data data data data data 21.626667 
+C_IMG_0772 video,1920,1080,arib-std-b67,,-90 audio data data data data data 82.836667 
+C_IMG_0773 video,1920,1080,arib-std-b67,,-90 audio data data data data data 84.793333 
+C_IMG_0774 video,1920,1080,arib-std-b67,,-90 audio data data data data data 9.461667 
+C_IMG_0775 video,1920,1080,arib-std-b67,,-90 audio data data data data data 19.085000 
+C_IMG_0776 video,1920,1080,arib-std-b67,,-90 audio data data data data data 81.278333 
+C_IMG_0777 video,1920,1080,arib-std-b67,,-90 audio data data data data data 201.663333 
+C_IMG_0778 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.003333 
+C_IMG_0779 video,1920,1080,arib-std-b67,,-90 audio data data data data data 8.658333 
+C_IMG_0780 video,1920,1080,arib-std-b67,,-90 audio data data data data data 17.400000 
+C_IMG_0781 video,1920,1080,arib-std-b67,,-90 audio data data data data data 73.181700 
+C_IMG_0782 video,1920,1080,arib-std-b67,,-90 audio data data data data data 9.428333 
+C_IMG_0783 video,1920,1080,arib-std-b67,,-90 audio data data data data data 38.123333 
+C_IMG_0784 video,1920,1080,arib-std-b67,,-90 audio data data data data data 14.130000 
+C_IMG_0785 video,1920,1080,arib-std-b67,,-90 audio data data data data data 18.603333 
+C_IMG_0794 video,1920,1080,arib-std-b67,,-90 audio data data data data data 21.053333 
+C_IMG_0809 video,1920,1080,arib-std-b67,,-90 audio data data data data data 14.746700 
+C_IMG_0810 video,1920,1080,arib-std-b67,,-90 audio data data data data data 16.653333 
+C_IMG_0812 video,1920,1080,bt709,-90 1.400000 
+C_IMG_0814 video,1920,1080,bt709,-90 28.433333 
+C_IMG_0829 video,1920,1080,arib-std-b67,,-90 audio data data data data data 25.943333 
+C_IMG_0831 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.420000 
+C_IMG_0843 video,1920,1080,arib-std-b67,,90 audio data data data data data 28.613333 
+C_IMG_0844 video,1920,1080,arib-std-b67,,90 audio data data data data data 18.801667 
+C_IMG_0852 video,1920,1080,arib-std-b67,,90 audio data data data data data 28.845000 
+C_IMG_0854 video,1920,1080,bt709,-90 29.000000 
+C_IMG_0855 video,1920,1080,arib-std-b67,,-90 audio data data data data data 46.698333 
+C_IMG_0856 video,1920,1080,arib-std-b67,,-90 audio data data data data data 21.305000 
+C_IMG_0857 video,1920,1080,arib-std-b67,,-90 audio data data data data data 57.343333 
+C_IMG_0859 video,1920,1080,arib-std-b67,,-90 audio data data data data data 26.026667 
+C_IMG_0860 video,1920,1080,arib-std-b67,,-90 audio data data data data data 36.136700 
+C_IMG_0866 video,1920,1080,arib-std-b67,,-90 audio data data data data data 9.910000 
+C_IMG_0871 video,1920,1080,arib-std-b67,,-90 audio data data data data data 14.565000 
+C_IMG_0880 video,1920,1080,arib-std-b67,,-90 audio data data data data data 14.898333 
+IMG_1534 video,1920,1080,arib-std-b67,,-90 audio data data data data data 8.695000 
+IMG_1535 video,1920,1080,arib-std-b67,,-90 audio data data data data data 8.693333 
+IMG_1536 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.956700 
+IMG_1537 video,1920,1080,arib-std-b67,,-90 audio data data data data data 6.841667 
+IMG_1538 video,1920,1080,arib-std-b67,,-90 audio data data data data data 11.596667 
+IMG_1539 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.373333 
+IMG_1540 video,1920,1080,arib-std-b67,,-90 audio data data data data data 9.278333 
+IMG_1541 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.321700 
+IMG_1542 video,1920,1080,arib-std-b67,,-90 audio data data data data data 6.106700 
+IMG_1543 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.570000 
+IMG_1544 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.090000 
+IMG_1545 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.603333 
+IMG_1546 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.773333 
+IMG_1547 video,1920,1080,arib-std-b67,,-90 audio data data data data data 39.950000 
+IMG_1548 video,1920,1080,arib-std-b67,,-90 audio data data data data data 7.958333 
+IMG_1549 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.188333 
+IMG_1550 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.021700 
+IMG_1551 video,1920,1080,arib-std-b67,,-90 audio data data data data data 2.885000 
+IMG_1552 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.636700 
+IMG_1553 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.303333 
+IMG_1554 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.168333 
+IMG_1555 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.138333 
+IMG_1556 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.253333 
+IMG_1557 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.600000 
+IMG_1558 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.836700 
+IMG_1559 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.521667 
+IMG_1560 video,1920,1080,arib-std-b67,,-90 audio data data data data data 6.625000 
+IMG_1561 video,1920,1080,arib-std-b67,,-90 audio data data data data data 7.291700 
+IMG_1562 video,1920,1080,arib-std-b67,,-90 audio data data data data data 5.071700 
+IMG_1563 video,1920,1080,arib-std-b67,,-90 audio data data data data data 14.233333 
+IMG_1564 video,1920,1080,arib-std-b67,,-90 audio data data data data data 10.631667 
+IMG_1565 video,1920,1080,arib-std-b67,,-90 audio data data data data data 9.931700 
+IMG_1566 video,1920,1080,arib-std-b67,,-90 audio data data data data data 27.265000 
+IMG_1567 video,1920,1080,arib-std-b67,,-90 audio data data data data data 20.501700 
+IMG_1568 video,1920,1080,arib-std-b67,,-90 audio data data data data data 4.166667 
+IMG_1569 video,1920,1080,arib-std-b67,,-90 audio data data data data data 3.266667 

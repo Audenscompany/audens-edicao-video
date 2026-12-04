@@ -76,3 +76,35 @@ Arthur: "tem vários vídeos que ficam meio tremidos... acho que você está mex
 - Exports: `artesanato_convite_v3.mp4` (Malu, etiquetas de papel), `artesanato_asmr_v3.mp4` (sem textos no meio),
   `artesanato_editorial_v2.mp4` (mesma montagem da v1). v1 do convite e do ASMR foram para a Lixeira.
 - O mesmo zoom em degraus está na biblioteca 10 (`cortes_zoom.py`) e nos builds de rubin, dans, santo, rota e doguito-comparacao.
+
+## Lote 2 · 3 anúncios com o Ronaldo (27/11/2026)
+Material: pasta 25/11/26 do Drive (1XwQs_5y3AeMFWnIWjPEH7GOen6TstAmS), subpasta "Celular Arthur - Pizzas & Cozinha": o Arthur
+entrevistando o pizzaiolo e dono, Ronaldo, enquanto ele faz as pizzas. Todas as falas transcritas (`takes2/transcricoes/RESUMO.md`).
+Mezaninos com áudio em `takes2/` (`bash mezz2.sh <códigos>` refaz); voz limpa pelo Demucs em `takes2/sep/htdemucs/<take>/vocals.wav`.
+Montagem das peças faladas: `artesanato-processo/comum/fala.py` (imagem e voz originais do mesmo instante, sem zoom, só cortes;
+nenhuma palavra trocada; fim pelo som, ou fim fixo quando a próxima palavra cola). Legenda Inter palavra a palavra com contorno
+escuro (sem faixa atrás), etiquetas de papel creme, nome dele, trilha ~14-15 dB sob a voz (fala real fica na frente).
+
+| Peça | Estilo | Export |
+|---|---|---|
+| "O processo" (37,9 s) | 13 talking head, sem zoom | `exports/artesanato/artesanato_processo_ronaldo_v1.mp4` (-15,4 LUFS, Tarantella pizza) |
+| "O que o Ronaldo não abre mão" (44,5 s) | novo, candidato: "dono com opinião", 4 itens numerados | `exports/artesanato/artesanato_jeito_ronaldo_v1.mp4` (-15,1 LUFS, Italian Pizza) |
+| ASMR pizza doce (24 s) | 02 ASMR foodporn | `exports/artesanato/artesanato_asmr_doce_v1.mp4` (-14,4 LUFS, sem música) |
+
+- Processo: "primeiro a gente começa pegando a massa" → fermentação 24-72 h (de frente para a câmera) → "gosto de abrir as massas na
+  mão" → borda aerada "até com azeitezinho" → "a gente pica sempre no dia" → "Somos mineiros… mineiros gostam de queijo" →
+  fatia com queijo puxando (0829) + horário + card. O "Vamos lá" do começo já vem cortado na gravação: a peça começa em "primeiro".
+- Não abre mão: 1 mussarela por cima "pra não queimar" · 2 bacon cru "solta o sabor" (a frase "nosso forno aqui, ele é bem, ele é
+  bem, atinge…" tem hesitação: ficou só "assa em cima da pizza e acaba soltando o sabor") · 3 carne seca feita na casa, "proposta
+  artesanal" · 4 mesmas marcas "vai sentir o mesmo sabor" → queijo puxando (0852) + horário + card.
+- ASMR doce: brigadeiro, morango, leite condensado, pizza pronta, fatia saindo (0880; o 0871 tem alguém contando até 40). Sem texto
+  no meio (pedido da cliente no ASMR anterior). Fala dele no fim, "Você vai provar, você vai me falar desse brigadeiro", pouco nítida
+  na gravação: entra com a citação na tela e o som da comida abaixa ~14 dB.
+- Conferido: Whisper sem pista nos exports bate com o roteiro (o "aqui" de "proposta que a gente tem aqui" era comido pelo corte
+  pelo som; fim fixo em 45,40 s); nenhuma legenda sobreposta; fala da equipe fora do ASMR.
+- Para a próxima: a história da casa (0767: eventos → pandemia → delivery no bar do pai → garagem → ponto próprio → salão) rende
+  uma peça "história do dono".
+- **Processo v2 (27/11):** Arthur: "esse eu falo 'pode ir' no começo, tire isso". O 0777 abre com o "pode ir" dele (0,17-1,0 s, baixo,
+  fora de quadro) e o Whisper sem pista tinha lido como "Vamos lá". O 1º trecho agora começa em 1,06 s (silêncio entre as falas); a fala
+  montada abre em "Primeiro" e nem com a pista "pode ir" o Whisper acha a fala dele. Tempos da legenda do 1º trecho medidos na fala
+  cortada. Export `exports/artesanato/artesanato_processo_ronaldo_v2.mp4` (37,1 s, -15,3 LUFS).

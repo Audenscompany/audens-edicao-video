@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Santo Trio · flyer story v3</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 900; src: url("assets/fonts/Montserrat-Black.ttf"); }
+  :root { --acc: #f7c23a; --ink: #0e0a03; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #somT { position: absolute; left: 0; right: 0; top: 0; height: 820px;
+          background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.62) 45%, rgba(0,0,0,0) 100%); }
+  #somB { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
+          background: linear-gradient(0deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 100%); }
+
+  #kick { position: absolute; left: 0; right: 0; top: 176px; display: flex; justify-content: center; }
+  #kick div { font-family: "Anton", sans-serif; font-size: 76px; line-height: 1; color: var(--ink); background: var(--acc);
+              padding: 10px 30px 14px; transform: rotate(-3deg); box-shadow: 0 14px 40px rgba(0,0,0,.5); white-space: nowrap; }
+  #head { position: absolute; left: 0; right: 0; top: 296px; text-align: center; font-family: "Anton", sans-serif; line-height: 0.88;
+          white-space: nowrap; text-shadow: 0 12px 44px rgba(0,0,0,.7); }
+  #head .a { font-size: 204px; color: #fff; }
+  #head .b { font-size: 250px; color: var(--acc); }
+
+  .fita { position: absolute; left: -100px; width: 1280px; height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+          white-space: nowrap; box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+  .fita span { font-family: "Anton", sans-serif; font-size: 62px; line-height: 1; }
+  #f1 { top: 1706px; background: #111; transform: rotate(3deg); }
+  #f1 span { color: var(--acc); font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 0.04em; }
+  #f2 { top: 1572px; background: var(--acc); transform: rotate(-5deg); }
+  #f2 span { color: var(--ink); }
+</style>
+</head>
+<body>
+<div id="root">
+  <img id="foto" src="assets/img/F59.jpg" alt="" />
+  <div id="somT"></div>
+  <div id="somB"></div>
+
+  <div id="kick"><div>PARA TUDO, ATIBAIA!</div></div>
+  <div id="head"><div class="a">3 BURGERS</div><div class="b">R$ 59,90</div></div>
+
+  <div class="fita" id="f1"><span>A PARTIR DAS 18H &nbsp;·&nbsp; PEÇA PELO LINK</span></div>
+  <div class="fita" id="f2"><span>★&nbsp; SANTO TRIO &nbsp;★&nbsp; SÓ DE SEGUNDA A QUINTA &nbsp;★</span></div>
+</div>
+</body>
+</html>

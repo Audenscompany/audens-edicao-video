@@ -6,13 +6,12 @@ só foto tem avanço suave a 4x (biblioteca 10, cortes_zoom.montar_base). Fecha 
 Uso: python build.py [base]"""
 import json
 import os
+import subprocess
 import sys
 import wave
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAKES = os.path.join(HERE, "..", "santo-atibaia", "takes")
-sys.path.insert(0, os.path.join(HERE, "..", "biblioteca", "10_edicao_fome"))
-from cortes_zoom import montar_base
 
 with wave.open(os.path.join(HERE, "assets", "audio", "narracao.wav")) as f:
     VOZ = f.getnframes() / f.getframerate()
@@ -24,25 +23,61 @@ def w(i):
     return W[i]["s"]
 
 
-# (take, início no take, índice da palavra do corte, zoom ini, zoom fim só para foto)
+# v2 (21/11/2026): o cliente disse que os lanches não batiam com o Santo Trio. Ele mandou 9 fotos do Trio pelo WhatsApp;
+# 6 estão no Drive em qualidade original (F21, F23, F59, T19, T57, T67) e 3 só existem no WhatsApp (WZ1, WZ4, WZ5, 900x1600).
+# O vídeo agora usa SÓ essas fotos: nada de outros lanches, nem gente comendo, nem caixa da Piscina.
+# Salada, Onion e Bacon aparecem um por um recortados da T57 (os três empilhados na cesta), com o zoom a 4x (sem degrau).
+# (foto, índice da palavra do corte, zoom ini, zoom fim, centro x, centro y em fração da foto)
 SHOTS = [
-    ("D16", 1.0, 0),                  # "Fim de semana chegou": casal à mesa com os burgers
-    ("F21", 0, 5, 1.0, 1.06),         # "e a fome é de três": os três burgers do Trio nas mãos (F01 escondia o de cima atrás do texto)
-    ("F27", 0, 10, 1.06, 1.0),        # "O Santo Trio vem com o Salada": Salada na mão
-    ("F15", 0, 17, 1.0, 1.06),        # "o de anéis de cebola": anel de cebola e barbecue
-    ("F04", 0, 22, 1.06, 1.0),        # "e o Bacon": burger com bacon e cheddar
-    ("M38", 5.5, 27),                 # "(todos no) pão brioche selado na manteiga": fecha o pão brioche
-    ("D16", 6.5, 32),                 # "Pra dividir com a galera": os dois comendo
-    ("E22", 5.6, 37),                 # "ou não.": rapaz sozinho mordendo
-    ("F59", 0, 39, 1.0, 1.06),        # "São três burgers por setenta e cinco reais": Trio nas mãos · preço
-    ("P30", 8.0, 47),                 # "Santo Burger, só delivery aqui em Atibaia": caixa de delivery
-    ("F44", 0, 54, 1.06, 1.0),        # "sexta, sábado e domingo a partir das seis": Bacon com batata (F30 é horizontal: o recorte pegava um lanche só)
-    ("D16", 9.0, 62),                 # "Pede pelo link!": casal comendo + card do Instagram
+    ("F23", 0, 1.0, 1.05, 0.5, 0.5),     # "Fim de semana chegou": três cestas com o Trio, de cima
+    ("F21", 5, 1.0, 1.06, 0.5, 0.5),     # "e a fome é de três": os três nas mãos
+    ("T57", 10, 1.75, 1.82, 0.55, 0.25), # "O Santo Trio vem com o Salada": o Salada (de cima, na cesta)
+    ("T57", 17, 1.82, 1.75, 0.55, 0.53), # "o de anéis de cebola": o Onion (meio)
+    ("T57", 22, 1.75, 1.82, 0.55, 0.70), # "e o Bacon": o Bacon (embaixo)
+    ("WZ5", 27, 1.0, 1.06, 0.5, 0.5),    # "todos no pão brioche selado na manteiga": os três empilhados na mão
+    ("WZ1", 32, 1.06, 1.0, 0.5, 0.5),    # "Pra dividir com a galera": três mãos, um lanche em cada
+    ("T19", 37, 1.0, 1.04, 0.5, 0.5),    # "ou não.": os três numa mão só
+    ("F59", 39, 1.0, 1.06, 0.5, 0.5),    # "São três burgers por setenta e cinco reais": Trio nas mãos · preço
+    ("WZ4", 47, 1.06, 1.0, 0.5, 0.5),    # "Santo Burger, só delivery aqui em Atibaia": Trio na cesta
+    ("T67", 54, 1.0, 1.06, 0.5, 0.5),    # "sexta, sábado e domingo a partir das seis": Trios na bancada
+    ("T57", 62, 1.0, 1.05, 0.5, 0.5),    # "Pede pelo link!": o Trio inteiro na cesta + card do Instagram
 ]
-CUTS = [w(s[2]) for s in SHOTS]
+CUTS = [w(s[1]) for s in SHOTS]
+FPS = 30
+
+
+def foto(z0, z1, cx, cy, quadros):
+    """Foto parada com avanço suave a 4x (zoompan, passo de 1/4 de px), centrada em (cx, cy) sem sair da imagem."""
+    n = max(quadros - 1, 1)
+    z = f"({z0}+({z1}-{z0})*on/{n})"
+    return (f"scale=4320:7680:force_original_aspect_ratio=increase:flags=lanczos,crop=4320:7680,"
+            f"zoompan=z='{z}':x='max(0,min(iw-iw/zoom,iw*{cx}-iw/zoom/2))':y='max(0,min(ih-ih/zoom,ih*{cy}-ih/zoom/2))'"
+            f":d=1:s=1080x1920:fps={FPS},setsar=1,format=yuv420p")
+
+
+def base():
+    foot = os.path.join(HERE, "assets", "footage")
+    os.makedirs(foot, exist_ok=True)
+    paths = []
+    for i, (take, _, z0, z1, cx, cy) in enumerate(SHOTS):
+        t1 = END if i == len(SHOTS) - 1 else CUTS[i + 1]
+        fr = round(t1 * FPS) - round(CUTS[i] * FPS)
+        o = os.path.join(foot, f"shot_{i:02d}.mp4")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", os.path.join(TAKES, take + ".jpg"),
+                        "-an", "-vf", foto(z0, z1, cx, cy, fr), "-frames:v", str(fr), "-r", str(FPS), "-c:v", "libx264", "-preset", "fast",
+                        "-crf", "14", o], check=True)
+        paths.append(o)
+    lst = os.path.join(foot, "lista.txt")
+    with open(lst, "w") as f:
+        f.writelines("file '" + os.path.basename(p) + "'\n" for p in paths)
+    saida = os.path.join(foot, "base.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-r", str(FPS), "-c:v", "libx264",
+                    "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-movflags", "+faststart", saida], check=True)
+    print("base.mp4 ok")
+
 
 if len(sys.argv) > 1 and sys.argv[1] == "base":
-    montar_base(SHOTS, CUTS, END, TAKES, os.path.join(HERE, "assets", "footage"))
+    base()
 
 # Blocos: (id, entra, sai, [(classe, texto, tamanho px, entra)]). Classes: lab (rótulo), big (Playfair), it (itálico), sub.
 # "y" no fim da classe = amarelo.
@@ -114,6 +149,9 @@ doc = f"""<!doctype html>
       .scrim {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; opacity: 0;
                background: linear-gradient(180deg, rgba(18,13,10,.76) 0%, rgba(18,13,10,.42) 58%, rgba(18,13,10,0) 100%); }}
       .inner {{ position: absolute; left: 0; top: 160px; width: 1080px; display: flex; flex-direction: column; align-items: center; }}
+      /* v2: nos recortes do Salada, Onion e Bacon o lanche fica no alto (está no topo da foto), então o bloco vai para baixo */
+      #b1 .inner {{ top: 1290px; }}
+      #b1 .scrim {{ top: 820px; height: 1100px; background: linear-gradient(0deg, rgba(18,13,10,.8) 0%, rgba(18,13,10,.45) 50%, rgba(18,13,10,0) 100%); }}
       .inner > * {{ opacity: 0; }}
       .lab {{ font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream);
              text-shadow: 0 2px 12px rgba(0,0,0,.6); margin-bottom: 6px; }}

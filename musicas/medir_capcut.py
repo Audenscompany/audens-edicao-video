@@ -5,7 +5,7 @@ import subprocess
 import sys
 from multiprocessing import Pool
 
-MUS = r"C:\Users\pes1m\Desktop\edit-v2\elementos_do_projeto\musicas"
+MUS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, MUS)
 import analisar_musica as am  # noqa: E402
 

@@ -12,8 +12,10 @@ máquina de quem edita. Aqui fica só o que é leve e reaproveitável (≈17 MB)
 
 1. Leia [as regras de ouro](diretrizes/01_regras_de_ouro.md): é uma página e evita as reprovações mais comuns.
 2. Siga [o fluxo de produção](diretrizes/02_fluxo_de_producao.md), do briefing à entrega.
+   Ideias fora do padrão, pasta de referências virais, peça com o dono falando e flyer estático estão em
+   [ideias, referências e flyers](diretrizes/09_ideias_referencias_e_flyers.md).
 3. Antes de criar qualquer grafismo, abra a [biblioteca de elementos](biblioteca/README.md).
-4. Para escolher o formato, veja [os estilos numerados](diretrizes/07_estilos_aprovados.md) (01 a 16): cada um tem o projeto
+4. Para escolher o formato, veja [os estilos numerados](diretrizes/07_estilos_aprovados.md) (01 a 19): cada um tem o projeto
    modelo e o vídeo de referência na pasta do Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr).
 
 ## O que tem em cada pasta
@@ -45,11 +47,20 @@ Material novo segue a mesma regra: referência de estilo com o próximo número,
 
 ## Ferramentas que cada editor precisa ter
 
-- **ffmpeg** no PATH (montagem, conversão de cor, loudnorm).
-- **Python 3.12** com `numpy`, `faster-whisper` (modelo `large-v3`), `pillow-heif` (fotos HEIC do iPhone) e `demucs` (separar voz do som).
-- **Node 20+** para o [HyperFrames](https://hyperframes.heygen.com) (`npx --yes hyperframes@0.8.212 ...`), que gera os grafismos e o render.
-- **VoiceStudio** (voz local, porta 3900) e/ou **ElevenLabs** para narração. Ver [narração e vozes](diretrizes/04_narracao_e_vozes.md).
-- **Claude Code** é opcional, mas o [`CLAUDE.md`](CLAUDE.md) já ensina as regras do time para ele.
+> **Resultado diferente do PC do Arthur? Comece por aqui.** Rode `python ferramentas/conferir_ambiente.py` na raiz do
+> repositório: ele mostra o que falta nesta máquina (ou nuvem) e como resolver. Na conferência de 04/12/2026, quase toda a
+> diferença de qualidade vinha do ambiente, não das regras.
+
+| Item | Por que importa |
+|---|---|
+| **Claude no modelo Opus** (`/model` no Claude Code) | Todas as peças aprovadas saíram no Opus. Sonnet e Haiku pulam conferências e perdem detalhe. |
+| **Abrir o Claude Code na raiz do repositório** e `git pull` antes | Só assim o `CLAUDE.md` e as skills do time carregam, com as regras e fichas do dia. |
+| **ffmpeg com `libplacebo` e `loudnorm`** (Windows: build *full* do gyan.dev) | Sem `libplacebo` a cor dos takes HDR do iPhone sai lavada. |
+| **Python 3.12** com `numpy`, `faster-whisper` (modelo `large-v3`, ~3 GB), `pillow-heif` e `demucs` | O Whisper grande é a "orelha" que confere cada take de voz; modelo menor deixa passar erro. |
+| **Node 20+** para o [HyperFrames](https://hyperframes.heygen.com) (`npx --yes hyperframes@0.8.212 ...`) | Grafismos e render. |
+| **Conector do ElevenLabs** com créditos e as vozes Mariana, Malu, Ana Alice e Lucas ([catálogo](vozes/catalogo_vozes.md)) | São as vozes aprovadas. O **VoiceStudio** (porta 3900) e as vozes clonadas dele (ex.: guia local) só existem no PC do Arthur. |
+| **Acesso ao Drive** (conector do Google Drive ou navegador logado) | Para listar e puxar os takes; sessão na nuvem sem navegador tem dificuldade aqui. Músicas e efeitos (pastas 02 e 03) também vêm do Drive. |
+| **Chrome ou Edge** | Gerar flyer e banner em PNG ([diretrizes/09](diretrizes/09_ideias_referencias_e_flyers.md)). |
 
 ## Skills do Claude Code
 

@@ -41,3 +41,6 @@ __pycache__/
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# Cache de ferramentas de design
+.impeccable/

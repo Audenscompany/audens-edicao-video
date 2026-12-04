@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #111b21;
+        --recv: #ffffff;
+        --sent: #d9fdd3;
+        --meta: #667781;
+        --tick: #53bdeb;
+        --wave: #9fb3a6;
+        --wave-on: #1f7a5c;
+        --sans: "Inter", "Segoe UI", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b141a; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b141a; }
+      #base { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+      .layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      /* leve escurecido no topo para o fio de conversa respirar */
+      #topshade { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; z-index: 10;
+                  background: linear-gradient(180deg, rgba(11,20,26,.55) 0%, rgba(11,20,26,.25) 60%, rgba(11,20,26,0) 100%); }
+
+      /* bolhas de conversa */
+      .msg { position: absolute; top: 0; display: flex; align-items: flex-end; transform-origin: 50% 100%; gap: 14px; padding: 18px 22px 14px 26px; border-radius: 26px;
+             font-family: var(--sans); font-size: 46px; font-weight: 500; line-height: 1.2; color: var(--ink); white-space: nowrap;
+             box-shadow: 0 6px 18px rgba(0,0,0,.25); opacity: 0; }
+      .msg.recv { left: 50px; background: var(--recv); border-top-left-radius: 8px; }
+      .msg.sent { right: 50px; background: var(--sent); border-top-right-radius: 8px; }
+      .msg .t { font-size: 28px; font-weight: 500; color: var(--meta); display: flex; align-items: center; gap: 6px; transform: translateY(2px); }
+      .msg b { font-weight: 800; }
+      .msg.typing { padding: 24px 28px; }
+      .msg .dots { display: flex; gap: 10px; }
+      .msg .dots i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #8696a0; }
+
+      /* mensagem de voz */
+      #voice .vb { position: absolute; right: 40px; top: 1390px; width: 960px; display: flex; align-items: center; gap: 22px;
+                   padding: 20px 26px 16px 22px; border-radius: 30px; border-top-right-radius: 8px; background: var(--sent);
+                   box-shadow: 0 10px 28px rgba(0,0,0,.3); }
+      #voice .av { flex: none; width: 92px; height: 92px; border-radius: 50%; background: #c8d3d8; position: relative; overflow: hidden; }
+      #voice .av::before { content: ""; position: absolute; left: 28px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+      #voice .av::after { content: ""; position: absolute; left: 14px; top: 56px; width: 64px; height: 60px; border-radius: 50%; background: #fff; }
+      #voice .mic { position: absolute; left: 92px; top: 76px; width: 34px; height: 34px; border-radius: 50%; background: var(--tick);
+                    display: flex; align-items: center; justify-content: center; border: 3px solid var(--sent); }
+      #voice .pp { flex: none; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+      #voice .col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+      #voice .wave { position: relative; height: 76px; display: flex; align-items: center; justify-content: space-between; }
+      #voice .wave i { display: block; width: 8px; border-radius: 4px; background: var(--wave); }
+      #voice .dot { position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; margin-left: -11px; border-radius: 50%; background: var(--wave-on); left: 0; }
+      #voice .meta { display: flex; justify-content: space-between; font-family: var(--sans); font-size: 30px; font-weight: 500; color: var(--meta); }
+
+      /* CTA: card do Instagram (biblioteca 01) */
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1480px; display: flex; justify-content: center; }
+      .bib-ig { display: flex; align-items: center; gap: 24px; padding: 16px 40px 16px 16px; border-radius: 999px;
+                background: rgba(11,9,8,.55); border: 2px solid rgba(255,255,255,.22); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+      .bib-ig-ring { width: 124px; height: 124px; border-radius: 50%; padding: 5px;
+                     background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; width: 114px; height: 114px; border-radius: 50%; border: 4px solid #0b0908; object-fit: cover; }
+      .bib-ig-handle { font-family: "Inter", sans-serif; font-weight: 700; font-size: 42px; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+      .bib-ig-sub { font-family: "Inter", sans-serif; font-weight: 500; font-size: 30px; color: rgba(255,255,255,.8); margin-top: 4px; }
+      #cta .fadeb { position: absolute; left: 0; bottom: 0; width: 1080px; height: 760px;
+                    background: linear-gradient(0deg, rgba(11,9,8,.7) 0%, rgba(11,9,8,.3) 60%, rgba(11,9,8,0) 100%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.48" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="23.48" data-track-index="0" muted playsinline></video>
+      <div id="topshade"></div>
+
+      <audio id="vo" class="clip" src="assets/audio/narracao.wav" data-start="0.30" data-duration="20.120" data-track-index="10" data-volume="1"></audio>
+      <audio id="sx_m0" class="clip" src="assets/audio/sfx/recebida.wav" data-start="0.050" data-duration="0.42" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sx_m1" class="clip" src="assets/audio/sfx/enviada.wav" data-start="0.730" data-duration="0.12" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="sx_m2" class="clip" src="assets/audio/sfx/enviada.wav" data-start="3.900" data-duration="0.12" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="sx_m3" class="clip" src="assets/audio/sfx/enviada.wav" data-start="6.540" data-duration="0.12" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="sx_m4" class="clip" src="assets/audio/sfx/enviada.wav" data-start="9.245" data-duration="0.12" data-track-index="16" data-volume="0.4"></audio>
+      <audio id="sx_m5" class="clip" src="assets/audio/sfx/enviada.wav" data-start="14.715" data-duration="0.12" data-track-index="17" data-volume="0.4"></audio>
+      <audio id="sx_m6" class="clip" src="assets/audio/sfx/recebida.wav" data-start="18.130" data-duration="0.42" data-track-index="18" data-volume="0.55"></audio>
+      <audio id="sx_d6" class="clip" src="assets/audio/sfx/digitando.wav" data-start="17.380" data-duration="0.7" data-track-index="30" data-volume="0.6"></audio>
+      <audio id="sx_m7" class="clip" src="assets/audio/sfx/enviada.wav" data-start="18.710" data-duration="0.12" data-track-index="19" data-volume="0.4"></audio>
+      <audio id="sx_m8" class="clip" src="assets/audio/sfx/recebida.wav" data-start="20.930" data-duration="0.42" data-track-index="20" data-volume="0.55"></audio>
+      <audio id="sx_d8" class="clip" src="assets/audio/sfx/digitando.wav" data-start="20.180" data-duration="0.7" data-track-index="32" data-volume="0.6"></audio>
+      <audio id="sx_play" class="clip" src="assets/audio/sfx/audio_play.wav" data-start="0.14" data-duration="0.06" data-track-index="29" data-volume="0.6"></audio>
+      <audio id="sx_ig" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="21.530" data-duration="0.37" data-track-index="30" data-volume="0.24"></audio>
+
+      <!-- fio de conversa -->
+      <div id="thread" class="clip layer" data-start="0" data-duration="23.480" data-track-index="1" data-track-kind="graphics">
+        <div class="msg recv" id="m0" style="top:auto;bottom:1224px"><span>alguém topa um xis<br>essa semana?</span><span class="t">19:42</span></div>
+        <div class="msg sent" id="m1" style="top:auto;bottom:1224px"><span>pede de <b>segunda a quinta</b></span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg sent" id="m2" style="top:auto;bottom:1224px"><span>na <b>Cozinha 479</b> tá rolando<br><b>leve 3, pague 2</b> no xis</span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg sent" id="m3" style="top:auto;bottom:1224px"><span>vale pro <b>Salada</b>, <b>Frango</b><br>e <b>Calabresa</b></span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg sent" id="m4" style="top:auto;bottom:1224px"><span>xis gaúcho, pão doce<br>e <b>maionese caseira</b></span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg sent" id="m5" style="top:auto;bottom:1224px"><span>chama mais 2: <b>um sai<br>por conta da casa</b></span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg recv" id="m6" style="top:auto;bottom:1224px"><span>manda o link!!</span><span class="t">19:42</span></div>
+        <div class="msg recv typing" id="d6" style="top:720px"><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="msg sent" id="m7" style="top:auto;bottom:1224px"><span>depois me conta o que achou</span><span class="t">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+        <div class="msg recv" id="m8" style="top:auto;bottom:1224px"><span>fechou, pedindo os 3!!</span><span class="t">19:42</span></div>
+        <div class="msg recv typing" id="d8" style="top:720px"><span class="dots"><i></i><i></i><i></i></span></div>
+      </div>
+
+      <!-- mensagem de voz tocando -->
+      <div id="voice" class="clip layer" data-start="0" data-duration="20.680" data-track-index="2" data-track-kind="graphics">
+        <div class="vb">
+          <div style="position:relative;flex:none"><div class="av"></div>
+            <div class="mic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15zm6-3.5a6 6 0 0 1-12 0H4.5a7.5 7.5 0 0 0 6.75 7.46V21h1.5v-2.04a7.5 7.5 0 0 0 6.75-7.46z"/></svg></div></div>
+          <div class="pp"><svg width="44" height="44" viewBox="0 0 24 24" fill="#54656f"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div>
+          <div class="col">
+            <div class="wave"><i id="b0" style="height:74px"></i><i id="b1" style="height:44px"></i><i id="b2" style="height:58px"></i><i id="b3" style="height:57px"></i><i id="b4" style="height:46px"></i><i id="b5" style="height:52px"></i><i id="b6" style="height:58px"></i><i id="b7" style="height:50px"></i><i id="b8" style="height:58px"></i><i id="b9" style="height:58px"></i><i id="b10" style="height:60px"></i><i id="b11" style="height:55px"></i><i id="b12" style="height:61px"></i><i id="b13" style="height:38px"></i><i id="b14" style="height:64px"></i><i id="b15" style="height:36px"></i><i id="b16" style="height:60px"></i><i id="b17" style="height:53px"></i><i id="b18" style="height:39px"></i><i id="b19" style="height:69px"></i><i id="b20" style="height:53px"></i><i id="b21" style="height:63px"></i><i id="b22" style="height:53px"></i><i id="b23" style="height:63px"></i><i id="b24" style="height:44px"></i><i id="b25" style="height:56px"></i><i id="b26" style="height:56px"></i><i id="b27" style="height:68px"></i><i id="b28" style="height:51px"></i><i id="b29" style="height:53px"></i><i id="b30" style="height:63px"></i><i id="b31" style="height:56px"></i><i id="b32" style="height:51px"></i><i id="b33" style="height:63px"></i><i id="b34" style="height:54px"></i><i id="b35" style="height:56px"></i><i id="b36" style="height:41px"></i><i id="b37" style="height:59px"></i><i id="b38" style="height:58px"></i><i id="b39" style="height:45px"></i><i id="b40" style="height:64px"></i><i id="b41" style="height:54px"></i><i id="b42" style="height:63px"></i><i id="b43" style="height:61px"></i><i id="b44" style="height:52px"></i><i id="b45" style="height:46px"></i><div class="dot"></div></div>
+            <div class="meta"><span>0:20</span><span style="display:flex;align-items:center;gap:6px">19:42 <svg width="30" height="20" viewBox="0 0 30 20" fill="none" stroke="#53bdeb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 15l1 1L24 4"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div id="cta" class="clip layer" data-start="21.380" data-duration="2.100" data-track-index="3" data-track-kind="graphics">
+        <div class="fadeb"></div>
+        <div class="bib-ig-row"><div class="bib-ig">
+          <div class="bib-ig-ring"><img src="assets/img/perfil_150.jpg" alt="" /></div>
+          <div><div class="bib-ig-handle">@cozinha479xisartesanais</div><div class="bib-ig-sub">peça no link abaixo</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // mensagem de voz: entra, a onda acende conforme a fala e sai no fechamento
+      tl.fromTo("#voice .vb", { y: 60, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.12);
+      // o ponto corre do centro da primeira barra ao centro da última; cada barra acende quando o ponto
+      // chega nela (posições medidas uma vez; layout fixo 1080x1920), então o verde nunca fica atrás do ponto
+      const bars = [...document.querySelectorAll("#voice .wave i")];
+      const cx = b => b.offsetLeft + b.offsetWidth / 2;
+      const x0 = cx(bars[0]), x1 = cx(bars[bars.length - 1]);
+      gsap.set("#voice .dot", { left: x0 });
+      tl.fromTo("#voice .dot", { x: 0 }, { x: x1 - x0, duration: 20.120, ease: "none" }, 0.300);
+      bars.forEach(b => tl.set(b, { background: "#1f7a5c" }, 0.300 + 20.120 * (cx(b) - x0) / (x1 - x0)));
+      tl.to("#voice .vb", { y: 60, opacity: 0, duration: 0.25, ease: "power2.in" }, 20.280);
+
+      // fio de conversa: cada mensagem nova empurra as anteriores para cima
+      // pilha(j, i): quanto a mensagem j sobe quando a i chega = soma das alturas das mensagens j+1..i + espaços
+      const alt = k => document.getElementById("m" + k).offsetHeight + 14;
+      const pilha = (j, i) => { let d = 0; for (let k = j + 1; k <= i; k++) d += alt(k); return d; };
+      tl.fromTo("#m0", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.050);
+      tl.fromTo("#m1", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.730);
+      tl.to("#m0", { y: () => -pilha(0, 1), duration: 0.28, ease: "power3.out" }, 0.730);
+      tl.fromTo("#m2", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 3.900);
+      tl.to("#m0", { y: () => -pilha(0, 2), duration: 0.28, ease: "power3.out" }, 3.900);
+      tl.to("#m1", { y: () => -pilha(1, 2), duration: 0.28, ease: "power3.out" }, 3.900);
+      tl.fromTo("#m3", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 6.540);
+      tl.to("#m0", { y: () => -pilha(0, 3), opacity: 0, duration: 0.28, ease: "power3.out" }, 6.540);
+      tl.to("#m1", { y: () => -pilha(1, 3), duration: 0.28, ease: "power3.out" }, 6.540);
+      tl.to("#m2", { y: () => -pilha(2, 3), duration: 0.28, ease: "power3.out" }, 6.540);
+      tl.fromTo("#m4", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 9.245);
+      tl.to("#m1", { y: () => -pilha(1, 4), opacity: 0, duration: 0.28, ease: "power3.out" }, 9.245);
+      tl.to("#m2", { y: () => -pilha(2, 4), duration: 0.28, ease: "power3.out" }, 9.245);
+      tl.to("#m3", { y: () => -pilha(3, 4), duration: 0.28, ease: "power3.out" }, 9.245);
+      tl.fromTo("#m5", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 14.715);
+      tl.to("#m2", { y: () => -pilha(2, 5), opacity: 0, duration: 0.28, ease: "power3.out" }, 14.715);
+      tl.to("#m3", { y: () => -pilha(3, 5), duration: 0.28, ease: "power3.out" }, 14.715);
+      tl.to("#m4", { y: () => -pilha(4, 5), duration: 0.28, ease: "power3.out" }, 14.715);
+      tl.fromTo("#m6", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 18.130);
+      tl.to("#m3", { y: () => -pilha(3, 6), opacity: 0, duration: 0.28, ease: "power3.out" }, 18.130);
+      tl.to("#m4", { y: () => -pilha(4, 6), duration: 0.28, ease: "power3.out" }, 18.130);
+      tl.to("#m5", { y: () => -pilha(5, 6), duration: 0.28, ease: "power3.out" }, 18.130);
+      tl.fromTo("#d6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 17.380);
+      tl.fromTo("#d6 .dots i", { y: 0 }, { y: -8, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.09 }, 17.480);
+      tl.to("#d6", { opacity: 0, duration: 0.12, ease: "power2.in" }, 18.050);
+      tl.fromTo("#m7", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 18.710);
+      tl.to("#m4", { y: () => -pilha(4, 7), opacity: 0, duration: 0.28, ease: "power3.out" }, 18.710);
+      tl.to("#m5", { y: () => -pilha(5, 7), duration: 0.28, ease: "power3.out" }, 18.710);
+      tl.to("#m6", { y: () => -pilha(6, 7), duration: 0.28, ease: "power3.out" }, 18.710);
+      tl.fromTo("#m8", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 20.930);
+      tl.to("#m5", { y: () => -pilha(5, 8), opacity: 0, duration: 0.28, ease: "power3.out" }, 20.930);
+      tl.to("#m6", { y: () => -pilha(6, 8), duration: 0.28, ease: "power3.out" }, 20.930);
+      tl.to("#m7", { y: () => -pilha(7, 8), duration: 0.28, ease: "power3.out" }, 20.930);
+      tl.fromTo("#d8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 20.180);
+      tl.fromTo("#d8 .dots i", { y: 0 }, { y: -8, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 3, stagger: 0.09 }, 20.280);
+      tl.to("#d8", { opacity: 0, duration: 0.12, ease: "power2.in" }, 20.850);
+      tl.to("#thread .msg:not(.typing)", { opacity: 0, duration: 0.25, ease: "power2.in" }, 24.480);
+
+      // CTA
+      tl.fromTo("#cta .fadeb", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, 21.380);
+      tl.fromTo("#cta .bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 21.530);
+      tl.fromTo("#cta .bib-ig-ring", { rotation: -90 }, { rotation: 0, duration: 0.8, ease: "expo.out" }, 21.530);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

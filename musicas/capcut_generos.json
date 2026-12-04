@@ -1,0 +1,2852 @@
+{
+ "014d37a6755f5a46c030ed066b44c4f7.mp3": {
+  "estilo": "rock",
+  "conf": 0.956,
+  "segundo": "funk",
+  "conf2": 0.044
+ },
+ "0173308e92f8770fb06386152b538f8c.mp3": {
+  "estilo": "pop",
+  "conf": 0.95,
+  "segundo": "forro piseiro",
+  "conf2": 0.043
+ },
+ "01938de3bff693cb189d652bd7b87c5a.mp3": {
+  "estilo": "pop",
+  "conf": 0.792,
+  "segundo": "rock",
+  "conf2": 0.191
+ },
+ "01f1901e9dd5f9c3a8b9fd1e4621f30d.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "029efff600c1b889f37a71ea59b6a7cc.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "0337ad9de642b14952b2d5a77aa97617.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "0339be021516e05f410e3bba2b360a28.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.551,
+  "segundo": "funk",
+  "conf2": 0.393
+ },
+ "036f1981fdac38f4f3b21ba5579c88ee.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "03cad0f7a693c483c0e5e22332aac39b.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "03f718b30fdebe6f6cc6f96ab2d14959.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.93,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.07
+ },
+ "04164eb81b73f15604240a868dee0ed4.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.764,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.09
+ },
+ "060080b473f02b3689f06fdfdeff7b62.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.996,
+  "segundo": "forro piseiro",
+  "conf2": 0.004
+ },
+ "0613d4064b8d66155ddc68c28752a509.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.67,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.159
+ },
+ "0660a7f5432dbbac3540fdf70d4a71ea.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.691,
+  "segundo": "forro piseiro",
+  "conf2": 0.308
+ },
+ "0664b252c24302b9f5d30f90440fd561.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.573,
+  "segundo": "funk",
+  "conf2": 0.347
+ },
+ "070083af955f5d30767b86ce762b78f7.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "074be1b087f6e41179ab349300be9725.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "075469cea0341a20de112f4aed315ab4.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "08767ae7d0cc338f7aa14394b84c5767.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.791,
+  "segundo": "funk",
+  "conf2": 0.208
+ },
+ "088161bd9b0b139a369b1450cb2c9c80.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.917,
+  "segundo": "forro piseiro",
+  "conf2": 0.062
+ },
+ "0918956ea88cd96a489c329d2c0a4a52.mp3": {
+  "estilo": "pop",
+  "conf": 0.95,
+  "segundo": "hip hop e trap",
+  "conf2": 0.05
+ },
+ "09e4cd17af863fbba78cb43641be5d87.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.779,
+  "segundo": "hip hop e trap",
+  "conf2": 0.212
+ },
+ "0a26676879ae1be224e067185b677b12.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "0b3d9f5d6e99321d246c48b359783673.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "0b51557d80495055e11771840d46ee04.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "0ce0551c8acbda38627d999f59149c89.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "jazz e soul",
+  "conf2": 0.0
+ },
+ "0d3622b0d675ba0c7f58a644ed19bfca.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.619,
+  "segundo": "jazz e soul",
+  "conf2": 0.381
+ },
+ "0d7ad1a76c32c0592330d7183b09ce37.mp3": {
+  "estilo": "funk",
+  "conf": 0.427,
+  "segundo": "forro piseiro",
+  "conf2": 0.269
+ },
+ "0d94ddc35fb2761a7e53f205586bcb85.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.945,
+  "segundo": "forro piseiro",
+  "conf2": 0.027
+ },
+ "0e24c5791f51774fa0bd9fedbb97a784.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "0e5a2ae98b0d4524be19153291923080.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.948,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.049
+ },
+ "0ee1e5660ba63b7606b059e738066076.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "0f5529aabfc1abb12f3be42bcef232b3.mp3": {
+  "estilo": "pop",
+  "conf": 0.999,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.001
+ },
+ "0f8e1ee8c0f2736b2569c977c29eac67.mp3": {
+  "estilo": "pop",
+  "conf": 0.977,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.022
+ },
+ "10851681d12d8ef99280323940b88116.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.997,
+  "segundo": "pop",
+  "conf2": 0.002
+ },
+ "1096208fa32c22e486bb1b4037586f0c.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "10f27f8c85a08a9dfc95bf0d43202b56.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.97,
+  "segundo": "pop",
+  "conf2": 0.023
+ },
+ "110361c81755efc9b99a4a297c0bbc4f.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "1132038fb7e211baa8f7ea75a423ff20.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.701,
+  "segundo": "hip hop e trap",
+  "conf2": 0.299
+ },
+ "114b49b72657247daad17d0bb328e58f.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.667,
+  "segundo": "calmo e piano",
+  "conf2": 0.285
+ },
+ "1164d29b371c0ce5e308bc6056394377.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.977,
+  "segundo": "calmo e piano",
+  "conf2": 0.023
+ },
+ "12c60a13e88b23999011b90f48db80f5.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "137256c3f13a54f4d6651c8914770999.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.529,
+  "segundo": "funk",
+  "conf2": 0.358
+ },
+ "137e18e29acade347c0f2657d6a95d7f.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "cinematografico",
+  "conf2": 0.0
+ },
+ "1392eea3e74b0a2e73e748f878f6f57f.mp3": {
+  "estilo": "pop",
+  "conf": 0.989,
+  "segundo": "rock",
+  "conf2": 0.011
+ },
+ "14e0d8f1650eb9bc20c40c17bca19163.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.4,
+  "segundo": "sertanejo",
+  "conf2": 0.19
+ },
+ "15e6fc3ae15c86b07251514fdb029d03.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.984,
+  "segundo": "jazz e soul",
+  "conf2": 0.013
+ },
+ "15fb13ba4e28389291ff377708db6f86.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "1611b78c3c5e55f84a08ba4db9eac9a7.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.976,
+  "segundo": "funk",
+  "conf2": 0.024
+ },
+ "169c8aee44ab34745490c7cfd07e08d3.mp3": {
+  "estilo": "pop",
+  "conf": 0.743,
+  "segundo": "rock",
+  "conf2": 0.172
+ },
+ "16a4e7c66f2ba60270b362a5ce30c838.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.753,
+  "segundo": "pop",
+  "conf2": 0.247
+ },
+ "1721adcd9528461c09986f85339e9cd7.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "17e19912e73f3a70ca37b1e33a52c534.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "jazz e soul",
+  "conf2": 0.0
+ },
+ "17f5a5eebc516a9313ab46c8de459000.mp3": {
+  "estilo": "pop",
+  "conf": 0.943,
+  "segundo": "rock",
+  "conf2": 0.057
+ },
+ "184ac0c7f9018c895f5d521cde9902ec.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "18c1d533139434280a62cce285366524.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.641,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.343
+ },
+ "19128e03c006bd9adff826c009cd5708.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "1941d0ca9c806541a88f9c76e6cce4e5.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "1943b5055a5c794083df82090e792d2d.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.919,
+  "segundo": "jazz e soul",
+  "conf2": 0.049
+ },
+ "1949a131f99e2c783c89bbe9efd55231.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.872,
+  "segundo": "hip hop e trap",
+  "conf2": 0.089
+ },
+ "19b254dfc27384e90926f64477fa5294.mp3": {
+  "estilo": "funk",
+  "conf": 0.633,
+  "segundo": "sertanejo",
+  "conf2": 0.293
+ },
+ "1a11c3ac85c44395e059f0d96a6c0e74.mp3": {
+  "estilo": "funk",
+  "conf": 0.46,
+  "segundo": "forro piseiro",
+  "conf2": 0.356
+ },
+ "1b179266289e96219cab57368ec59d20.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "1b909777d2e7510f169c010b7fd13d68.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "1c224df8ed43b72e8d9c48f4f9a87aa9.mp3": {
+  "estilo": "rock",
+  "conf": 0.981,
+  "segundo": "funk",
+  "conf2": 0.018
+ },
+ "1cbfb14423659f912edac724ecbe1530.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.995,
+  "segundo": "pop",
+  "conf2": 0.005
+ },
+ "1e2e7c684bc382bbc5fb7a729d8fd366.mp3": {
+  "estilo": "pop",
+  "conf": 0.994,
+  "segundo": "eletronica",
+  "conf2": 0.006
+ },
+ "1e62cb0acc1c191c667dd1e6d34ab16f.mp3": {
+  "estilo": "funk",
+  "conf": 0.964,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.025
+ },
+ "1eddaed6e5b1d1a04f4bee059e19bb08.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "1f0816c240ed67ad46bdd8303970534a.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.817,
+  "segundo": "funk",
+  "conf2": 0.182
+ },
+ "1f8f2b462d537bf0bee801d4777766fa.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.961,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.038
+ },
+ "1faa74c318073b63162fa2039e58739e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.566,
+  "segundo": "hip hop e trap",
+  "conf2": 0.434
+ },
+ "200d336ced07189bce653d399fd4111a.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.999,
+  "segundo": "lo-fi",
+  "conf2": 0.001
+ },
+ "20443aa07bc4dea57335730edb5dae09.mp3": {
+  "estilo": "pop",
+  "conf": 0.988,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.008
+ },
+ "20c5fe1ff1bcdb989f3fd083eacd2622.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "216ef98ee1b49ea50c9ddc8b160de80b.mp3": {
+  "estilo": "funk",
+  "conf": 0.686,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.17
+ },
+ "2279386369ecf5d914a451186a01b936.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.999,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.001
+ },
+ "22cd0097c8b0ebb950b291207ea40664.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "22d742b1e62f0d8a0e2d217e0995d8f0.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "230c70b4dfee7489d9ff27bd07a86e5d.mp3": {
+  "estilo": "funk",
+  "conf": 0.674,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.196
+ },
+ "2322eca1272d6192ace4b3425e2dabd6.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.449,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.434
+ },
+ "23b9faf44ae25e5f2c93de62f72ff234.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "23eb91302b50ba010a9ec952bfdb7d5b.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.996,
+  "segundo": "hip hop e trap",
+  "conf2": 0.004
+ },
+ "258e429001654c85b1fa4a193863652a.mp3": {
+  "estilo": "funk",
+  "conf": 0.499,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.266
+ },
+ "26e536541942aa49240d50026062693e.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "28293876dd262a6fd1b22da61bcadb8e.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "2972ac4f28cb43587bae07dce759773f.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "29c7e5fdd14d96bb59fc30b9cadf3132.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "2a0efa7c73037cc65a2bd989e20cc4af.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "2a1031f76673c7bcb46b30323c6ad34a.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.786,
+  "segundo": "jazz e soul",
+  "conf2": 0.152
+ },
+ "2a67c2c0351ec0e37fec33c3e5591e81.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "2dc0a0055751cd5396c89b5320394013.mp3": {
+  "estilo": "pop",
+  "conf": 0.826,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.141
+ },
+ "2f57fe968b888722594caa4b8d60586e.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.99,
+  "segundo": "pop",
+  "conf2": 0.01
+ },
+ "30bfab10a6c0401210357c81a6af4d64.mp3": {
+  "estilo": "pop",
+  "conf": 0.99,
+  "segundo": "lo-fi",
+  "conf2": 0.008
+ },
+ "31125ebcf5ace52ce63dc232c8eb4fa7.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.999,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.001
+ },
+ "312e23ced8eadfb1d57757d170823f5e.mp3": {
+  "estilo": "pop",
+  "conf": 0.619,
+  "segundo": "calmo e piano",
+  "conf2": 0.381
+ },
+ "31e05a01ab04acfe02ea7a88bc717e00.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "32728537c20ff16856bebeea67830df0.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.794,
+  "segundo": "hip hop e trap",
+  "conf2": 0.206
+ },
+ "3376d35aa9f5f9cc325b0c51af9532b2.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "33ae8a95b2846cad8043726faf31e964.mp3": {
+  "estilo": "pop",
+  "conf": 0.995,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.003
+ },
+ "35737686b80b7f03b3bbd0a7e48fc10c.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.529,
+  "segundo": "eletronica",
+  "conf2": 0.468
+ },
+ "36cde2f16762744ba69781657ff710bb.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "36e684cb380308701923a78da9167fe0.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "371de5cc74f4c640125244f83cfb110e.mp3": {
+  "estilo": "pop",
+  "conf": 0.836,
+  "segundo": "eletronica",
+  "conf2": 0.164
+ },
+ "37ed57f4f6e8f02826404e974e00b604.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "381b9ec279d58eb8cfa0e9f3ca6f75ab.mp3": {
+  "estilo": "rock",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "3842a46b1e9d94197daa8a04a7cf6271.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.851,
+  "segundo": "rock",
+  "conf2": 0.136
+ },
+ "384489b7eba44472049fb1415731ede0.mp3": {
+  "estilo": "funk",
+  "conf": 0.989,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.011
+ },
+ "38877b34815cc61b1aad9239b524ffde.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "39570d6567edc3d897c3a881a0e59ca7.mp3": {
+  "estilo": "funk",
+  "conf": 0.774,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.22
+ },
+ "39fcdb3d96644ffbad28500c9a22f548.mp3": {
+  "estilo": "rock",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "3a1339d56abbb0ee2ee144bac0c296ef.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.998,
+  "segundo": "forro piseiro",
+  "conf2": 0.002
+ },
+ "3a3fd5e61c0b15bd2792e5366821206d.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.58,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.219
+ },
+ "3acec5d3a0ccb583f396e2af57e93e4f.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.996,
+  "segundo": "pop",
+  "conf2": 0.003
+ },
+ "3b38447663283315186bc20e383e08b4.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.622,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.365
+ },
+ "3b3d3a28d205bf293559979647fe4a55.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "sertanejo",
+  "conf2": 0.0
+ },
+ "3c3affa755c0628bd0556caae4ccc8c7.mp3": {
+  "estilo": "pop",
+  "conf": 0.867,
+  "segundo": "jazz e soul",
+  "conf2": 0.047
+ },
+ "3c46d8df13e960397bfeadc75d3ffc2d.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "3cfebc5f3b3374f860abe79f5d48bd67.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.98,
+  "segundo": "eletronica",
+  "conf2": 0.013
+ },
+ "3d4902e422826cb601826d20b63ec3c7.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.959,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.024
+ },
+ "3d5b0e92e743b4a4dd4925d0b31f3c52.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "3d7379eb84c2c4dd9e38491016651276.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 1.0,
+  "segundo": "sertanejo",
+  "conf2": 0.0
+ },
+ "3dfde46f63e32e78864026c4c891f63d.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "3e30f4a98a7136ff4b247fb7313601d9.mp3": {
+  "estilo": "pop",
+  "conf": 0.752,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.215
+ },
+ "3e606544a434937f94095b9e586fad21.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.416,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.36
+ },
+ "3f0d0a5bfdc1ea5d8472afec93b6ad57.mp3": {
+  "estilo": "pop",
+  "conf": 0.694,
+  "segundo": "cinematografico",
+  "conf2": 0.234
+ },
+ "3f11454a6a184a35d7c6b00500090a15.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.957,
+  "segundo": "calmo e piano",
+  "conf2": 0.043
+ },
+ "3f589c4451645b8cb4835e17ba3a16af.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.843,
+  "segundo": "forro piseiro",
+  "conf2": 0.155
+ },
+ "3fe4b378925dbe8e47b248e3b15a058e.mp3": {
+  "estilo": "funk",
+  "conf": 0.983,
+  "segundo": "jazz e soul",
+  "conf2": 0.014
+ },
+ "4044f478979ca68586b450e7dd95e7c6.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "40ed732243d785e2858524a2620c3550.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "40fbeeb2751e5190ffbf67c2f5f51717.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.999,
+  "segundo": "hip hop e trap",
+  "conf2": 0.001
+ },
+ "418cc85869e98cda001d5033447549f6.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.993,
+  "segundo": "pop",
+  "conf2": 0.007
+ },
+ "41917cb87ba6036b40a030dbfa7c5d4f.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "41c2f4054772f5adba8eb8a239e6bb67.mp3": {
+  "estilo": "pop",
+  "conf": 0.606,
+  "segundo": "eletronica",
+  "conf2": 0.394
+ },
+ "426db0659f45251f0167363b9cf2f06b.mp3": {
+  "estilo": "acustico",
+  "conf": 0.811,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.189
+ },
+ "42f59ae0057d2c3db59a7abf685a4142.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "4356c7bf2d94125e7479c806c78ad464.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "43a9b063fc15dedfc024faa2e858227f.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.551,
+  "segundo": "funk",
+  "conf2": 0.387
+ },
+ "4480d9a5c177cbf0e194c249d6d587aa.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.979,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.021
+ },
+ "4545819d8c0f6f0d8fbf86b8399dd573.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.628,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.351
+ },
+ "45ce9965ad4260d61f8908aa468a1769.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "hip hop e trap",
+  "conf2": 0.001
+ },
+ "45de68e2e46c1f1d838c73ad1ef0d7d1.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.994,
+  "segundo": "hip hop e trap",
+  "conf2": 0.005
+ },
+ "45f59fe37d6760b4a62febbe711503fc.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.971,
+  "segundo": "jazz e soul",
+  "conf2": 0.018
+ },
+ "487adedf9841139a514e33bd43d45988.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.998,
+  "segundo": "forro piseiro",
+  "conf2": 0.002
+ },
+ "48caee08c4a0b4816c6bbe18921d3d50.mp3": {
+  "estilo": "pop",
+  "conf": 0.954,
+  "segundo": "hip hop e trap",
+  "conf2": 0.028
+ },
+ "4924885f0eb007a7e610b09d1ad13f10.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "4a2901bfccdf7b1dfcbfcf20f871b56f.mp3": {
+  "estilo": "rock",
+  "conf": 0.87,
+  "segundo": "funk",
+  "conf2": 0.129
+ },
+ "4c0588e72487739ae5355fd064f1250b.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.989,
+  "segundo": "funk",
+  "conf2": 0.005
+ },
+ "4c154b4f6631bf5a3a90e7272a994b0a.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.805,
+  "segundo": "lo-fi",
+  "conf2": 0.192
+ },
+ "4c6f3345940644960c36e8b960cae607.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "4cfa5a0ab56e32b777b81a0cbff56c31.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.996,
+  "segundo": "jazz e soul",
+  "conf2": 0.004
+ },
+ "4d386c9ba5ca33e7d08dec4625ec8c83.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "4d9d22e8d7950754fb8b9bdbc38f36d0.mp3": {
+  "estilo": "funk",
+  "conf": 0.91,
+  "segundo": "jazz e soul",
+  "conf2": 0.087
+ },
+ "4e1c4f7a902918122da9d48e03f11421.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "4f65f185910f25527b578b8f7b09261b.mp3": {
+  "estilo": "rock",
+  "conf": 0.944,
+  "segundo": "funk",
+  "conf2": 0.053
+ },
+ "4fdd1e597bbee84e50c338446f38ddca.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.971,
+  "segundo": "eletronica",
+  "conf2": 0.029
+ },
+ "4fea576f16a82637f633938bb4c10baa.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "50cb0351da066f586b187cf1b624563e.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.705,
+  "segundo": "pop",
+  "conf2": 0.185
+ },
+ "50d1b43f0860367e32c601ada11e7b09.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "5175286d2eaa1f94e86c0d4343ad2c0e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "522d50fdc357f71fe727d1ea0a478e49.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.93,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.052
+ },
+ "52ad44ff282bf1f874bbb4974a2d4d4b.mp3": {
+  "estilo": "rock",
+  "conf": 0.705,
+  "segundo": "pop",
+  "conf2": 0.294
+ },
+ "531bb6c8d551c20e08024c8f19b095e1.mp3": {
+  "estilo": "rock",
+  "conf": 0.985,
+  "segundo": "pop",
+  "conf2": 0.014
+ },
+ "5374b41d72b900dba56eec3fe6201c99.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.939,
+  "segundo": "pop",
+  "conf2": 0.036
+ },
+ "53de5b9e8a5421f5870d2da3dd5c2468.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.986,
+  "segundo": "eletronica",
+  "conf2": 0.013
+ },
+ "54e97161f20436556e09488f33846975.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "55229e3c49a573e01e5a68990f723391.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "55d31dc3b96561b8cfa7774e7e299f1f.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.79,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.139
+ },
+ "579a41ce44f66962c10c04639710a643.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "57c9445c9116c5aace98175d7f371c8c.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "57d08fc1d3832a70c64e69a16765264f.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.998,
+  "segundo": "hip hop e trap",
+  "conf2": 0.002
+ },
+ "57f26ed536e032468881ee1c651e6cd3.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.998,
+  "segundo": "eletronica",
+  "conf2": 0.002
+ },
+ "57fcabdcb2880146289f7d39df8a7751.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.978,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.022
+ },
+ "58d892394f5540abbea664f2b0e8206f.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.778,
+  "segundo": "sertanejo",
+  "conf2": 0.222
+ },
+ "5947cbcb60567f7653aeaa8f981ce842.mp3": {
+  "estilo": "funk",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.001
+ },
+ "598103c0d889f7a4bfa2d102ea59178d.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "59ab14e8888a7723a536e716c09a3025.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.994,
+  "segundo": "lo-fi",
+  "conf2": 0.006
+ },
+ "59d7ac8c8f702268bb9f95bd26bd307b.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.919,
+  "segundo": "forro piseiro",
+  "conf2": 0.081
+ },
+ "59f71ae33c66060ff42f28d821a1e357.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.916,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.061
+ },
+ "5a07d80cca9d015ee73aad88fb102b3c.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "5a24a7e2eb1672953b926de5b8429eb6.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "5a389c64d4a2e8bc852f70c4a9d94db0.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.964,
+  "segundo": "forro piseiro",
+  "conf2": 0.018
+ },
+ "5b5e576ecbb76178ddab9dd9d72a8305.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.999,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.001
+ },
+ "5b62f186b0b63abccd2ff8b6dd48eead.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "5b981c012d8c29a0b91ca1dacf9b06dd.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.99,
+  "segundo": "forro piseiro",
+  "conf2": 0.009
+ },
+ "5c59abef3e719c806508668fe6277bbf.mp3": {
+  "estilo": "pop",
+  "conf": 0.999,
+  "segundo": "rock",
+  "conf2": 0.001
+ },
+ "5c7551350f656880c578b4c7d25c5ac8.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.001
+ },
+ "5cd97319b3b4a273828bfc3b659cae76.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.998,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "5f1db31148e89c28b7daa199dc23cf47.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.993,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.007
+ },
+ "5f33f9272629b7f0b7fa84f9f247b2a1.mp3": {
+  "estilo": "funk",
+  "conf": 0.994,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.004
+ },
+ "5f7dde57b63a3f923310155bcc574783.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.996,
+  "segundo": "calmo e piano",
+  "conf2": 0.004
+ },
+ "60d27e96783395820ca4af50facdeb06.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "61a8061d23d6b0b208673a5611618157.mp3": {
+  "estilo": "rock",
+  "conf": 0.992,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.005
+ },
+ "6210ac16133b3b25997cb8c7b61d645a.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "6250d9f3d8c7166ee98c7f5f865af71a.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "62bff31e1cb382e2a59ddd60b8795a14.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.001
+ },
+ "633511e48534aa18226effee9356876a.mp3": {
+  "estilo": "pop",
+  "conf": 0.674,
+  "segundo": "hip hop e trap",
+  "conf2": 0.325
+ },
+ "636f459c089750d3322f25b86f0a975f.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.988,
+  "segundo": "acustico",
+  "conf2": 0.012
+ },
+ "63c65f4ab024c3c77f338c270bce478e.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "6410247b8ce35831945c41cbc6c1980f.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "641cbe6e8863a1c6162589d7ea378d9f.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.985,
+  "segundo": "forro piseiro",
+  "conf2": 0.01
+ },
+ "6453c89adbb7ce8b307af4a76562241d.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.926,
+  "segundo": "forro piseiro",
+  "conf2": 0.045
+ },
+ "6628bdf4d097176b960f037b0c24315b.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "6632c2e05fdcfaaee29b196daeef0ea8.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.92,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.045
+ },
+ "663397d6cd04f15d087ab424e893e82a.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.428,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.424
+ },
+ "66cb7b9242c507b7aabd6a052dc99bc5.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "67f60a427286f01e9772ff6c68c8a142.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "67ff1de83223564b6c493866d4c9783e.mp3": {
+  "estilo": "pop",
+  "conf": 0.993,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.007
+ },
+ "689c2888e2902dbecd8906c1a9ee0d34.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "690d830838ba13c6f06653f77e5af08a.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.999,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.001
+ },
+ "6a2b3a48228566412f76e103fcc4cbbc.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.952,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.04
+ },
+ "6a781bb6bf904a575d5a8f61eab46624.mp3": {
+  "estilo": "pop",
+  "conf": 0.999,
+  "segundo": "rock",
+  "conf2": 0.001
+ },
+ "6ae8b90fd330ea6a0d99604d2a48e931.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "6b75d57c243897d927f735c7bf2e91c0.mp3": {
+  "estilo": "funk",
+  "conf": 0.882,
+  "segundo": "jazz e soul",
+  "conf2": 0.079
+ },
+ "6bfc7dd12980fa237a39582c57b98518.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "6cd21d64c620f387a4abf4e364e4c720.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "6d67941fbf7cbc245efef0294f3ec8c5.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "6d896aad1aaf98f18be9118fe1e3c0c2.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "6df16178273a8cf89c3b02739eccfdc2.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.746,
+  "segundo": "forro piseiro",
+  "conf2": 0.133
+ },
+ "6e277105cd88d83df6febb76977888fa.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.973,
+  "segundo": "funk",
+  "conf2": 0.026
+ },
+ "71230280d8e28ec246181128d3790541.mp3": {
+  "estilo": "pop",
+  "conf": 0.834,
+  "segundo": "jazz e soul",
+  "conf2": 0.16
+ },
+ "71d3225827fe139934769597cc83a304.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "724e3957381777e85dbd0cb222143e38.mp3": {
+  "estilo": "funk",
+  "conf": 0.753,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.246
+ },
+ "72bbd13d170fc56a70f49858a94ea5ca.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.826,
+  "segundo": "pop",
+  "conf2": 0.174
+ },
+ "72cc4f31b1aa294bd70ae069e6ee5df0.mp3": {
+  "estilo": "pop",
+  "conf": 0.7,
+  "segundo": "forro piseiro",
+  "conf2": 0.293
+ },
+ "72f35e2178114e42b44b11e7fa1c4f15.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "73b2269030e69a3ee9a82aa34029791f.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "hip hop e trap",
+  "conf2": 0.001
+ },
+ "73d10da2ce6f63c5cd7507d6088faa96.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.917,
+  "segundo": "hip hop e trap",
+  "conf2": 0.082
+ },
+ "747b5ec94f60549638aa29432d51c350.mp3": {
+  "estilo": "pop",
+  "conf": 0.972,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.026
+ },
+ "756fd088cb501e2384cc7d165591461a.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.823,
+  "segundo": "pop",
+  "conf2": 0.177
+ },
+ "767b7d35af1f405719c26d48a5631666.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "773c5951a540effd9208b24664ae45e6.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.84,
+  "segundo": "funk",
+  "conf2": 0.157
+ },
+ "778ee60f99f089b029d7603e6c062caf.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.732,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.153
+ },
+ "77c15dd4d551c5cc32d72ac32c21b2c4.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.993,
+  "segundo": "rock",
+  "conf2": 0.004
+ },
+ "783baa56db3d5077b82ca522cf5861e8.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.997,
+  "segundo": "pop",
+  "conf2": 0.003
+ },
+ "78d48242396be0ee4c8cc65d0f480d47.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "796f91c63b5e5ca58e5d642aefedd41e.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "7a1b1f44c7a45070340c55937e016338.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.804,
+  "segundo": "hip hop e trap",
+  "conf2": 0.196
+ },
+ "7a8528920127a9e55872e67fed070ee5.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.727,
+  "segundo": "funk",
+  "conf2": 0.273
+ },
+ "7b8a8dcaf868feb818895ee0729b2784.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.969,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.025
+ },
+ "7d1e059d16982c78b31ee913c59a82c2.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "7d85b4f20695138c6e1d424ff801f49a.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.983,
+  "segundo": "calmo e piano",
+  "conf2": 0.017
+ },
+ "7dc42ffb2fe8f5dfa168694b25aecb5e.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.96,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.038
+ },
+ "7e989e784da6c6fa69339a6e7b175154.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "7ed4b36c49dfc2363662b49fcbc90fda.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.984,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.013
+ },
+ "7ee151892a20e85a5f72e91f06a46e3b.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "7effe7d702d96e0568d447bfcb9e1fbe.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.707,
+  "segundo": "hip hop e trap",
+  "conf2": 0.18
+ },
+ "80f5e5ca6b5078238ce1050e3a0a262f.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.998,
+  "segundo": "funk",
+  "conf2": 0.002
+ },
+ "815952e9d2b850375987d9a5a933a0d5.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.874,
+  "segundo": "hip hop e trap",
+  "conf2": 0.123
+ },
+ "815ee782c460cd3f1fb9f8f69eda00a6.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.974,
+  "segundo": "funk",
+  "conf2": 0.021
+ },
+ "816231fc9ae2aa35405e0620c1799764.mp3": {
+  "estilo": "pop",
+  "conf": 0.819,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.138
+ },
+ "81a18e6cddacce707953e7539c3ed275.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "82ca75bb1fcd3237b0224c98829d2579.mp3": {
+  "estilo": "pop",
+  "conf": 0.984,
+  "segundo": "cinematografico",
+  "conf2": 0.016
+ },
+ "83126c7e167ccc676e202b49ea132233.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.904,
+  "segundo": "forro piseiro",
+  "conf2": 0.096
+ },
+ "84520cd3cc04c7407515c36d09025b79.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.581,
+  "segundo": "funk",
+  "conf2": 0.418
+ },
+ "853f1c9314fd9c41560f2ac41ca55cef.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "8581852bef00a1fe48a48d64cb9efe42.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "86732929046889a8278aa066b108aab1.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.998,
+  "segundo": "pop",
+  "conf2": 0.002
+ },
+ "8708932c716e79cfc90c90f30d69ec14.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.901,
+  "segundo": "pop",
+  "conf2": 0.098
+ },
+ "870c6f988e0e48f8933b08c588276a9f.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.949,
+  "segundo": "sertanejo",
+  "conf2": 0.049
+ },
+ "875249ae93d6f783114a33ffd0cd081b.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.802,
+  "segundo": "funk",
+  "conf2": 0.188
+ },
+ "87b48ea589609bd2eb95ec40b5acbf01.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "890a837871d5aaa6d53bfb4de87a9399.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "895edc1363a651ff33f462eaf1811584.mp3": {
+  "estilo": "funk",
+  "conf": 0.831,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.147
+ },
+ "897fb1a1071a04a8e1870a1750f6abb8.mp3": {
+  "estilo": "pop",
+  "conf": 0.984,
+  "segundo": "eletronica",
+  "conf2": 0.015
+ },
+ "89b2e9990e8c2ee5c3d12fe148eb671e.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "cinematografico",
+  "conf2": 0.0
+ },
+ "8a623909aab2107d95c573fc6a265bd5.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.998,
+  "segundo": "calmo e piano",
+  "conf2": 0.002
+ },
+ "8a67b4ba0a34bffe46d4c81c2553f4f2.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "8c40d6460346080920ca0bdea7817972.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.949,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.049
+ },
+ "8c4f795961903632073163373fb57902.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.993,
+  "segundo": "hip hop e trap",
+  "conf2": 0.004
+ },
+ "8cc61123a736bc1b505ed40350e53c0e.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.88,
+  "segundo": "pop",
+  "conf2": 0.118
+ },
+ "8fd91140744c1a5395349efc941d20ac.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "900c05ed5b3016b5e69cca3b763868a5.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.769,
+  "segundo": "funk",
+  "conf2": 0.094
+ },
+ "90de5c26055163dbcee4789cfe92d2dc.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.997,
+  "segundo": "forro piseiro",
+  "conf2": 0.002
+ },
+ "9134eaf1b49c7c725da57928b716f78a.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.741,
+  "segundo": "funk",
+  "conf2": 0.202
+ },
+ "917383ce1e4d6e95e745eb560559e0a2.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.995,
+  "segundo": "forro piseiro",
+  "conf2": 0.005
+ },
+ "921d1836118a2636cb3c369d9563320b.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "92aa4a4e8ab72872a81a730c8f506175.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.549,
+  "segundo": "funk",
+  "conf2": 0.416
+ },
+ "92bbdbb9c1ba459f9bd1c0f7765c271e.mp3": {
+  "estilo": "pop",
+  "conf": 0.702,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.295
+ },
+ "935f923edaffa4edca5e9fe8023796ea.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.871,
+  "segundo": "jazz e soul",
+  "conf2": 0.12
+ },
+ "940806f2b2ca22c04ddb66495be49ee4.mp3": {
+  "estilo": "rock",
+  "conf": 0.994,
+  "segundo": "forro piseiro",
+  "conf2": 0.004
+ },
+ "94137afc489ea829352e5dcf4a1f9990.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "9445ee615d8aec9a2751c60ca2390bc9.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "948a261e444ba0f7be43065309acd7cb.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.599,
+  "segundo": "pop",
+  "conf2": 0.401
+ },
+ "94b4e7815f388cb4f1080aa66665f450.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "952029a0925ce93fb34accba75ebbfb3.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.999,
+  "segundo": "pop",
+  "conf2": 0.001
+ },
+ "953a60599ba61af3415e9b4ad8475986.mp3": {
+  "estilo": "pop",
+  "conf": 0.936,
+  "segundo": "rock",
+  "conf2": 0.063
+ },
+ "96e5339cbde3df08c6a31b7659b36eb7.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.996,
+  "segundo": "cinematografico",
+  "conf2": 0.004
+ },
+ "978c921ee3787b8d4e3e13249e8493d2.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "9855cda8082ba299a0cb18a79ca09399.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.583,
+  "segundo": "lo-fi",
+  "conf2": 0.255
+ },
+ "989dd4cff3ff0ffe15493cc571ed7a8c.mp3": {
+  "estilo": "pop",
+  "conf": 0.935,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.044
+ },
+ "98ac7067c31b48caceb4379528629d1b.mp3": {
+  "estilo": "funk",
+  "conf": 0.708,
+  "segundo": "pop",
+  "conf2": 0.12
+ },
+ "9a3649808f410eb5c1e4ecb01bdb5606.mp3": {
+  "estilo": "pop",
+  "conf": 0.976,
+  "segundo": "acustico",
+  "conf2": 0.024
+ },
+ "9ab7a8a5e669c676e443f5af845fd205.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "9ae165339415cc384acad9e04146bbe3.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "9afe58d2c08e94db6a9ebb1d49a3cb94.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "9b21ef61730e9db7db7329085be4c700.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.992,
+  "segundo": "jazz e soul",
+  "conf2": 0.005
+ },
+ "9b4e9f7e643f728fad73fbe6ec573f06.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "9b5f613dc48ba52deaa0a70c5c96ef52.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "9bf87c8c1323c1700ca35441fcb9e647.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "9c395c5cc85a9699b4e00c97be753f1b.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "9c5add33acbd0ea176cfc310c96c8bff.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "9c765effbcb9edf9046ec076167f29d5.mp3": {
+  "estilo": "rock",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.001
+ },
+ "9c90b8ecea5ca54a8637bda9b92b03a6.mp3": {
+  "estilo": "funk",
+  "conf": 0.615,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.333
+ },
+ "9c9935b318de04a20760ce1e7ea31849.mp3": {
+  "estilo": "pop",
+  "conf": 0.934,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.066
+ },
+ "9d774e3287632fceac845a17c4a856c9.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.001
+ },
+ "9e6dcd6d4cd290466d5c2bc59759051e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "9f6cde76690a77df1e0d3a505d1488be.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.951,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.049
+ },
+ "a00fd93580809654726d89e0e76858e7.mp3": {
+  "estilo": "pop",
+  "conf": 0.698,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.299
+ },
+ "a00fef7877c7cd6671a3d65537214865.mp3": {
+  "estilo": "rock",
+  "conf": 0.985,
+  "segundo": "pop",
+  "conf2": 0.015
+ },
+ "a08aa7a18728365a8fd1744e8e80b486.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.943,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.024
+ },
+ "a0f582be7a6f842208f729328abae3a6.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.999,
+  "segundo": "lo-fi",
+  "conf2": 0.001
+ },
+ "a1aa044d3b78c29a6241e07e1edf6992.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "a25c6518cecad437c68e1d8c80cee6ad.mp3": {
+  "estilo": "funk",
+  "conf": 0.68,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.32
+ },
+ "a465409f0453b4ee5e565afc2c32f190.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "a4cf752a9d611ff8651921c03dbd4e7e.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "a58cd28d01b2a5724211a5af04227197.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.807,
+  "segundo": "pop",
+  "conf2": 0.192
+ },
+ "a5b758c533309dc4493dbf7f81ff7d7a.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.926,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.056
+ },
+ "a67c49edb1a730397fdaff76225ecd4a.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "a6a07739b02cfd4a8f0a260fcec0fede.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "a828ab2d3959bc14bc3ce84a9d3c9037.mp3": {
+  "estilo": "rock",
+  "conf": 0.999,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "a8a8de111db4bd1ead67bf0998931c95.mp3": {
+  "estilo": "funk",
+  "conf": 0.395,
+  "segundo": "lo-fi",
+  "conf2": 0.306
+ },
+ "a8eebe332715f0733ee44d71ff6a9bf4.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.508,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.478
+ },
+ "aa154a53246166334babe547dc5488e0.mp3": {
+  "estilo": "pop",
+  "conf": 0.99,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.008
+ },
+ "aa699783b59df79ae2705e6f81534e3b.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "aa7fd7bdac4bc0fc7c44c348dd98644e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.977,
+  "segundo": "funk",
+  "conf2": 0.021
+ },
+ "ab764838fe6dbf488edc01024aa6e72d.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "abdbc930ace1ae6754743ec8d4ad596f.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "ac28c079eb36918cf5cdc6384d76daec.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "ac557d89e7e3da029345bfa280bc1633.mp3": {
+  "estilo": "pop",
+  "conf": 0.997,
+  "segundo": "eletronica",
+  "conf2": 0.002
+ },
+ "acb0d5e8224acc9233010d6b74c86cb3.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "accd9d3e765a7a431c2f64c0a1b7f94e.mp3": {
+  "estilo": "pop",
+  "conf": 0.915,
+  "segundo": "eletronica",
+  "conf2": 0.085
+ },
+ "ad9ff8361a4f19d7a2ea00b24f9a92ea.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "b01124d7e9ac935c4a1f36927a672d7f.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "b09d6859a5195fc8c41c224f5b600f70.mp3": {
+  "estilo": "pop",
+  "conf": 0.99,
+  "segundo": "eletronica",
+  "conf2": 0.005
+ },
+ "b1a4dd39fc69d4600f0b58a03ffc8d86.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.994,
+  "segundo": "pop",
+  "conf2": 0.006
+ },
+ "b219307634266a8738812da43f976771.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "b2f172dd36ca0713572c6f31bf00654a.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.854,
+  "segundo": "pop",
+  "conf2": 0.145
+ },
+ "b41398cfdf7bf9291146ff8d7f1187a5.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.844,
+  "segundo": "lo-fi",
+  "conf2": 0.156
+ },
+ "b4bc833ddb93205194b651ca2dfccede.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.893,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.107
+ },
+ "b4d10ff57d325ac81fdcf28c1c3873a0.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "b545092b0b2738fbd38f0deb1131b166.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.899,
+  "segundo": "hip hop e trap",
+  "conf2": 0.093
+ },
+ "b6cbd2df18cb59c50a74edeca9a1f146.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.998,
+  "segundo": "lo-fi",
+  "conf2": 0.002
+ },
+ "b6fc7b365dc13d2c860596c9a56ca25c.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "b7680216dbb90fb91418118b22560c18.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.996,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.004
+ },
+ "b8f888c8a42c7998c5767dc916e5ad4a.mp3": {
+  "estilo": "pop",
+  "conf": 0.99,
+  "segundo": "jazz e soul",
+  "conf2": 0.006
+ },
+ "b9592f20e4fc8a9b541bc781ce88e1fb.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "cinematografico",
+  "conf2": 0.0
+ },
+ "b97b01c5ee883be40cfffe40cc858b8c.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "b9d9e18059cb807a1f05bbb30544e524.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "ba5c3a6e6ac6080b4b09b280eb988721.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "bb9564434407aad987e8e311b4aa42f7.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.895,
+  "segundo": "sertanejo",
+  "conf2": 0.105
+ },
+ "bbfbf362248302ee7cba850a0e6a9f0c.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.996,
+  "segundo": "pop",
+  "conf2": 0.003
+ },
+ "bc4c10d64809a25b752d2397d8d56fdd.mp3": {
+  "estilo": "pop",
+  "conf": 0.993,
+  "segundo": "acustico",
+  "conf2": 0.004
+ },
+ "bc706c6db8d1a5e89a145d591be6c0e3.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.712,
+  "segundo": "rock",
+  "conf2": 0.168
+ },
+ "bca0e664e2f7b11b8c64e108c4830658.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "bd6e7a5824e35288452aeba26c6ad0fd.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.987,
+  "segundo": "hip hop e trap",
+  "conf2": 0.013
+ },
+ "be5ed0a9d594862280af76fdd9861b16.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.964,
+  "segundo": "forro piseiro",
+  "conf2": 0.023
+ },
+ "bf6b03d547acffeac5d22077cd61e5c0.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.852,
+  "segundo": "funk",
+  "conf2": 0.147
+ },
+ "bf8cf9080e0f77ce3c7d83c2c90155f3.mp3": {
+  "estilo": "pop",
+  "conf": 0.956,
+  "segundo": "funk",
+  "conf2": 0.029
+ },
+ "c0eabf52ed354890d5657eeb23caa70a.mp3": {
+  "estilo": "pop",
+  "conf": 0.851,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.136
+ },
+ "c1180abac18ceb254bde784d73c6b505.mp3": {
+  "estilo": "pop",
+  "conf": 0.999,
+  "segundo": "rock",
+  "conf2": 0.001
+ },
+ "c2c3ce7119528779c59f10e2b3098142.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "c2f62839e2da1c7cadf110a98b8ed59d.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "c30239321f47148e0a7032c38a78fa05.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.964,
+  "segundo": "funk",
+  "conf2": 0.036
+ },
+ "c39f1468aa5736358e09a91b31e177f4.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "lo-fi",
+  "conf2": 0.0
+ },
+ "c3a4e2043d9baab2108112f979cc1a14.mp3": {
+  "estilo": "funk",
+  "conf": 0.987,
+  "segundo": "jazz e soul",
+  "conf2": 0.012
+ },
+ "c3dbd3f7b3ce137bb79895239321930b.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.947,
+  "segundo": "acustico",
+  "conf2": 0.051
+ },
+ "c542669956719e70d61d4621952d5c9b.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.66,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.191
+ },
+ "c6ef771e0d965657b80d3f622029d26c.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.996,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.003
+ },
+ "c765e94af84bdbf1f1ca75185f30905a.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.522,
+  "segundo": "pop",
+  "conf2": 0.373
+ },
+ "c768cf09c2ddcfb2e23484922dd44e9e.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "c82f3dd45fcbce0f1c7b34dd25d171e1.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.996,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.004
+ },
+ "c83e91e2b0bb67107d6a2a0b1eb65d22.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.994,
+  "segundo": "funk",
+  "conf2": 0.003
+ },
+ "c964c3f5f42a2eed9496a93f36d22fb0.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "c9cba90671779f4a5ade56b8ed7f1e6b.mp3": {
+  "estilo": "pop",
+  "conf": 0.99,
+  "segundo": "funk",
+  "conf2": 0.007
+ },
+ "ca33fc1f007ed9d6cb341a2df2ab94a5.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.995,
+  "segundo": "lo-fi",
+  "conf2": 0.005
+ },
+ "ca3f3380a53734e99b5bfe2724a78b09.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "cce902d372be0a24448ee400becbb1d0.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.879,
+  "segundo": "lo-fi",
+  "conf2": 0.121
+ },
+ "ccf8eb4bb83a87a331cdc3fc944671ca.mp3": {
+  "estilo": "pop",
+  "conf": 0.997,
+  "segundo": "funk",
+  "conf2": 0.002
+ },
+ "cd4319891f4aa19caa2c57a49fdc5d24.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "cd511d90a682332ccd414d928fefa700.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "cd8df719b854a38973a3483f1a7cb518.mp3": {
+  "estilo": "pop",
+  "conf": 0.998,
+  "segundo": "eletronica",
+  "conf2": 0.002
+ },
+ "cdf034a995599fb27457e5a73ea9cadc.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.99,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.009
+ },
+ "ce544be69257ab9618aec4330bde7f03.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.998,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.001
+ },
+ "ce8a0e33a1de39b9014738ed03791356.mp3": {
+  "estilo": "funk",
+  "conf": 0.571,
+  "segundo": "jazz e soul",
+  "conf2": 0.298
+ },
+ "ce9a173e2c8b6b08e6da75b4bf62fd99.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.819,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.146
+ },
+ "cfb686a4652db1b48fefdc2470d68956.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "d006f3f6b1f3c0741f706ef9c1fa8602.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "d3b1ab729ffadbf2588e31a451bd52f5.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.972,
+  "segundo": "forro piseiro",
+  "conf2": 0.028
+ },
+ "d41b7ef88ae1dd44db9083dccc2198af.mp3": {
+  "estilo": "funk",
+  "conf": 0.909,
+  "segundo": "sertanejo",
+  "conf2": 0.065
+ },
+ "d44dcf978d0b813392129e3b0cd9886f.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "d481004cbce14d9826fbb78f5e2f73a8.mp3": {
+  "estilo": "pop",
+  "conf": 0.995,
+  "segundo": "rock",
+  "conf2": 0.005
+ },
+ "d4c18b1257f61c3361126786aeb92810.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.987,
+  "segundo": "hip hop e trap",
+  "conf2": 0.011
+ },
+ "d4ec068641df4a4a3012de088c1e8e26.mp3": {
+  "estilo": "pop",
+  "conf": 0.996,
+  "segundo": "eletronica",
+  "conf2": 0.003
+ },
+ "d53ad293248f1ec5544353a0baea3e85.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.996,
+  "segundo": "pop",
+  "conf2": 0.004
+ },
+ "d63fbf4f47aadeb3c275b7985d671298.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.532,
+  "segundo": "pop",
+  "conf2": 0.436
+ },
+ "d650cc07f1bafef5a0858e9c212eab88.mp3": {
+  "estilo": "rock",
+  "conf": 0.851,
+  "segundo": "pop",
+  "conf2": 0.119
+ },
+ "d6e4124f90a56e148182d7ed141ecaaa.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "eletronica",
+  "conf2": 0.0
+ },
+ "d8804bf0ce04b087feb2ff2337fdcfd8.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.962,
+  "segundo": "calmo e piano",
+  "conf2": 0.038
+ },
+ "d9c72eddc91fa7dc1ca3285e84e70b5d.mp3": {
+  "estilo": "rock",
+  "conf": 0.962,
+  "segundo": "pop",
+  "conf2": 0.037
+ },
+ "dc0023bb98f51f99ad3e344e32c54266.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "dc89911aaea923766b43407458c43d5e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 1.0,
+  "segundo": "funk",
+  "conf2": 0.0
+ },
+ "dcaa3391e6eb109a453406c229c040b1.mp3": {
+  "estilo": "pop",
+  "conf": 0.999,
+  "segundo": "funk",
+  "conf2": 0.001
+ },
+ "dcc56335cf02051d48ff4986f86f0ceb.mp3": {
+  "estilo": "pop",
+  "conf": 0.607,
+  "segundo": "rock",
+  "conf2": 0.393
+ },
+ "dcf298f5c6cde062ad6abaf923038409.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.859,
+  "segundo": "calmo e piano",
+  "conf2": 0.141
+ },
+ "dd5f6f1b614ba4970b9cb9e6cca817ba.mp3": {
+  "estilo": "cinematografico",
+  "conf": 0.994,
+  "segundo": "pop",
+  "conf2": 0.006
+ },
+ "ddc9b2d16dbc4e5dda5b2dfdd0862112.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "hip hop e trap",
+  "conf2": 0.001
+ },
+ "ddd417cb4f19676dd0e3c19db631f200.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.562,
+  "segundo": "funk",
+  "conf2": 0.438
+ },
+ "defcc4896529148d00bb484d4bcd7c75.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "df789508e5024a9b450067dff7ae8f52.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.977,
+  "segundo": "forro piseiro",
+  "conf2": 0.022
+ },
+ "df876a1f954ace78d66bc518acb21221.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.999,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.001
+ },
+ "dfb6b8bd4a93b434ae2abae8e028c05e.mp3": {
+  "estilo": "funk",
+  "conf": 0.99,
+  "segundo": "jazz e soul",
+  "conf2": 0.005
+ },
+ "e1399cb1c5411ff6fcfffed33ede5c1a.mp3": {
+  "estilo": "pop",
+  "conf": 0.993,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.004
+ },
+ "e15b217665c40f9537fc89d4f2bc55b7.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.989,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.01
+ },
+ "e1ca07284b3d72f742cbc9f1d47cc67e.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.989,
+  "segundo": "eletronica",
+  "conf2": 0.01
+ },
+ "e310c2ed8a19865e6e306cda0b45f73c.mp3": {
+  "estilo": "pop",
+  "conf": 0.886,
+  "segundo": "eletronica",
+  "conf2": 0.114
+ },
+ "e34939c2587023dd2ae1f98dfc374860.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "e35250e18d128691b720188f7f5924bb.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.996,
+  "segundo": "hip hop e trap",
+  "conf2": 0.004
+ },
+ "e36b446151dfb27451ab8ac6f904463b.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 1.0,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.0
+ },
+ "e3a4b952c7c908e2ea8d6cf5fd3efb9f.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.995,
+  "segundo": "forro piseiro",
+  "conf2": 0.005
+ },
+ "e4036b9a3c904183e8e63febe685e25d.mp3": {
+  "estilo": "funk",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "e476573d877a59f40f0ccb134be68167.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "hip hop e trap",
+  "conf2": 0.0
+ },
+ "e4890a05ddc760f7b9cbbd73955bebff.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.998,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.002
+ },
+ "e4e5dc65047a5b291fbce156d29ffba2.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "e5030a929908fafa0ee5dabf09ce14bc.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.826,
+  "segundo": "pop",
+  "conf2": 0.105
+ },
+ "e5ddcc323b63e9b349858e7ccd540b0e.mp3": {
+  "estilo": "jazz e soul",
+  "conf": 0.76,
+  "segundo": "funk",
+  "conf2": 0.24
+ },
+ "e7569b6afa426ce101f7045c9791a40a.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.607,
+  "segundo": "calmo e piano",
+  "conf2": 0.378
+ },
+ "e7d9e28fd1101dc472f6e6f001383caa.mp3": {
+  "estilo": "pop",
+  "conf": 0.972,
+  "segundo": "forro piseiro",
+  "conf2": 0.013
+ },
+ "e7fbc2ee1adde38d81c9575ed0aa14b9.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.717,
+  "segundo": "pop",
+  "conf2": 0.214
+ },
+ "e9944467aa0ed25cb79b71d1550deb0c.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "e999ea06950fe2dbaa192a92df10d035.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.996,
+  "segundo": "pop",
+  "conf2": 0.004
+ },
+ "ec7ab4579266f3947f89f7dfeaee792a.mp3": {
+  "estilo": "sertanejo",
+  "conf": 0.644,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.288
+ },
+ "ed2c6706742c1e87608ea88f922b3fe7.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.912,
+  "segundo": "pop",
+  "conf2": 0.088
+ },
+ "ed9fccad6793a12fe98a090021739d1b.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.987,
+  "segundo": "forro piseiro",
+  "conf2": 0.01
+ },
+ "eeefab457e017f584e027bd952ea9462.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.922,
+  "segundo": "eletronica",
+  "conf2": 0.071
+ },
+ "ef478d71c717dd91480f4bb59781be35.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.744,
+  "segundo": "eletronica",
+  "conf2": 0.206
+ },
+ "f003054e97cb31876616ba9d52a12de4.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "f050954cf9baa0925e90898a99522e76.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.981,
+  "segundo": "hip hop e trap",
+  "conf2": 0.018
+ },
+ "f05b724aa5a5b7350b544b0fbda77af9.mp3": {
+  "estilo": "funk",
+  "conf": 0.864,
+  "segundo": "forro piseiro",
+  "conf2": 0.115
+ },
+ "f1bd3aabebc5555160752b3419b02bda.mp3": {
+  "estilo": "eletronica",
+  "conf": 0.717,
+  "segundo": "pop",
+  "conf2": 0.282
+ },
+ "f1f8c10267284a4f46a2c4abb07eb329.mp3": {
+  "estilo": "acustico",
+  "conf": 0.957,
+  "segundo": "rock",
+  "conf2": 0.04
+ },
+ "f25d54c18a16941b916c3a54ad47690f.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.995,
+  "segundo": "eletronica",
+  "conf2": 0.005
+ },
+ "f28614fdb9c688e4061cc46607bdbe88.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.646,
+  "segundo": "acustico",
+  "conf2": 0.351
+ },
+ "f38f0538326b1c4b6db2f43980e2ad3a.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.999,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.001
+ },
+ "f400b0f0e66d05c151591a9d462802a1.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.992,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.006
+ },
+ "f43d3961884f602e66cf983a3d397750.mp3": {
+  "estilo": "eletronica",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "f452d77a80b0b11d27bf6f9ad50ef107.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "f490273ab19ef2cdb3d8d56e6963ed22.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.97,
+  "segundo": "forro piseiro",
+  "conf2": 0.026
+ },
+ "f49808dc2f46f19cb88e0e3b33faa035.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.976,
+  "segundo": "pop",
+  "conf2": 0.023
+ },
+ "f522a7e97550ec07493fc3f336e3cdff.mp3": {
+  "estilo": "lo-fi",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "f7055a68b87e87415dab4941515e04b4.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "f7aca8e2f975673949f6e225695d6c21.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "pop",
+  "conf2": 0.0
+ },
+ "f7b45b4e52776221480fcab0c3b17232.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.0
+ },
+ "f7ce9fcb2840dc8ad97e8eb3fab2f800.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.994,
+  "segundo": "sertanejo",
+  "conf2": 0.006
+ },
+ "f831d63b11f9f3dbc09ae8c8565d90c6.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "jazz e soul",
+  "conf2": 0.0
+ },
+ "f8f8e25ed0d8e64a9a236e5c9a8f5142.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.991,
+  "segundo": "forro piseiro",
+  "conf2": 0.008
+ },
+ "f913ecce7473c1feea50699178cb5dc2.mp3": {
+  "estilo": "rock",
+  "conf": 1.0,
+  "segundo": "forro piseiro",
+  "conf2": 0.0
+ },
+ "f9fda05d85e25d19090951c15617276f.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.933,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.067
+ },
+ "fa06d119bc5b6855722a9a8594de899c.mp3": {
+  "estilo": "rock",
+  "conf": 0.847,
+  "segundo": "funk",
+  "conf2": 0.146
+ },
+ "fa0c93184702987bd3f36daacba8ce71.mp3": {
+  "estilo": "pop",
+  "conf": 0.948,
+  "segundo": "rock",
+  "conf2": 0.052
+ },
+ "fa8c64a87693d1d3913f0a9ae343b4c3.mp3": {
+  "estilo": "forro piseiro",
+  "conf": 0.857,
+  "segundo": "sertanejo",
+  "conf2": 0.103
+ },
+ "faa38b94bd58b54991cab2107c3c5ac8.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.988,
+  "segundo": "funk",
+  "conf2": 0.01
+ },
+ "fabd46fd4adf6b63c350a309b72912a9.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.795,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.205
+ },
+ "fad8f5c9e7a5e84d3fc64db4ba4e1607.mp3": {
+  "estilo": "pop",
+  "conf": 0.573,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.405
+ },
+ "fb4ef64ae317312a2b6218c2b702d08f.mp3": {
+  "estilo": "latino e reggaeton",
+  "conf": 0.789,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.197
+ },
+ "fc39907ccc8883e9b38e65169e0886d7.mp3": {
+  "estilo": "calmo e piano",
+  "conf": 0.787,
+  "segundo": "alegre (ukulele e assobio)",
+  "conf2": 0.21
+ },
+ "fd3615fc3b397110ec209c7c73850649.mp3": {
+  "estilo": "pop",
+  "conf": 0.524,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.474
+ },
+ "fd800fffb841a9f9c252c35601eb55d9.mp3": {
+  "estilo": "lo-fi",
+  "conf": 0.96,
+  "segundo": "hip hop e trap",
+  "conf2": 0.04
+ },
+ "fe0aa0c018123ca7272ad1719239f30f.mp3": {
+  "estilo": "alegre (ukulele e assobio)",
+  "conf": 0.641,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.214
+ },
+ "fe753d095ab45f122fcc23b20cafa515.mp3": {
+  "estilo": "cinematografico",
+  "conf": 1.0,
+  "segundo": "calmo e piano",
+  "conf2": 0.0
+ },
+ "fed9f4569f1e98dd37da71d81017a85c.mp3": {
+  "estilo": "pop",
+  "conf": 1.0,
+  "segundo": "rock",
+  "conf2": 0.0
+ },
+ "ffc498d6ef48ce8eb1325268c836d85c.mp3": {
+  "estilo": "funk",
+  "conf": 0.888,
+  "segundo": "jazz e soul",
+  "conf2": 0.112
+ },
+ "ffe10f3a0858b1e606656f2dd9b13299.mp3": {
+  "estilo": "pop",
+  "conf": 0.997,
+  "segundo": "rock",
+  "conf2": 0.003
+ },
+ "ffe445e585c75112a0364f39bab39938.mp3": {
+  "estilo": "hip hop e trap",
+  "conf": 0.991,
+  "segundo": "latino e reggaeton",
+  "conf2": 0.008
+ }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Santo Trio · flyer story</title>
+<style>
+  @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+  @font-face { font-family: "IBM Plex Mono"; font-weight: 600; src: url("assets/fonts/IBMPlexMono-SemiBold.ttf"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url("assets/fonts/Inter-ExtraBold.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.ttf"); }
+  :root { --acc: #f7c23a; --cre: #f6ead2; --ink: #1a1206; }
+  html, body { margin: 0; padding: 0; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+          background: radial-gradient(120% 70% at 50% 45%, #3a2a0c 0%, #161006 55%, #070503 100%); }
+  .let { position: absolute; left: -40px; white-space: nowrap; font-family: "Anton", sans-serif; font-size: 120px; line-height: 1;
+         color: rgba(255,255,255,.055); letter-spacing: 0.02em; }
+  #letA { top: 40px; } #letB { bottom: 40px; left: -420px; }
+  .cab { position: absolute; left: 0; right: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .rot { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 30px; letter-spacing: 0.42em; color: rgba(255,255,255,.9);
+         white-space: nowrap; margin-bottom: 12px; }
+  .big { font-family: "Anton", sans-serif; font-size: 186px; line-height: 0.98; color: #fff; text-shadow: 0 8px 34px rgba(0,0,0,.6); white-space: nowrap; }
+  .big em { font-style: normal; color: var(--acc); }
+  .ser { font-family: "Instrument Serif", serif; font-style: italic; color: var(--cre); text-shadow: 0 4px 24px rgba(0,0,0,.75); white-space: nowrap; }
+  #topo { top: 236px; }
+  #topo .ser { font-size: 88px; margin-top: 2px; }
+  #fan { position: absolute; left: 0; width: 1080px; top: 610px; height: 440px; }
+  .pol { position: absolute; width: 330px; padding: 16px 16px 0; background: #f7f3ea; border-radius: 4px; box-shadow: 0 26px 60px rgba(0,0,0,.6); }
+  .pol img { display: block; width: 330px; height: 330px; object-fit: cover; }
+  .pol .leg { font-family: "Instrument Serif", serif; font-style: italic; font-size: 46px; line-height: 1; color: #2b2320; text-align: center; padding: 14px 0 18px; }
+  #p0 { left: 34px; top: 36px; transform: rotate(-8deg); }
+  #p1 { left: 359px; top: 0; transform: rotate(2deg); z-index: 2; }
+  #p2 { left: 684px; top: 40px; transform: rotate(9deg); }
+  #preco { top: 1062px; }
+  #preco .ser { font-size: 90px; }
+  #preco .val { font-family: "Anton", sans-serif; font-size: 240px; line-height: 0.95; color: var(--acc); text-shadow: 0 12px 40px rgba(0,0,0,.5); white-space: nowrap; }
+  .chips { position: absolute; left: 0; right: 0; top: 1436px; display: flex; justify-content: center; gap: 18px; }
+  .chip { display: flex; align-items: center; gap: 10px; font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px; color: var(--ink);
+          background: #fff; padding: 10px 26px 10px 12px; border-radius: 999px; white-space: nowrap; }
+  .chip b { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: var(--ink); font-size: 26px;
+            align-items: center; justify-content: center; }
+  .faixa { position: absolute; left: 0; right: 0; top: 1532px; text-align: center; font-family: "IBM Plex Mono", monospace; font-weight: 600;
+           font-size: 27px; letter-spacing: 0.2em; color: rgba(255,255,255,.85); white-space: nowrap; }
+  .cta { position: absolute; left: 0; right: 0; top: 1596px; display: flex; justify-content: center; }
+  .cta div { font-family: "Anton", sans-serif; font-size: 64px; line-height: 1; color: var(--ink); background: var(--acc); padding: 16px 44px 20px;
+             border-radius: 999px; box-shadow: 0 16px 44px rgba(0,0,0,.45); white-space: nowrap; letter-spacing: 0.01em; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="let" id="letA">SANTO TRIO · SANTO BURGER · R$ 59,90 · SEG A QUI · SANTO TRIO · SANTO BURGER</div>
+  <div class="let" id="letB">SANTO TRIO · SANTO BURGER · R$ 59,90 · SEG A QUI · SANTO TRIO · SANTO BURGER</div>
+
+  <div class="cab" id="topo">
+    <div class="rot">SANTO BURGER · ATIBAIA</div>
+    <div class="big">SANTO <em>TRIO</em></div>
+    <div class="ser">de segunda a quinta</div>
+  </div>
+
+  <div id="fan">
+    <div class="pol" id="p0"><img src="assets/img/pol_salada.jpg" alt="" /><div class="leg">salada</div></div>
+    <div class="pol" id="p1"><img src="assets/img/pol_onion.jpg" alt="" /><div class="leg">onion</div></div>
+    <div class="pol" id="p2"><img src="assets/img/pol_bacon.jpg" alt="" /><div class="leg">bacon</div></div>
+  </div>
+
+  <div class="cab" id="preco">
+    <div class="ser">três burgers por</div>
+    <div class="val">R$ 59,90</div>
+  </div>
+
+  <div class="chips">
+    <span class="chip"><b>&#10003;</b>pão brioche</span>
+    <span class="chip"><b>&#10003;</b>maionese da casa</span>
+  </div>
+
+  <div class="faixa">SEG A QUI · A PARTIR DAS 18H · TERÇA FECHADO</div>
+  <div class="cta"><div>PEÇA PELO LINK</div></div>
+</div>
+</body>
+</html>

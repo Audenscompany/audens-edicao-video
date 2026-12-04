@@ -9,6 +9,9 @@ Este repositório é o manual do time. Esta skill diz **em que ordem** usar cada
 porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os pontos onde mais se erra.
 
 ## 0. Antes de tudo
+- Primeira vez nesta máquina, ou resultado abaixo do esperado: `python ferramentas/conferir_ambiente.py`, e avise cada FALTA.
+  Modelo Opus e `git pull` antes de começar.
+- Flyer estático, dono falando ou ângulo novo: `diretrizes/09_ideias_referencias_e_flyers.md`.
 - Leia `diretrizes/01_regras_de_ouro.md` (uma página).
 - Abra a ficha do cliente em `clientes/fichas.md`. Cliente novo: crie a ficha (cidade, Instagram, cardápio, cores, voz permitida).
 
@@ -57,4 +60,4 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 - Mude só o que foi reprovado e mantenha o resto aprovado (emende a frase nova no take bom com
   `ferramentas/emendar_trechos.py`).
 - Registre no `copy.md` o que mudou e por quê. Regra nova que não está em `diretrizes/`: escreva lá, com o motivo.
-- Aprovado: se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
+- Aprovado: se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo está em `diretrizes/07_estilos_aprovados.md`; em 04/12/2026 é o 20): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.

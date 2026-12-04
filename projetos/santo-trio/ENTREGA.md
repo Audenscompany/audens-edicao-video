@@ -20,3 +20,14 @@ Export: `exports/santo_atibaia/santo_atibaia_trio_v1.mp4` (22,8 s, 1080x1920, -1
 - Trilha: American Burger - Christian Hartung (92 BPM, instrumental, calma: editorial), favoritas/Hamburgueria.
 - Refazer: `python build.py base`, `npx hyperframes@0.8.212 render --quality delivery --crf 14 -o renders/render_vN.mp4`,
   `python mixar_musica.py renders/render_vN.mp4 ../../exports/santo_atibaia/santo_atibaia_trio_vN.mp4` (takes: `../santo-atibaia/mezz*.sh`).
+
+## v2 (21/11/2026): só fotos do Santo Trio de verdade
+O cliente disse que os lanches não batiam com o Trio: a v1 usava fotos de outros lanches (Onion com bacon, Bacon com creme de
+cheddar, montagem de burger duplo, casal e rapaz comendo outros lanches, caixa da Piscina). Ele mandou pelo WhatsApp 9 fotos do Trio
+(zip em Downloads, 900x1600). Casadas com as 106 fotos do Drive por miniatura (scratchpad casar_fotos.py, correlação 1,00):
+Z2 = #57 BF7F8AF4 (T57), Z3 = D4F6473C (F59), Z6 = 56E544D8 (F23), Z7 = 15BC9748 (F21), Z8 = #19 47987C37 (T19), Z9 = #67 E23A28E4 (T67),
+baixadas em qualidade original (1179x2096). Z1, Z4 e Z5 não estão no Drive: entram as do WhatsApp (WZ1, WZ4, WZ5).
+O vídeo agora é todo dessas fotos (avanço suave a 4x, sem degrau). Salada, Onion e Bacon aparecem um por um recortados da T57
+(os três empilhados na cesta, zoom 1,75-1,82 centrado em cada um), com o bloco "Santo Trio / Salada / Onion / Bacon" embaixo (#b1 em 1290 px)
+para não cobrir o lanche. Narração, textos, preço R$ 75 e trilha iguais à v1. Export: `exports/santo_atibaia/santo_atibaia_trio_v2.mp4`.
+`build_v1.py` guarda a montagem antiga.

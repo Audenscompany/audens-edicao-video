@@ -63,6 +63,12 @@ VOCAB="Nome da Loja, Bairro, Nome do Lanche." python ferramentas/avaliar_voz.py 
 - Whisper: `faster-whisper large-v3`, CPU `int8`, com prompt **curto** só com nomes próprios (prompt longo faz
   ele pular palavras e mascara erro).
 - O Whisper transcreve "Alles" como "Alice": é assim que se lê, não é troca.
+- **Whisper sem pista também inventa** (03/12/2026): ouviu "Tibaia" no lugar de "Atibaia" e criou um "Entendeu?" em cima do fim
+  do "seu" num take da Malu; numa fala real ouviu "Vamos lá" onde era a deixa do entrevistador. Antes de cortar ou refazer por
+  causa de uma palavra suspeita, recorte só aquele trecho, transcreva **com o texto como pista** e olhe o envelope do volume. Se a
+  sílaba está lá, o take fica.
+- Lucas (eleven_v3) engoliu o M de "Montada" depois de uma pausa ("Untada"): evite frase começando com M depois de pausa, ou confira
+  o início da palavra no envelope.
 
 ## Consertar sem refazer tudo
 - Mude só a frase reprovada e mantenha o resto do take aprovado. Retake da frase inteira pode estragar outra

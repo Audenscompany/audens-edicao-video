@@ -20,6 +20,9 @@
       .scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; opacity: 0;
                background: linear-gradient(180deg, rgba(18,13,10,.76) 0%, rgba(18,13,10,.42) 58%, rgba(18,13,10,0) 100%); }
       .inner { position: absolute; left: 0; top: 160px; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+      /* v2: nos recortes do Salada, Onion e Bacon o lanche fica no alto (está no topo da foto), então o bloco vai para baixo */
+      #b1 .inner { top: 1290px; }
+      #b1 .scrim { top: 820px; height: 1100px; background: linear-gradient(0deg, rgba(18,13,10,.8) 0%, rgba(18,13,10,.45) 50%, rgba(18,13,10,0) 100%); }
       .inner > * { opacity: 0; }
       .lab { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cream);
              text-shadow: 0 2px 12px rgba(0,0,0,.6); margin-bottom: 6px; }

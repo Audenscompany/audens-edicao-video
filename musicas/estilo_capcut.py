@@ -15,7 +15,7 @@ import torch
 from transformers import ClapModel, ClapProcessor
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-FAIXAS = r"C:\Users\pes1m\Desktop\edit-v2\elementos_do_projeto\musicas\faixas"
+FAIXAS = os.path.join(AQUI, "faixas")
 MEDIDAS = json.load(open(os.path.join(AQUI, "capcut_medidas.json")))
 SAIDA = os.path.join(AQUI, "capcut_generos.json")
 SR = 48000

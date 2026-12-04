@@ -4,6 +4,8 @@ Este repositório guarda as diretrizes de edição de vídeo da Audens (anúncio
 YouTube em 16:9). Quem pede é o time de edição; responda em português.
 
 ## Antes de editar qualquer peça
+Na primeira vez nesta máquina (ou se o resultado estiver abaixo do esperado), rode `python ferramentas/conferir_ambiente.py`
+e avise quem pediu sobre cada FALTA. Use o modelo Opus. Rode `git pull` antes de começar.
 Use a skill `editar-video-delivery` (em `.claude/skills/`); para escrever copy, `senior-copywriter-alimenticio`.
 Se as skills do HyperFrames não estiverem instaladas, rode `bash ferramentas/instalar_skills.sh`.
 Vídeos de referência, músicas (comece pelas favoritas), efeitos sonoros e fontes ficam no Drive [🔒AUDENS EDIÇÃO DE VÍDEO](https://drive.google.com/drive/folders/1_GpiD3nkls5TGortTQs_0Aep4cmzv8Wr)
@@ -15,7 +17,8 @@ Vídeos de referência, músicas (comece pelas favoritas), efeitos sonoros e fon
 3. Confira a região do cliente antes de escolher a voz: a voz "guia local" (47e015f2) é proibida em BH, Contagem
    e região.
 4. Procure o grafismo em `biblioteca/` antes de criar um novo; o fechamento padrão é o card do Instagram (01).
-5. Escolha o estilo pelo número (01, 02…) em `diretrizes/07_estilos_aprovados.md`, assista à referência no Drive
+5. Para flyer estático, peça com o dono falando ou ângulo novo, leia `diretrizes/09_ideias_referencias_e_flyers.md`.
+6. Escolha o estilo pelo número (01, 02…) em `diretrizes/07_estilos_aprovados.md`, assista à referência no Drive
    e parta do projeto modelo indicado.
 
 ## Regras de trabalho
@@ -34,4 +37,4 @@ Vídeos de referência, músicas (comece pelas favoritas), efeitos sonoros e fon
 
 ## Quando aprender algo novo
 Se uma peça for reprovada por um motivo que não está nas diretrizes, ou aprovada com uma receita nova, escreva a
-regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo é o 17): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
+regra no arquivo certo de `diretrizes/` (com o porquê) e atualize `clientes/fichas.md`. Se o vídeo aprovado num **estilo novo** ganha o próximo número da lista (o próximo está em `diretrizes/07_estilos_aprovados.md`; em 04/12/2026 é o 20): suba o MP4 para a pasta [01 - REFERÊNCIAS DE ESTILO](https://drive.google.com/drive/folders/1Q2g-4DCYMPR_uqr3ZDQB1zwyrs5LdHEH) do Drive com o nome `NN - Nome do estilo - Cliente.mp4` e acrescente a linha em `diretrizes/07_estilos_aprovados.md` com o link do vídeo. Número não muda nem é reaproveitado.
