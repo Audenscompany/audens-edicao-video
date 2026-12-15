@@ -1,5 +1,7 @@
 # Cabral Villa Gourmet · estilo 01 "Edição fome" (15/12/2026)
 
+**Aprovado em 15/12/2026** (v1, sem ajustes).
+
 Quarta peça da Cabral e primeira no estilo 01 (já tinha descoberta, áudio de WhatsApp e ficha de qualidade).
 Desejo narrado, sem preço, fecha com dias e horário + card do Instagram (biblioteca 01).
 Export: `exports/cabral/cabral_fome_v1.mp4` (25,8 s, 1080x1920, 30 fps, -14,3 LUFS, trilha 13 dB sob a voz).

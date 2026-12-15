@@ -88,7 +88,7 @@ Atualize a ficha depois de cada aprovação.
 - Instagram @cabralvillagourmet · cardápio app.cardapioweb.com/cabral_villa_gourmet (desde 12/2026; antes cabralvg.menudino.com) · pizzas e parmegianas. Cor: dourado do logo.
 - Funciona qui e sex 17h–23h, sáb e dom 9h–15h e 18h–23h. Cupom ativo "Entrega Grátis" até 3 km (12/2026).
 - **Voz guia local proibida (região de BH).** Usada @sampadicas.
-- Aprovados: descoberta v1, áudio de WhatsApp v5, ficha de qualidade v2. Em aprovação: fome (estilo 01) v1, 15/12/2026.
+- Aprovados: descoberta v1, áudio de WhatsApp v5, ficha de qualidade v2, fome (estilo 01) v1 (15/12/2026).
 - Drive com muitos arquivos duplicados.
 
 ## Dan's Burger · Jardim Europa, Piracicaba (SP)
