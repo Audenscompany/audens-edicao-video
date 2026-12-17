@@ -91,6 +91,15 @@ Atualize a ficha depois de cada aprovação.
 - Aprovados: descoberta v1, áudio de WhatsApp v5, ficha de qualidade v2, fome (estilo 01) v1 (15/12/2026).
 - Drive com muitos arquivos duplicados.
 
+## Queen's Pub Pizzaria e Choperia · Jardim La Salle, Toledo (PR)
+- Instagram @queenspubpizzariaechoperia · cardápio queenspub.com.br/queenspubpizzaria (Cardápio Web, company 18413) · pizzas
+  (pequena 6, média 12, GG 16 fatias), bordas recheadas, porções e combos com refri. Cor: amarelo do logo #ffcb00 sobre preto.
+- "Em Toledo há 10 anos" (descrição do cardápio; a caixa comemorativa diz "10 anos"). Abre todo dia: seg e sáb a partir das
+  17h40, demais dias 17h50, até 23h30 (12/2026). Caixa de 10 anos com a frase "É preciso amar as pessoas como se fossem pizza".
+- Drive "TODOS OS ARQUIVOS": iPhone 4K HLG (converter com libplacebo), dono presente nos takes, montagem completa da pizza.
+- Região sem restrição de voz. Usada Mariana.
+- Em produção: rastreio do pedido (estilo 17) v1 (17/12/2026).
+
 ## Dan's Burger · Jardim Europa, Piracicaba (SP)
 - Instagram @dansburgerpira · cardápio app.cardapioweb.com/dansburgerloja2 · fecha na quarta; seg, ter e dom 18h às 22h15;
   qui e sex almoço 10h30 às 14h e noite a partir de 17h45; sáb 17h45 às 23h · logo amarelo no preto.

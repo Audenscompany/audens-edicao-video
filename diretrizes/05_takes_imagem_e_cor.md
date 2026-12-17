@@ -71,7 +71,13 @@
   ```
   Medido contra a miniatura do Drive: spline + perceptual errou 10 níveis em média; bt.2390 errou ~30 (mais
   claro e alaranjado) e foi reprovado.
-- Lote novo: compare um quadro convertido com a miniatura do Drive antes de converter tudo.
+- **Sem GPU (sessão na nuvem, 17/12/2026):** o libplacebo só roda com Vulkan por software (lavapipe:
+  `apt install mesa-vulkan-drivers`, `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json` e
+  `-init_hw_device vulkan=vk:0 -filter_hw_device vk` antes do `-i`). Nele o `contrast_recovery` padrão (0,3) desenha um
+  **xadrez de retângulos** no céu e nas paredes (Queen's Pub); use `contrast_recovery=0`, que deixa a cor igual e a
+  imagem limpa. Leva ~2 min por take 4K de 6 s com 4 núcleos: converta só os takes escolhidos.
+- Lote novo: compare um quadro convertido com a miniatura do Drive antes de converter tudo, **em tamanho grande** (o
+  xadrez passou despercebido nas miniaturas de 216 px).
 - iPhone 4K costuma vir com rotação -90 (retrato): o ffmpeg aplica sozinho, mas confira.
 
 ## Tela
