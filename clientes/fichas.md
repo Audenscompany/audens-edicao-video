@@ -98,7 +98,7 @@ Atualize a ficha depois de cada aprovação.
   17h40, demais dias 17h50, até 23h30 (12/2026). Caixa de 10 anos com a frase "É preciso amar as pessoas como se fossem pizza".
 - Drive "TODOS OS ARQUIVOS": iPhone 4K HLG (converter com libplacebo), dono presente nos takes, montagem completa da pizza.
 - Região sem restrição de voz. Rastreio: v1 Mariana, v2 Malu (escolhida, aprovada 17/12/2026).
-- Aprovados: rastreio do pedido (estilo 17) v1 Mariana e **v2 Malu, a versão final** (17/12/2026). Próxima peça: outro estilo (não repetir o 17).
+- Aprovados: rastreio do pedido (estilo 17) v1 Mariana e v2 Malu (17/12/2026); **v3 aprovada (versão final)**: v2 com take de pizza no lugar do dono andando, a pedido do cliente. Cliente prefere take de pizza a take do dono andando. Próxima peça: outro estilo (não repetir o 17).
 
 ## Dan's Burger · Jardim Europa, Piracicaba (SP)
 - Instagram @dansburgerpira · cardápio app.cardapioweb.com/dansburgerloja2 · fecha na quarta; seg, ter e dom 18h às 22h15;

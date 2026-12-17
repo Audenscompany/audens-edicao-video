@@ -1,6 +1,6 @@
 # Queen's Pub Pizzaria · peça 1, estilo 17 "Rastreio do pedido" (17/12/2026)
 
-**Aprovado em 17/12/2026: v1 (Mariana) e v2 (Malu), que é a versão final.**
+**Aprovado em 17/12/2026: v3 (voz Malu, take da fatia no fim) é a versão final.** v1 (Mariana) e v2 (Malu) também foram aprovadas antes.
 
 Pedido: "vídeo narrado, pode escolher o estilo" + "pegue uma voz boa no ElevenLabs". Cliente novo, nenhum estilo usado ainda.
 Escolhido o 17 porque os takes cobrem cada etapa: massa aberta na mão, molho em espiral, recheio, borda de cheddar, forno de
@@ -55,3 +55,9 @@ remapeados. 26,1 s → 20,9 s colada. A Malu sai mais alta depois do loudnorm: `
 (13,1 dB sob a voz). Export `exports/queenspub/queenspub_rastreio_v2.mp4`: 22,9 s, -14,3 LUFS, fim da voz a -84 dB, sem quadro
 congelado. A narração da v1 está em `assets/audio/narracao_mariana_v1.wav` + `narracao_palavras_mariana_v1.json`
 (fora do Git; para refazer a v1, copie de volta e use os índices do commit da v1).
+
+## v3 (17/12/2026): troca de take
+Cliente gostou e pediu para trocar o take do dono andando com a pizza (IMG_2171, no "aberto todo dia") por um take de pizza.
+Entrou IMG_2172 a partir de 2,2 s: fatia levantada da tábua com o queijo puxando. O resto é igual à v2 (voz Malu).
+Export `exports/queenspub/queenspub_rastreio_v3.mp4`: 22,9 s, -14,3 LUFS, sem quadro congelado. A v1 foi para a lixeira
+(ficam só as duas últimas).
