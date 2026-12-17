@@ -38,7 +38,7 @@ SHOTS = [
     ("IMG_2218", 3.0, 47, 1.0, 1.0),   # "Quando você vê": caixa abrindo
     ("IMG_2184", 9.0, 50, 1.0, 1.0),   # "chegou!": fatia saindo
     ("IMG_2201", 3.6, 51, 1.0, 1.0),   # "Queen's Pub, há dez anos em Toledo": caixa de 10 anos
-    ("IMG_2171", 1.6, 58, 1.0, 1.0),   # "aberto todo dia": dono trazendo a pizza
+    ("IMG_2172", 2.2, 58, 1.0, 1.0),   # "aberto todo dia": fatia levantada com o queijo puxando (v3: no lugar do dono andando, pedido do cliente)
     ("IMG_2152", 0.0, 61, 1.0, 1.0),   # "Pede pelo link!": dono com a pizza + card do Instagram
 ]
 CUTS = [w(s[2]) for s in SHOTS]
