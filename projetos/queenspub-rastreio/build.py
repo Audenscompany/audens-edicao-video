@@ -33,13 +33,13 @@ SHOTS = [
     ("IMG_2125", 1.0, 26, 1.0, 1.0),   # "o recheio até a borda": recheio
     ("IMG_2135", 2.4, 31, 1.0, 1.0),   # "e, se quiser, borda de cheddar": cheddar na borda
     ("IMG_2134", 0.4, 37, 1.0, 1.0),   # "Vai pro forno": esteira do forno
-    ("IMG_2183", 1.0, 41, 1.0, 1.0),   # "sai fatiada": cortando a pizza
-    ("IMG_2216", 0.8, 43, 1.0, 1.0),   # "e vai direto pra caixa": caixa com a marca
-    ("IMG_2218", 3.0, 49, 1.0, 1.0),   # "Quando você vê": caixa abrindo
-    ("IMG_2184", 9.0, 52, 1.0, 1.0),   # "chegou!": fatia saindo
-    ("IMG_2201", 3.6, 53, 1.0, 1.0),   # "Queen's Pub, há dez anos em Toledo": caixa de 10 anos
-    ("IMG_2171", 1.6, 60, 1.0, 1.0),   # "aberto todo dia": dono trazendo a pizza
-    ("IMG_2152", 0.0, 63, 1.0, 1.0),   # "Pede pelo link!": dono com a pizza + card do Instagram
+    ("IMG_2183", 1.0, 40, 1.0, 1.0),   # "sai fatiada": cortando a pizza
+    ("IMG_2216", 0.8, 42, 1.0, 1.0),   # "e vai direto pra caixa": caixa com a marca
+    ("IMG_2218", 3.0, 47, 1.0, 1.0),   # "Quando você vê": caixa abrindo
+    ("IMG_2184", 9.0, 50, 1.0, 1.0),   # "chegou!": fatia saindo
+    ("IMG_2201", 3.6, 51, 1.0, 1.0),   # "Queen's Pub, há dez anos em Toledo": caixa de 10 anos
+    ("IMG_2171", 1.6, 58, 1.0, 1.0),   # "aberto todo dia": dono trazendo a pizza
+    ("IMG_2152", 0.0, 61, 1.0, 1.0),   # "Pede pelo link!": dono com a pizza + card do Instagram
 ]
 CUTS = [w(s[2]) for s in SHOTS]
 END = round(VOZ + 2.0, 2)
@@ -81,9 +81,9 @@ if len(sys.argv) > 1 and sys.argv[1] == "base":
 
 # legenda: (palavra de entrada, texto). Fica até a próxima entrada.
 LEG = [(0, "olha o que acontece"), (4, "quando você pede"), (7, "na Queen's"), (9, "pedido confirmado"), (11, "e a massa já é"),
-       (16, "aberta na mão"), (19, "molho de tomate"), (24, "<b>mussarela</b>"), (26, "recheio até a borda"), (31, "se quiser, borda de <b>cheddar</b>"), (37, "vai pro <b>forno</b>"), (41, "sai fatiada"), (43, "e vai direto pra caixa"),
-       (49, "quando você vê... <b>chegou!</b>"), (53, "Queen's Pub"), (55, "há 10 anos em Toledo"),
-       (60, "todo dia, a partir das 17h50")]   # fica até o fim, com o card do Instagram ("peça no link abaixo")
+       (16, "aberta na mão"), (19, "molho de tomate"), (24, "<b>mussarela</b>"), (26, "recheio até a borda"), (31, "se quiser, borda de <b>cheddar</b>"), (37, "vai pro <b>forno</b>"), (40, "sai fatiada"), (42, "e vai direto pra caixa"),
+       (47, "quando você vê... <b>chegou!</b>"), (51, "Queen's Pub"), (53, "há 10 anos em Toledo"),
+       (58, "todo dia, a partir das 17h50")]   # fica até o fim, com o card do Instagram ("peça no link abaixo")
 legs = []
 for k, (i, txt) in enumerate(LEG):
     fim = END if k == len(LEG) - 1 else w(LEG[k + 1][0])
@@ -98,11 +98,11 @@ ICON = {
     "casa": '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/>',
 }
 ETAPAS = [("ok", "Confirmado", "Pedido confirmado", 9), ("pizza", "Montando", "Montando sua pizza", 19),
-          ("fogo", "No forno", "Sua pizza está no forno", 40), ("moto", "A caminho", "Saiu pra entrega", 48),
-          ("casa", "Entregue", "Pedido entregue!", 52)]
+          ("fogo", "No forno", "Sua pizza está no forno", 39), ("moto", "A caminho", "Saiu pra entrega", 46),
+          ("casa", "Entregue", "Pedido entregue!", 50)]
 T_ETAPA = [w(e[3]) - 0.05 for e in ETAPAS]
 CARD_IN = 0.15
-IG = w(63)
+IG = w(61)
 
 passos = "".join(
     f'<div class="passo" id="p{k}"><div class="bola"><svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" '

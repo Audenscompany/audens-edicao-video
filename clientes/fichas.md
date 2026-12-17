@@ -97,7 +97,7 @@ Atualize a ficha depois de cada aprovação.
 - "Em Toledo há 10 anos" (descrição do cardápio; a caixa comemorativa diz "10 anos"). Abre todo dia: seg e sáb a partir das
   17h40, demais dias 17h50, até 23h30 (12/2026). Caixa de 10 anos com a frase "É preciso amar as pessoas como se fossem pizza".
 - Drive "TODOS OS ARQUIVOS": iPhone 4K HLG (converter com libplacebo), dono presente nos takes, montagem completa da pizza.
-- Região sem restrição de voz. Usada Mariana.
+- Região sem restrição de voz. Rastreio: v1 Mariana (aprovada), v2 Malu (17/12/2026).
 - Aprovados: rastreio do pedido (estilo 17) v1 (17/12/2026). Próxima peça: outro estilo (não repetir o 17).
 
 ## Dan's Burger · Jardim Europa, Piracicaba (SP)

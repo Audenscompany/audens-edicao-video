@@ -9,7 +9,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MUSICA = os.path.join(HERE, "assets", "audio", "musica.mp3")
 VOZ = os.path.join(HERE, "assets", "audio", "narracao.wav")
-ALVO = -24.5   # leito ~13 dB sob a voz (Tarantella pizza é mais cheia: em -23 ficou 11,5 dB)
+ALVO = -18.8   # leito ~13 dB sob a voz (v1 Mariana: -24.5; v2 Malu sai mais alta depois do loudnorm, em -24.5 ficou 18,8 dB)
 
 
 def dur(p):
