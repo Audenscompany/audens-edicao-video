@@ -1,6 +1,6 @@
 # Queen's Pub Pizzaria · peça 1, estilo 17 "Rastreio do pedido" (17/12/2026)
 
-**Aprovado em 17/12/2026 (v1).**
+**Aprovado em 17/12/2026: v1 (Mariana) e v2 (Malu), que é a versão final.**
 
 Pedido: "vídeo narrado, pode escolher o estilo" + "pegue uma voz boa no ElevenLabs". Cliente novo, nenhum estilo usado ainda.
 Escolhido o 17 porque os takes cobrem cada etapa: massa aberta na mão, molho em espiral, recheio, borda de cheddar, forno de
@@ -46,3 +46,12 @@ Takes: os primeiros mezaninos saíram com um xadrez (libplacebo no lavapipe, `co
 a conexão no meio (take cortado): o `mezz.sh` agora baixa para um temporário e apaga depois.
 Refazer: `bash mezz.sh`, `python build.py base`, `npx hyperframes@0.8.212 render -q delivery -f 30 -o renders/render_vN.mp4`,
 `python mixar_musica.py renders/render_vN.mp4 ../../exports/queenspub/queenspub_rastreio_vN.mp4`.
+
+## v2 (17/12/2026): voz Malu
+Pedido: "escolha outra voz pro vídeo". Escolhida a Malu (`fhtZMBwha5du5OxuvexO`, eleven_v3, sem tag), a padrão para passo a passo,
+mesmo texto e mesma edição. 1 geração, 0 trocas reais; o "vê" que o Whisper ouviu como "ver" no áudio inteiro deu "vê" (0,80)
+recortado, até sem pista. A Malu fala "pro"/"pra" como uma palavra (64 palavras contra 66 da Mariana): índices do `build.py`
+remapeados. 26,1 s → 20,9 s colada. A Malu sai mais alta depois do loudnorm: `ALVO` da trilha foi de -24,5 para -18,8
+(13,1 dB sob a voz). Export `exports/queenspub/queenspub_rastreio_v2.mp4`: 22,9 s, -14,3 LUFS, fim da voz a -84 dB, sem quadro
+congelado. A narração da v1 está em `assets/audio/narracao_mariana_v1.wav` + `narracao_palavras_mariana_v1.json`
+(fora do Git; para refazer a v1, copie de volta e use os índices do commit da v1).
