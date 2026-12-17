@@ -1,6 +1,6 @@
 # Queen's Pub Pizzaria · peça 1, estilo 17 "Rastreio do pedido" (17/12/2026)
 
-**Aprovado em 17/12/2026: v1 (Mariana) e v2 (Malu), que é a versão final.**
+**Aprovado em 17/12/2026: v3 (voz Malu, take da fatia no fim) é a versão final.** v1 (Mariana) e v2 (Malu) também foram aprovadas antes.
 
 Pedido: "vídeo narrado, pode escolher o estilo" + "pegue uma voz boa no ElevenLabs". Cliente novo, nenhum estilo usado ainda.
 Escolhido o 17 porque os takes cobrem cada etapa: massa aberta na mão, molho em espiral, recheio, borda de cheddar, forno de
