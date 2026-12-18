@@ -10,6 +10,10 @@
   antes de usar o take.
 - Combo ou promoção do cardápio: avise no `copy.md` que precisa ser reconferido antes de subir o anúncio.
 
+## Qual produto ofertar
+- **Qual produto ofertar (Arthur, 18/12/2026):** na ordem, campeão de vendas ("MAIS PEDIDO"), destaque da vitrine, mais em conta. O ideal junta os três. Um combo só por vídeo,
+  nunca o mais caro da lista, mesmo com desconto ou foto boa. A v1 do "Missão: matar a fome" (Santo Atibaia) foi reprovada na oferta por usar um combo de R$ 99,90.
+
 ## Quando o preço entra
 Regra do Arthur (09/11/2026), depois de reprovar a peça "pedido" da Rubi'n, que tinha preço em cada item e um total
 no fim: "ficou igual comercial de supermercado".

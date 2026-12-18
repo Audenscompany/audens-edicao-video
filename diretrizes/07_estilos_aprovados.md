@@ -10,6 +10,8 @@ O vídeo de referência de cada estilo está no Drive, com o mesmo número e nom
   (e em `elementos_do_projeto/estilos.md` na edit-v2). O código de cada estilo está em `projetos/<modelo>/`.
 - Os números não mudam e não são reaproveitados. Se um estilo for aposentado, ele fica marcado como aposentado.
 - Não repita o mesmo estilo nas peças de um mesmo cliente, e não misture dois estilos num vídeo só.
+- **Qual produto ofertar (Arthur, 18/12/2026):** na ordem, campeão de vendas ("MAIS PEDIDO"), destaque da vitrine, mais em conta. O ideal junta os três. Um combo só por vídeo,
+  nunca o mais caro da lista, mesmo com desconto ou foto boa. A v1 do "Missão: matar a fome" (Santo Atibaia) foi reprovada na oferta por usar um combo de R$ 99,90.
 - **Preço:** só entra quando é o argumento da peça (oferta real, concorrência, "a conta"), e um só. Desejo, marca,
   diferenciais e ASMR fecham com dias e horário de funcionamento + card do Instagram (biblioteca 01).
 
