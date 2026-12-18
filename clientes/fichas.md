@@ -67,6 +67,9 @@ Atualize a ficha depois de cada aprovação.
   mais clean": o Arthur prefere a foto real ocupando a tela a recortes e enfeites) e "para tudo" (F59, fitas de aviso).
 - O Whisper sem pista ouve "Tibaia" e inventa "Entendeu?" no fim do "seu" na Malu: confira a palavra suspeita num trecho curto antes de cortar.
 - Estilos já usados: 01, 05, 11, 17, 19.
+- **18/12/2026:** "Não assista com fome" v1 aprovada de primeira = **estilo 20** (`santo-nao-assista`, 29,7 s, Malu). Oferta do cardápio: 2 Salada + batata + refri 600 ml,
+  R$ 84,99. A foto F39 mostra esse combo exato na bandeja. A bio agora diz delivery e salão; cupom de cliente novo mudou para PRIMEIRACOMPRA10.
+- Burger **Bacon** (160 g, fatia de cheddar, bacon, maionese): as fotos com cebola caramelizada e creme de cheddar são do **Mega Cheddar Melt**, não do Bacon.
 
 ## Betão Burguer · São José do Rio Preto (SP)
 - Instagram [@betaoburguer_](https://www.instagram.com/betaoburguer_/) · cardápio [Brendi](https://pedido.brendi.com.br/betao-burguer-jardim-maria-candida)
