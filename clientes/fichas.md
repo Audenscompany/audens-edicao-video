@@ -70,6 +70,7 @@ Atualize a ficha depois de cada aprovação.
 - **18/12/2026:** "Não assista com fome" v1 aprovada de primeira = **estilo 20** (`santo-nao-assista`, 29,7 s, Malu). Oferta do cardápio: 2 Salada + batata + refri 600 ml,
   R$ 84,99. A foto F39 mostra esse combo exato na bandeja. A bio agora diz delivery e salão; cupom de cliente novo mudou para PRIMEIRACOMPRA10.
 - **18/12/2026:** "Missão: matar a fome" v2 aprovada = **estilo 21** (`santo-missao-fome`, 18,8 s, sem voz): 2 Salada + batata R$ 74,90. A v1 usava o combo de R$ 99,90 e a oferta foi reprovada.
+- **21/12/2026:** "Lê as avaliações" v1 aprovada de primeira = **estilo 22** (`santo-avaliacoes`, 32,2 s, Malu, sem preço): print real da página de avaliações (4,9 com 244 em 18/12) e comentários copiados letra por letra. Reconferir nota e total antes de reusar.
 - Bairros atendidos: a lista fechada está no próprio cardápio (Calcular taxa → Entrega → CEP → campo Bairro). Fotos 12, 14, 25, 39 e 46 são do Chicken, não do Salada.
 - Burger **Bacon** (160 g, fatia de cheddar, bacon, maionese): as fotos com cebola caramelizada e creme de cheddar são do **Mega Cheddar Melt**, não do Bacon.
 
