@@ -10,6 +10,8 @@ Tudo **no arquivo exportado**, não na prévia do HyperFrames: o render já perd
       (veja o volume dos últimos 0,5 s).
 - [ ] **Quadros:** extraia quadros nos momentos de cada grafismo e no fim (`ffmpeg -ss T -i export.mp4 -frames:v 1`)
       e olhe: texto legível, nada cortado, card do Instagram no plano final.
+- [ ] **Bordas:** `node ferramentas/conferir_bordas.cjs <projeto>/index.html` sem nenhum item FORA (mínimo de 90 px de cada lado).
+- [ ] **Dados de cliente:** nenhuma comanda, tela ou papel com nome, telefone ou endereço legível.
 - [ ] **Sem congelamento:** diferença entre quadros seguidos nunca zera no meio de um plano.
 - [ ] **Nitidez e luz:** nenhum trecho desfocado ou escuro.
 - [ ] **Volume:** -14 LUFS (`ffmpeg -i export.mp4 -af ebur128 -f null -`).

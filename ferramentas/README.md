@@ -4,6 +4,7 @@
 | Script | Para que serve |
 |---|---|
 | `avaliar_voz.py` | Nota de takes de narração: erros contra o texto, palavras por minuto, pausas, palavras longas (gaguejo), confiança baixa, tom médio e subidas no fim da frase. `VOCAB="Loja, Bairro." python avaliar_voz.py texto.txt take1.wav take2.wav` |
+| `conferir_bordas.cjs` | Linha de respiro: mede cada texto, caixinha e card quadro a quadro e aponta o que encosta na borda (mínimo 90 px de cada lado). `node ferramentas/conferir_bordas.cjs <projeto>/index.html` |
 | `emendar_trechos.py` | Junta trechos de takes de voz com fade e pausa. `python emendar_trechos.py saida.wav take1.wav 0 14.25 0.22 take2.wav 0.14 fim 0.3` |
 | `vs_tts.py` + `vs_mcp.py` | Gera voz no VoiceStudio local direto pelo endpoint MCP (porta 3900), sem depender do MCP da sessão. `python vs_tts.py saida.wav '{"text": "...", "profile_id": "e19257bd", "language": "pt", "steps": 64, "speed": 1.0}'` |
 | `conferir_ambiente.py` | Mostra o que falta nesta máquina para editar com a mesma qualidade (ffmpeg com libplacebo, Whisper large-v3, Node, skills, repositório atualizado) e lista o que conferir à mão (modelo Opus, ElevenLabs, Drive). `python ferramentas/conferir_ambiente.py` |

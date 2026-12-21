@@ -48,6 +48,12 @@ As reprovações que mais se repetiram. Cheque esta lista antes de mandar qualqu
     fora (Instagram, YouTube…). Ver [guia das favoritas](../musicas/GUIA_FAVORITAS.md).
 
 ## Grafismo e entrega
+- **Linha de respiro: nada encosta na borda, em vídeo nenhum** (21/12/2026). Todo texto, caixinha, selo e card fica a pelo
+  menos **90 px de cada lado** no quadro de 1080, contando o "pulo" da animação de entrada. Frase comprida quebra em duas
+  linhas, não estica a caixa. Rode `node ferramentas/conferir_bordas.cjs <projeto>/index.html` antes de renderizar.
+- **Comanda na bancada fica fora do quadro.** Ela mostra nome, telefone e endereço de cliente e o preço de outro dia.
+  Recorte o take acima dela e confira em tamanho real.
+- **Vídeo antes de foto.** Olhe o bruto inteiro antes de recorrer a fotos; foto só onde o vídeo não mostra o que a copy diz.
 19. **Antes de criar, procure na [biblioteca](../biblioteca/README.md).** Fechamento padrão: card do Instagram
     (foto de perfil + @ + "peça no link abaixo"), elemento 01.
 20. **Blocos de texto compactos:** rótulo pequeno espaçado + título forte + itálico logo embaixo, num grupo só.
