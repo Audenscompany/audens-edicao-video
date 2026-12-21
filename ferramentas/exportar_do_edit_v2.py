@@ -68,7 +68,7 @@ def limpar(p):
 def main(edit):
     el = os.path.join(edit, "elementos_do_projeto")
     # projetos de cliente: cada pasta de elementos_do_projeto que não é recurso compartilhado
-    compartilhado = {"biblioteca", "fontes", "musicas", "vozes", "youtube"}
+    compartilhado = {"biblioteca", "fontes", "musicas", "vozes", "youtube", "voz-arthur-teste"}  # o último é teste interno: não vai
     limpar(os.path.join(REPO, "projetos"))
     total = 0
     for nome in sorted(os.listdir(el)):

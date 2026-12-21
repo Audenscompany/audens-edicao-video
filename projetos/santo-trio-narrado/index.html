@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); font-weight: 400; font-style: normal; }
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+
+      #root { font-family: "Montserrat", sans-serif; }
+      .cx { position: absolute; left: 0; right: 0; top: 262px; z-index: 5; opacity: 0; display: flex; flex-direction: column; align-items: center; }
+      .cx .p { position: relative; z-index: 2; display: inline-block; background: #fff; color: #14110c; font-weight: 700; font-size: 46px; line-height: 1; letter-spacing: -0.01em; padding: 17px 30px 19px; border-radius: 16px; white-space: nowrap; }
+      .cx .f { position: relative; z-index: 1; margin-top: -8px; display: inline-block; background: #f7c23a; color: #14110c; font-family: "Anton", sans-serif; font-size: 116px; line-height: 1.04; text-align: center; padding: 22px 36px 27px; border-radius: 22px; white-space: nowrap; box-shadow: 0 16px 44px rgba(0,0,0,.28); }
+      .m .f { font-size: 108px; } .g .f { font-size: 180px; padding: 24px 50px 32px; }
+      .baixa { top: 1120px; } .baixa .f { padding-bottom: 46px; } .baixa .p { background: #14110c; color: #fff; }
+      .n { margin-top: 18px; background: rgba(20,17,12,.86); color: #fff; font-weight: 600; font-size: 38px; line-height: 1; padding: 16px 28px 18px; border-radius: 14px; white-space: nowrap; }
+      .lg { position: absolute; left: 96px; right: 96px; top: 1190px; z-index: 4; opacity: 0; text-align: center; font-weight: 800; font-size: 64px; line-height: 1.1; color: #fff; white-space: nowrap;
+            text-shadow: 0 0 3px rgba(0,0,0,.9), 0 3px 10px rgba(0,0,0,.75), 0 6px 26px rgba(0,0,0,.55); }
+      .lg span { display: inline-block; } .lg .am { font-weight: 900; color: #ffd34d; }
+      #menu { position: absolute; inset: 0; z-index: 3; background: #fff; transform: translateY(1920px); overflow: hidden; } #menu img { width: 1080px; display: block; }
+      #dedo { position: absolute; left: 700px; top: 1740px; width: 130px; height: 130px; border-radius: 50%; opacity: 0; background: rgba(255,255,255,.42); border: 6px solid rgba(255,255,255,.95); box-sizing: border-box; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+      .bib-ig-row { position: absolute; left: 0; width: 1080px; top: 1400px; display: flex; justify-content: center; z-index: 7; }
+      .bib-ig { display: flex; align-items: center; gap: 22px; padding: 16px 40px 16px 16px; border-radius: 999px; opacity: 0; background: #fff; color: #14110c; box-shadow: 0 24px 60px rgba(8,12,20,.4); }
+      .bib-ig-ring { width: 118px; height: 118px; box-sizing: border-box; border-radius: 50%; padding: 5px; flex: none; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .bib-ig-ring img { display: block; box-sizing: border-box; width: 108px; height: 108px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
+      .bib-ig-handle { font-weight: 800; font-size: 42px; letter-spacing: -0.02em; white-space: nowrap; } .bib-ig-sub { font-weight: 500; font-size: 32px; color: #4b4740; margin-top: 4px; white-space: nowrap; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.833" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="33.833" data-track-index="0" muted playsinline></video>
+        <div class="cx " id="k0"><span class="p">eu pedi o trio que</span><span class="f">TODO MUNDO FALA</span></div>
+        <div class="cx " id="k1"><span class="p">aqui em Atibaia...</span><span class="f">E ME ARREPENDI</span></div>
+        <div class="cx m" id="k2"><span class="p">me arrependi...</span><span class="f">DE NÃO TER<br>PEDIDO ANTES</span></div>
+        <div class="cx " id="k3a"><span class="p">eu moro</span><span class="f">AQUI NA REGIÃO</span></div>
+        <div class="cx " id="k3"><span class="p">cansado de pedir lanche</span><span class="f">E ME FRUSTRAR</span></div>
+        <div class="cx " id="k4"><span class="p">aí conheci o</span><span class="f">SANTO BURGER</span></div>
+        <div class="cx " id="k5"><span class="p">no Santo Trio vêm</span><span class="f">3 LANCHES</span></div>
+        <div class="cx " id="k6"><span class="p">1 de 3</span><span class="f">SALADA</span></div>
+        <div class="cx " id="k7"><span class="p">2 de 3</span><span class="f">ONION</span></div>
+        <div class="cx " id="k8"><span class="p">3 de 3</span><span class="f">BACON</span></div>
+        <div class="cx " id="k9"><span class="p">olha o tamanho disso</span><span class="f">NÃO É MINI!</span></div>
+        <div class="cx g" id="k10"><span class="p">de segunda a quinta, os 3 por</span><span class="f">R$ 59,90</span><span class="n">a partir das 18h · terça fechado</span></div>
+        <div id="menu"><img src="assets/img/menu_c.png" alt="" /><i id="dedo" data-livre></i></div>
+        <div class="cx baixa" id="k11"><span class="p">abro o cardápio</span><span class="f">PEÇO E PRONTO</span></div>
+        <div class="cx " id="k12"><span class="p">eles entregam aqui</span><span class="f">OU RETIRA LÁ</span></div>
+        <div class="cx " id="k13"><span class="p">clica no botão abaixo</span><span class="f">PEDE O SEU TRIO</span></div>
+        <div class="bib-ig-row"><div class="bib-ig"><div class="bib-ig-ring"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="bib-ig-handle">@santoburgeratibaia</div><div class="bib-ig-sub">seg a qui, das 18h · terça fechado</div></div></div></div>
+        <div class="lg" id="l0"><span>EU PEDI AQUELE</span></div>
+        <div class="lg" id="l1"><span>TRIO QUE TÁ</span></div>
+        <div class="lg" id="l2"><span>TODO MUNDO</span></div>
+        <div class="lg" id="l3"><span>FALANDO</span></div>
+        <div class="lg" id="l4"><span>AQUI EM ATIBAIA</span></div>
+        <div class="lg" id="l5"><span>E ME ARREPENDI</span></div>
+        <div class="lg" id="l6"><span>ME ARREPENDI POR</span></div>
+        <div class="lg" id="l7"><span>NÃO TER PEDIDO</span></div>
+        <div class="lg" id="l8"><span>ANTES</span></div>
+        <div class="lg" id="l9"><span>EU MORO AQUI</span></div>
+        <div class="lg" id="l10"><span>NA REGIÃO E</span></div>
+        <div class="lg" id="l11"><span>JÁ TAVA CANSADO</span></div>
+        <div class="lg" id="l12"><span>DE PEDIR LANCHE</span></div>
+        <div class="lg" id="l13"><span>E ME FRUSTRAR</span></div>
+        <div class="lg" id="l14"><span>AÍ CONHECI O</span></div>
+        <div class="lg" id="l15"><span>SANTO BURGER</span></div>
+        <div class="lg" id="l16"><span>NO SANTO TRIO</span></div>
+        <div class="lg" id="l17"><span>VÊM TRÊS</span></div>
+        <div class="lg" id="l18"><span>LANCHES</span></div>
+        <div class="lg" id="l19"><span>UM DIFERENTE DO</span></div>
+        <div class="lg" id="l20"><span>OUTRO</span></div>
+        <div class="lg" id="l21"><span>O SALADA</span></div>
+        <div class="lg" id="l22"><span>COM <b class="am">ALFACE</b></span></div>
+        <div class="lg" id="l23"><span><b class="am">TOMATE</b> E A</span></div>
+        <div class="lg" id="l24"><span><b class="am">MAIONESE</b> DA</span></div>
+        <div class="lg" id="l25"><span>CASA</span></div>
+        <div class="lg" id="l26"><span>O DE ANÉIS</span></div>
+        <div class="lg" id="l27"><span>DE <b class="am">CEBOLA</b></span></div>
+        <div class="lg" id="l28"><span>COM <b class="am">BARBECUE</b></span></div>
+        <div class="lg" id="l29"><span>E O <b class="am">BACON</b></span></div>
+        <div class="lg" id="l30"><span>COM <b class="am">CHEDDAR</b></span></div>
+        <div class="lg" id="l31"><span>DERRETIDO</span></div>
+        <div class="lg" id="l32"><span>E NÃO É</span></div>
+        <div class="lg" id="l33"><span>MINI NÃO</span></div>
+        <div class="lg" id="l34"><span>OLHA O TAMANHO</span></div>
+        <div class="lg" id="l35"><span>DISSO</span></div>
+        <div class="lg" id="l44"><span>ELES ENTREGAM</span></div>
+        <div class="lg" id="l45"><span>AQUI NA REGIÃO</span></div>
+        <div class="lg" id="l46"><span>OU VOCÊ RETIRA</span></div>
+        <div class="lg" id="l47"><span>LÁ</span></div>
+        <div class="lg" id="l48"><span>CLICA NO BOTÃO</span></div>
+        <div class="lg" id="l49"><span>ABAIXO E PEDE</span></div>
+        <audio id="voz" class="clip" src="assets/audio/narracao.wav" data-start="0.0" data-duration="32.530" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="3.030" data-duration="0.7" data-track-index="30" data-volume="0.24"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="4.570" data-duration="0.7" data-track-index="31" data-volume="0.2"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.140" data-duration="0.7" data-track-index="32" data-volume="0.2"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/pop.mp3" data-start="8.740" data-duration="0.7" data-track-index="33" data-volume="0.2"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="10.190" data-duration="0.7" data-track-index="34" data-volume="0.16"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/pop.mp3" data-start="11.880" data-duration="0.7" data-track-index="35" data-volume="0.2"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/pop.mp3" data-start="13.856" data-duration="0.7" data-track-index="36" data-volume="0.2"></audio>
+        <audio id="sx7" class="clip" src="assets/audio/sfx/pop.mp3" data-start="17.023" data-duration="0.7" data-track-index="37" data-volume="0.2"></audio>
+        <audio id="sx8" class="clip" src="assets/audio/sfx/pop.mp3" data-start="18.823" data-duration="0.7" data-track-index="38" data-volume="0.2"></audio>
+        <audio id="sx9" class="clip" src="assets/audio/sfx/impact-bass-2.mp3" data-start="20.920" data-duration="0.7" data-track-index="39" data-volume="0.22"></audio>
+        <audio id="sx10" class="clip" src="assets/audio/sfx/sparkle.mp3" data-start="24.690" data-duration="0.7" data-track-index="40" data-volume="0.2"></audio>
+        <audio id="sx11" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="26.029" data-duration="0.7" data-track-index="41" data-volume="0.24"></audio>
+        <audio id="sx12" class="clip" src="assets/audio/sfx/click.mp3" data-start="27.110" data-duration="0.7" data-track-index="42" data-volume="0.34"></audio>
+        <audio id="sx13" class="clip" src="assets/audio/sfx/pop.mp3" data-start="26.950" data-duration="0.7" data-track-index="43" data-volume="0.2"></audio>
+        <audio id="sx14" class="clip" src="assets/audio/sfx/pop.mp3" data-start="28.980" data-duration="0.7" data-track-index="44" data-volume="0.2"></audio>
+        <audio id="sx15" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="31.350" data-duration="0.7" data-track-index="45" data-volume="0.22"></audio>
+        <audio id="sx16" class="clip" src="assets/audio/sfx/click-soft.mp3" data-start="31.640" data-duration="0.7" data-track-index="46" data-volume="0.22"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#k0", { opacity: 1 }, 0.000);
+      tl.fromTo("#k0 .f", { scale: 0.92 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.set("#k0", { opacity: 0 }, 2.029);
+      tl.set("#k1", { opacity: 1 }, 2.029);
+      tl.fromTo("#k1 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 2.029);
+      tl.fromTo("#k1 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 3.030);
+      tl.set("#k1", { opacity: 0 }, 3.929);
+      tl.set("#k2", { opacity: 1 }, 3.929);
+      tl.fromTo("#k2 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 3.929);
+      tl.fromTo("#k2 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 4.570);
+      tl.set("#k2", { opacity: 0 }, 5.829);
+      tl.set("#k3a", { opacity: 1 }, 5.829);
+      tl.fromTo("#k3a .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 5.829);
+      tl.fromTo("#k3a .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 6.140);
+      tl.set("#k3a", { opacity: 0 }, 6.963);
+      tl.set("#k3", { opacity: 1 }, 6.963);
+      tl.fromTo("#k3 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 6.963);
+      tl.fromTo("#k3 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 8.740);
+      tl.set("#k3", { opacity: 0 }, 9.363);
+      tl.set("#k4", { opacity: 1 }, 9.363);
+      tl.fromTo("#k4 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 9.363);
+      tl.fromTo("#k4 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 10.190);
+      tl.set("#k4", { opacity: 0 }, 11.063);
+      tl.set("#k5", { opacity: 1 }, 11.063);
+      tl.fromTo("#k5 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 11.063);
+      tl.fromTo("#k5 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 11.880);
+      tl.set("#k5", { opacity: 0 }, 13.796);
+      tl.set("#k6", { opacity: 1 }, 13.796);
+      tl.fromTo("#k6 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 13.796);
+      tl.fromTo("#k6 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 13.856);
+      tl.set("#k6", { opacity: 0 }, 16.963);
+      tl.set("#k7", { opacity: 1 }, 16.963);
+      tl.fromTo("#k7 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 16.963);
+      tl.fromTo("#k7 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 17.023);
+      tl.set("#k7", { opacity: 0 }, 18.763);
+      tl.set("#k8", { opacity: 1 }, 18.763);
+      tl.fromTo("#k8 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 18.763);
+      tl.fromTo("#k8 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 18.823);
+      tl.set("#k8", { opacity: 0 }, 20.663);
+      tl.set("#k9", { opacity: 1 }, 20.663);
+      tl.fromTo("#k9 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 20.663);
+      tl.fromTo("#k9 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 20.920);
+      tl.set("#k9", { opacity: 0 }, 22.596);
+      tl.set("#k10", { opacity: 1 }, 22.596);
+      tl.fromTo("#k10 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 22.596);
+      tl.fromTo("#k10 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 24.690);
+      tl.set("#k10", { opacity: 0 }, 26.029);
+      tl.fromTo("#k10 .n", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 25.620);
+      tl.fromTo("#menu", { y: 1920 }, { y: 0, duration: 0.3, ease: "expo.out", immediateRender: false }, 26.029);
+      tl.fromTo("#dedo", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, 26.870);
+      tl.fromTo("#dedo", { scale: 1 }, { scale: 0.72, duration: 0.09, yoyo: true, repeat: 1, immediateRender: false }, 27.110);
+      tl.set("#menu", { opacity: 0 }, 27.863);
+      tl.set("#k11", { opacity: 1 }, 26.189);
+      tl.fromTo("#k11 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 26.189);
+      tl.fromTo("#k11 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 26.950);
+      tl.set("#k11", { opacity: 0 }, 27.863);
+      tl.set("#k12", { opacity: 1 }, 27.863);
+      tl.fromTo("#k12 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 27.863);
+      tl.fromTo("#k12 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 28.980);
+      tl.set("#k12", { opacity: 0 }, 30.229);
+      tl.set("#k13", { opacity: 1 }, 30.229);
+      tl.fromTo("#k13 .p", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, 30.229);
+      tl.fromTo("#k13 .f", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 31.350);
+      tl.set("#k13", { opacity: 0 }, 34.833);
+      tl.fromTo(".bib-ig", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 31.640);
+      tl.set("#l0", { opacity: 1 }, 0.000);
+      tl.fromTo("#l0 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 0.000);
+      tl.set("#l0", { opacity: 0 }, 0.420);
+      tl.set("#l1", { opacity: 1 }, 0.420);
+      tl.fromTo("#l1 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 0.420);
+      tl.set("#l1", { opacity: 0 }, 1.120);
+      tl.set("#l2", { opacity: 1 }, 1.120);
+      tl.fromTo("#l2 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 1.120);
+      tl.set("#l2", { opacity: 0 }, 1.660);
+      tl.set("#l3", { opacity: 1 }, 1.660);
+      tl.fromTo("#l3 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 1.660);
+      tl.set("#l3", { opacity: 0 }, 2.029);
+      tl.set("#l4", { opacity: 1 }, 2.029);
+      tl.fromTo("#l4 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 2.029);
+      tl.set("#l4", { opacity: 0 }, 2.840);
+      tl.set("#l5", { opacity: 1 }, 2.840);
+      tl.fromTo("#l5 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 2.840);
+      tl.set("#l5", { opacity: 0 }, 3.929);
+      tl.set("#l6", { opacity: 1 }, 3.929);
+      tl.fromTo("#l6 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 3.929);
+      tl.set("#l6", { opacity: 0 }, 4.590);
+      tl.set("#l7", { opacity: 1 }, 4.590);
+      tl.fromTo("#l7 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 4.590);
+      tl.set("#l7", { opacity: 0 }, 5.190);
+      tl.set("#l8", { opacity: 1 }, 5.190);
+      tl.fromTo("#l8 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 5.190);
+      tl.set("#l8", { opacity: 0 }, 5.829);
+      tl.set("#l9", { opacity: 1 }, 5.829);
+      tl.fromTo("#l9 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 5.829);
+      tl.set("#l9", { opacity: 0 }, 6.260);
+      tl.set("#l10", { opacity: 1 }, 6.260);
+      tl.fromTo("#l10 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 6.260);
+      tl.set("#l10", { opacity: 0 }, 6.963);
+      tl.set("#l11", { opacity: 1 }, 6.963);
+      tl.fromTo("#l11 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 6.963);
+      tl.set("#l11", { opacity: 0 }, 7.980);
+      tl.set("#l12", { opacity: 1 }, 7.980);
+      tl.fromTo("#l12 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 7.980);
+      tl.set("#l12", { opacity: 0 }, 8.700);
+      tl.set("#l13", { opacity: 1 }, 8.700);
+      tl.fromTo("#l13 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 8.700);
+      tl.set("#l13", { opacity: 0 }, 9.363);
+      tl.set("#l14", { opacity: 1 }, 9.363);
+      tl.fromTo("#l14 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 9.363);
+      tl.set("#l14", { opacity: 0 }, 10.220);
+      tl.set("#l15", { opacity: 1 }, 10.220);
+      tl.fromTo("#l15 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 10.220);
+      tl.set("#l15", { opacity: 0 }, 11.063);
+      tl.set("#l16", { opacity: 1 }, 11.063);
+      tl.fromTo("#l16 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 11.063);
+      tl.set("#l16", { opacity: 0 }, 11.660);
+      tl.set("#l17", { opacity: 1 }, 11.660);
+      tl.fromTo("#l17 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 11.660);
+      tl.set("#l17", { opacity: 0 }, 12.140);
+      tl.set("#l18", { opacity: 1 }, 12.140);
+      tl.fromTo("#l18 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 12.140);
+      tl.set("#l18", { opacity: 0 }, 12.720);
+      tl.set("#l19", { opacity: 1 }, 12.720);
+      tl.fromTo("#l19 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 12.720);
+      tl.set("#l19", { opacity: 0 }, 13.540);
+      tl.set("#l20", { opacity: 1 }, 13.540);
+      tl.fromTo("#l20 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 13.540);
+      tl.set("#l20", { opacity: 0 }, 13.796);
+      tl.set("#l21", { opacity: 1 }, 13.796);
+      tl.fromTo("#l21 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 13.796);
+      tl.set("#l21", { opacity: 0 }, 14.520);
+      tl.set("#l22", { opacity: 1 }, 14.520);
+      tl.fromTo("#l22 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 14.520);
+      tl.set("#l22", { opacity: 0 }, 15.260);
+      tl.set("#l23", { opacity: 1 }, 15.260);
+      tl.fromTo("#l23 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 15.260);
+      tl.set("#l23", { opacity: 0 }, 16.060);
+      tl.set("#l24", { opacity: 1 }, 16.060);
+      tl.fromTo("#l24 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 16.060);
+      tl.set("#l24", { opacity: 0 }, 16.560);
+      tl.set("#l25", { opacity: 1 }, 16.560);
+      tl.fromTo("#l25 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 16.560);
+      tl.set("#l25", { opacity: 0 }, 16.963);
+      tl.set("#l26", { opacity: 1 }, 16.963);
+      tl.fromTo("#l26 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 16.963);
+      tl.set("#l26", { opacity: 0 }, 17.470);
+      tl.set("#l27", { opacity: 1 }, 17.470);
+      tl.fromTo("#l27 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 17.470);
+      tl.set("#l27", { opacity: 0 }, 17.996);
+      tl.set("#l28", { opacity: 1 }, 17.996);
+      tl.fromTo("#l28 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 17.996);
+      tl.set("#l28", { opacity: 0 }, 18.763);
+      tl.set("#l29", { opacity: 1 }, 18.763);
+      tl.fromTo("#l29 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 18.763);
+      tl.set("#l29", { opacity: 0 }, 19.290);
+      tl.set("#l30", { opacity: 1 }, 19.290);
+      tl.fromTo("#l30 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 19.290);
+      tl.set("#l30", { opacity: 0 }, 19.870);
+      tl.set("#l31", { opacity: 1 }, 19.870);
+      tl.fromTo("#l31 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 19.870);
+      tl.set("#l31", { opacity: 0 }, 20.663);
+      tl.set("#l32", { opacity: 1 }, 20.663);
+      tl.fromTo("#l32 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 20.663);
+      tl.set("#l32", { opacity: 0 }, 20.940);
+      tl.set("#l33", { opacity: 1 }, 20.940);
+      tl.fromTo("#l33 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 20.940);
+      tl.set("#l33", { opacity: 0 }, 21.480);
+      tl.set("#l34", { opacity: 1 }, 21.480);
+      tl.fromTo("#l34 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 21.480);
+      tl.set("#l34", { opacity: 0 }, 22.220);
+      tl.set("#l35", { opacity: 1 }, 22.220);
+      tl.fromTo("#l35 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 22.220);
+      tl.set("#l35", { opacity: 0 }, 22.596);
+      tl.set("#l44", { opacity: 1 }, 27.863);
+      tl.fromTo("#l44 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 27.863);
+      tl.set("#l44", { opacity: 0 }, 28.440);
+      tl.set("#l45", { opacity: 1 }, 28.440);
+      tl.fromTo("#l45 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 28.440);
+      tl.set("#l45", { opacity: 0 }, 29.000);
+      tl.set("#l46", { opacity: 1 }, 29.000);
+      tl.fromTo("#l46 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 29.000);
+      tl.set("#l46", { opacity: 0 }, 30.000);
+      tl.set("#l47", { opacity: 1 }, 30.000);
+      tl.fromTo("#l47 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 30.000);
+      tl.set("#l47", { opacity: 0 }, 30.229);
+      tl.set("#l48", { opacity: 1 }, 30.229);
+      tl.fromTo("#l48 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 30.229);
+      tl.set("#l48", { opacity: 0 }, 30.830);
+      tl.set("#l49", { opacity: 1 }, 30.830);
+      tl.fromTo("#l49 span", { scale: 0.86 }, { scale: 1, duration: 0.14, ease: "back.out(2)", immediateRender: false }, 30.830);
+      tl.set("#l49", { opacity: 0 }, 31.590);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

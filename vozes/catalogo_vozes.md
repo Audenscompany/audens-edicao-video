@@ -18,6 +18,12 @@ depois de ver um vídeo de um amigo feito com ela. Ainda não usada numa peça n
 - As duas são padrão: Mariana é mais enérgica ("animada", bom para oferta e fome); Malu é mais tranquila e explicada
   (descoberta, diferenciais, passo a passo). Escolher pela peça; outra voz só se o Arthur pedir.
 
+## Voz do Arthur · ElevenLabs Arthur Audens v1 (aprovada em 21/12/2026)
+**Arthur Audens v1** (procure pelo nome em My Voices, na conta da Audens), clone feito pelo próprio Arthur, modelo `eleven_v4`, `generations_count: 1`.
+Para os narrados em primeira pessoa (estilo 23, caixinha narrada). Aprovada por ele no 1º teste; 1ª peça: `santo-trio-narrado` (aprovada em 21/12/2026).
+- 1º teste: copy Arrependimento, 113 palavras certas no Whisper, 231 ppm depois de colar em 1 passada (cru: 36 s).
+- Take cru: `voz-arthur-teste/vozes/arthur_v1_arrependimento_cru.mp3`; colado: `voz-arthur-teste/arthur_v1_arrependimento.mp3`.
+
 ## Opções ElevenLabs para troca de voz (salvas em 12/11/2026)
 Lista testada quando o Arthur pediu "outra voz" no combo da Rota da Pizza. Todas casuais, de rede social, não locutor.
 Quando ele pedir troca de voz, mandar estas prévias primeiro (mais a padrão que não está em uso) e gerar só depois da escolha.
