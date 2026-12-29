@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; font-style: normal; }
+      html, body { margin: 0; padding: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Montserrat"; }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+
+      #veu { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,4,2,.72) 0%, rgba(8,4,2,.5) 22%, rgba(8,4,2,0) 36%); }
+      #veuum { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,4,2,0) 56%, rgba(8,4,2,.62) 70%, rgba(8,4,2,.72) 100%); }
+      #veub { position: absolute; inset: 0; z-index: 1; opacity: 0; background: linear-gradient(180deg, rgba(8,4,2,0) 66%, rgba(8,4,2,.42) 80%, rgba(8,4,2,.42) 100%); }
+      .l { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; opacity: 0; z-index: 4; color: #fff; font-weight: 900; line-height: 1.12; letter-spacing: -0.035em;
+           text-shadow: 0 4px 22px rgba(0,0,0,.6), 0 2px 5px rgba(0,0,0,.55); }
+      .l span { display: inline-block; position: relative; } .am { color: #ffd21a; }
+      .risco { position: absolute; left: -2%; top: 53%; width: 104%; height: 14px; border-radius: 8px; background: #ff2d20; transform-origin: 0 50%; transform: rotate(-2deg); }
+      .ig { position: absolute; left: 0; width: 1080px; top: 640px; display: flex; justify-content: center; z-index: 8; }
+      .ig-c { display: flex; align-items: center; gap: 22px; padding: 16px 40px 16px 16px; border-radius: 999px; background: #fff; color: #14110c; opacity: 0; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+      .ig-r { width: 118px; height: 118px; box-sizing: border-box; border-radius: 50%; padding: 5px; flex: none; background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); }
+      .ig-r img { display: block; box-sizing: border-box; width: 108px; height: 108px; border-radius: 50%; border: 4px solid #fff; object-fit: cover; }
+      .ig-h { font-weight: 800; font-size: 42px; letter-spacing: -0.02em; white-space: nowrap; } .ig-s { font-weight: 600; font-size: 31px; color: #4b4740; margin-top: 4px; white-space: nowrap; }
+      .seta { position: absolute; left: 495px; top: 1548px; width: 90px; height: 82px; z-index: 8; opacity: 0; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.400" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/footage/base.mp4" data-start="0" data-duration="17.400" data-track-index="0" muted playsinline></video>
+        <div id="veu"></div><div id="veub"></div><div id="veuum"></div>
+        <div class="l am" id="e0" style="top:1240px;font-size:176px"><span>R$ 59,90</span></div>
+        <div class="l " id="e1" style="top:1430px;font-size:62px"><span>não é o preço de</span></div>
+        <div class="l " id="e2" style="top:1496px;font-size:98px"><span>1 hambúrguer<i class="risco"></i></span></div>
+        <div class="l am" id="e3" style="top:190px;font-size:186px"><span>R$ 59,90</span></div>
+        <div class="l " id="e4" style="top:400px;font-size:66px"><span>é o preço de</span></div>
+        <div class="l am" id="e5" style="top:460px;font-size:190px"><span>2</span></div>
+        <div class="l " id="e6" style="top:470px;font-size:104px"><span>3 hambúrgueres</span></div>
+        <div class="l " id="e7" style="top:400px;font-size:92px"><span>Santo Trio</span></div>
+        <div class="l " id="e8" style="top:1440px;font-size:120px"><span>1 Salada</span></div>
+        <div class="l " id="e9" style="top:1440px;font-size:120px"><span>1 Bacon</span></div>
+        <div class="l " id="e10" style="top:1432px;font-size:74px"><span>1 com anéis de cebola</span></div>
+        <div class="l " id="e11" style="top:1514px;font-size:92px"><span>e barbecue</span></div>
+        <div class="l " id="e12" style="top:190px;font-size:80px"><span>menos de</span></div>
+        <div class="l am" id="e13" style="top:275px;font-size:220px"><span>R$ 20</span></div>
+        <div class="l " id="e14" style="top:520px;font-size:104px"><span>cada um</span></div>
+        <div class="l am" id="e15" style="top:190px;font-size:186px"><span>R$ 59,90</span></div>
+        <div class="l " id="e16" style="top:400px;font-size:78px"><span>de segunda a quinta</span></div>
+        <div class="l " id="e17" style="top:495px;font-size:78px"><span>a partir das 18h</span></div>
+        <div class="l " id="e18" style="top:610px;font-size:78px"><span>Santo Burger Atibaia</span></div>
+        <div class="l " id="e19" style="top:400px;font-size:96px"><span>Clica no botão</span></div>
+        <div class="l " id="e20" style="top:505px;font-size:96px"><span>e pede o seu</span></div>
+        <div class="ig"><div class="ig-c"><div class="ig-r"><img src="assets/img/perfil.jpg" alt="" /></div><div><div class="ig-h">@santoburgeratibaia</div><div class="ig-s">seg a qui, das 18h · terça fechado</div></div></div></div><svg class="seta" viewBox="0 0 120 110" data-livre><path d="M60 6V92M18 54l42 42 42-42" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <audio id="voz" class="clip" src="assets/audio/narracao.wav" data-start="0" data-duration="15.990" data-track-index="10" data-volume="1"></audio>
+        <audio id="sx0" class="clip" src="assets/audio/sfx/pop.mp3" data-start="5.120" data-duration="0.7" data-track-index="30" data-volume="0.2"></audio>
+        <audio id="sx1" class="clip" src="assets/audio/sfx/pop.mp3" data-start="5.880" data-duration="0.7" data-track-index="31" data-volume="0.2"></audio>
+        <audio id="sx2" class="clip" src="assets/audio/sfx/pop.mp3" data-start="6.860" data-duration="0.7" data-track-index="32" data-volume="0.2"></audio>
+        <audio id="sx3" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="2.960" data-duration="0.7" data-track-index="33" data-volume="0.2"></audio>
+        <audio id="sx4" class="clip" src="assets/audio/sfx/whoosh-short.mp3" data-start="3.440" data-duration="0.7" data-track-index="34" data-volume="0.2"></audio>
+        <audio id="sx5" class="clip" src="assets/audio/sfx/impact-bass-1.mp3" data-start="3.560" data-duration="0.7" data-track-index="35" data-volume="0.24"></audio>
+        <audio id="sx6" class="clip" src="assets/audio/sfx/impact-bass-2.mp3" data-start="8.850" data-duration="0.7" data-track-index="36" data-volume="0.22"></audio>
+        <audio id="sx7" class="clip" src="assets/audio/sfx/click.mp3" data-start="14.330" data-duration="0.7" data-track-index="37" data-volume="0.35"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#e0", { opacity: 1 }, 0);
+      tl.set("#e0", { opacity: 0 }, 2.8627);
+      tl.fromTo("#e1", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 1.220);
+      tl.set("#e1", { opacity: 0 }, 2.8627);
+      tl.fromTo("#e2", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 2.300);
+      tl.set("#e2", { opacity: 0 }, 2.8627);
+      tl.set("#e3", { opacity: 1 }, 2.863);
+      tl.set("#e3", { opacity: 0 }, 8.2627);
+      tl.fromTo("#e3", { y: 520 }, { y: 0, duration: 0.24, ease: "power4.out" }, 2.8627); tl.set("#veu", { opacity: 0 }, 0); tl.set("#veu", { opacity: 1 }, 2.8627); tl.set("#veuum", { opacity: 0 }, 2.8627);
+      tl.fromTo("#e2 .risco", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 2.620);
+      tl.set("#e4", { opacity: 1 }, 2.960);
+      tl.set("#e4", { opacity: 0 }, 4.0627);
+      tl.fromTo("#e5", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 3.100);
+      tl.set("#e5", { opacity: 0 }, 3.4293);
+      tl.fromTo("#e6", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 3.560);
+      tl.set("#e6", { opacity: 0 }, 4.0627);
+      tl.to("#e3 span", { scale: 1.05, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, 3.560);
+      tl.fromTo("#e7", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 4.220);
+      tl.set("#e7", { opacity: 0 }, 8.2627);
+      tl.fromTo("#e8", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 5.140);
+      tl.set("#e8", { opacity: 0 }, 5.6627);
+      tl.fromTo("#e9", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 5.900);
+      tl.set("#e9", { opacity: 0 }, 6.2293);
+      tl.fromTo("#e10", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 6.560);
+      tl.set("#e10", { opacity: 0 }, 8.2627);
+      tl.fromTo("#e11", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 7.680);
+      tl.set("#e11", { opacity: 0 }, 8.2627);
+      tl.fromTo("#e12", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 8.303);
+      tl.set("#e12", { opacity: 0 }, 10.1960);
+      tl.fromTo("#e13", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 8.830);
+      tl.set("#e13", { opacity: 0 }, 10.1960);
+      tl.fromTo("#e14", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 9.480);
+      tl.set("#e14", { opacity: 0 }, 10.1960);
+      tl.set("#e15", { opacity: 1 }, 10.196);
+      tl.fromTo("#e16", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 10.236);
+      tl.set("#e16", { opacity: 0 }, 14.0293);
+      tl.fromTo("#e17", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 11.203);
+      tl.set("#e17", { opacity: 0 }, 14.0293);
+      tl.fromTo("#e18", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 12.760);
+      tl.set("#e18", { opacity: 0 }, 14.0293);
+      tl.fromTo("#e19", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 14.075);
+      tl.fromTo("#e20", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.6)" }, 15.050);
+      tl.fromTo(".ig-c", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 14.330);
+      tl.fromTo(".seta", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.2 }, 14.610); tl.to(".seta", { y: 16, duration: 0.26, ease: "sine.inOut", yoyo: true, repeat: 7 }, 14.810);
+      tl.set("#veub", { opacity: 0 }, 0.0000);
+      tl.set("#veub", { opacity: 0 }, 2.8627);
+      tl.set("#veub", { opacity: 0 }, 4.0627);
+      tl.set("#veub", { opacity: 1 }, 4.9627);
+      tl.set("#veub", { opacity: 1 }, 5.6627);
+      tl.set("#veub", { opacity: 1 }, 6.2293);
+      tl.set("#veub", { opacity: 1 }, 7.6627);
+      tl.set("#veub", { opacity: 0 }, 8.2627);
+      tl.set("#veub", { opacity: 0 }, 10.1960);
+      tl.set("#veub", { opacity: 0 }, 11.1627);
+      tl.set("#veub", { opacity: 0 }, 12.5627);
+      tl.set("#veub", { opacity: 0 }, 14.0293);
+      tl.set("#veub", { opacity: 0 }, 15.0627);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
