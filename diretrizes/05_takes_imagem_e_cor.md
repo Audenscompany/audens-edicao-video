@@ -14,6 +14,13 @@
   cada lanche (Alles e Doguito dividem a mesma parede).
 
 ## Escolher os planos
+- **Só take com ação (28/12/2026).** Antes de usar, diga em um verbo o que acontece: o queijo cai, o barbecue escorre, o fogo sobe, a mão gira o
+  lanche, a sacola é grampeada, a pessoa morde. Sem verbo, o take não entra. Lanche parado na bancada e gente sem fazer nada foram reprovados.
+  Olhe o trecho quadro a quadro e corte no segundo exato da ação; se ela acaba antes da fala, troque o trecho.
+- **Enquadramento natural, sem macro.** O lanche inteiro com um pouco de volta. Recorte apertado do 4K (zoom exagerado) foi reprovado.
+- **Cor viva e igual entre os planos.** Compare lado a lado: take opaco ganha um ajuste leve (contraste 1.10, saturação 1.26, um pouco mais quente)
+  ou fica fora; take que já é vivo entra sem mexer. Escurecido por cima da comida também apaga: use leve e ponha o texto na área vazia.
+- "Sem pessoas" quer dizer sem rosto e sem gente à toa: mão montando o lanche pode, é ela que dá a ação.
 - **Claros e com luz uniforme.** Cozinha escura e neon foram reprovados; take que já chega com cor "de filme" do
   cliente também.
 - **Foco:** confira a nitidez do trecho (variância do Laplaciano por segundo). Um herói desfocado de 6 a 10 s
