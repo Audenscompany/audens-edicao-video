@@ -1,0 +1,77 @@
+{
+ "atibaia": {
+  "inicio": 0,
+  "quadros": 108,
+  "marcas": {
+   "pedra": 2.85
+  }
+ },
+ "pequeno": {
+  "inicio": 108,
+  "quadros": 57,
+  "marcas": {
+   "cai": 0.99,
+   "pequeno": 1.45
+  }
+ },
+ "monumento": {
+  "inicio": 165,
+  "quadros": 97,
+  "marcas": {}
+ },
+ "caixa": {
+  "inicio": 262,
+  "quadros": 69,
+  "marcas": {
+   "abre": 0.377,
+   "aperitivo": 1.447
+  }
+ },
+ "balanca": {
+  "inicio": 331,
+  "quadros": 105,
+  "marcas": {
+   "cai": 1.577,
+   "cento": 2.127
+  }
+ },
+ "monta": {
+  "inicio": 436,
+  "quadros": 136,
+  "marcas": {
+   "queijo": 0.207,
+   "tomate": 0.977,
+   "cebola": 1.617,
+   "alface": 2.517,
+   "topo": 3.207
+  }
+ },
+ "dois": {
+  "inicio": 572,
+  "quadros": 53,
+  "marcas": {
+   "dois": 0.333,
+   "batata": 1.093
+  }
+ },
+ "preco": {
+  "inicio": 625,
+  "quadros": 119,
+  "marcas": {
+   "combo": 2.577
+  }
+ },
+ "coracao": {
+  "inicio": 744,
+  "quadros": 88,
+  "marcas": {
+   "curtir": 1.17,
+   "fome": 2.18
+  }
+ },
+ "final": {
+  "inicio": 832,
+  "quadros": 125,
+  "marcas": {}
+ }
+}
