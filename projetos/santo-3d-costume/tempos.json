@@ -1,0 +1,81 @@
+{
+ "azar": {
+  "inicio": 0,
+  "quadros": 100,
+  "marcas": {
+   "azar": 0.42,
+   "costume": 2.59
+  }
+ },
+ "pilha": {
+  "inicio": 100,
+  "quadros": 111,
+  "marcas": {
+   "pede": 0.152,
+   "espera": 0.467,
+   "frio": 2.427,
+   "seco": 2.837,
+   "caro": 3.367
+  }
+ },
+ "promessa": {
+  "inicio": 211,
+  "quadros": 118,
+  "marcas": {
+   "nunca": 0.997,
+   "sexta": 2.647,
+   "novo": 3.537
+  }
+ },
+ "bumerangue": {
+  "inicio": 329,
+  "quadros": 106,
+  "marcas": {
+   "volta": 2.423
+  }
+ },
+ "quebra": {
+  "inicio": 435,
+  "quadros": 49,
+  "marcas": {
+   "quebra": 0.31
+  }
+ },
+ "fogo": {
+  "inicio": 484,
+  "quadros": 38,
+  "marcas": {}
+ },
+ "cliente": {
+  "inicio": 522,
+  "quadros": 101,
+  "marcas": {}
+ },
+ "nota": {
+  "inicio": 623,
+  "quadros": 96,
+  "marcas": {
+   "nota": 2.123
+  }
+ },
+ "desconto": {
+  "inicio": 719,
+  "quadros": 78,
+  "marcas": {
+   "dez": 1.623
+  }
+ },
+ "pede": {
+  "inicio": 797,
+  "quadros": 33,
+  "marcas": {}
+ },
+ "fecho": {
+  "inicio": 830,
+  "quadros": 107,
+  "marcas": {
+   "novo": 0.773,
+   "conversa": 1.893
+  }
+ }
+}

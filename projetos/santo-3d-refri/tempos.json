@@ -1,0 +1,94 @@
+{
+ "espera": {
+  "inicio": 0,
+  "quadros": 92,
+  "marcas": {
+   "e1": 1.87,
+   "e2": 2.54
+  }
+ },
+ "motinho": {
+  "inicio": 92,
+  "quadros": 50,
+  "marcas": {}
+ },
+ "seco": {
+  "inicio": 142,
+  "quadros": 117,
+  "marcas": {
+   "chega": 0.387,
+   "sola": 2.427
+  }
+ },
+ "refri": {
+  "inicio": 259,
+  "quadros": 95,
+  "marcas": {
+   "mordida": 0.697,
+   "refri": 2.237
+  }
+ },
+ "pagou": {
+  "inicio": 354,
+  "quadros": 58,
+  "marcas": {
+   "pagou": 0.63
+  }
+ },
+ "estrelas": {
+  "inicio": 412,
+  "quadros": 103,
+  "marcas": {
+   "demorado": 0.537,
+   "seco": 0.747,
+   "caro": 1.347,
+   "cinco": 2.417
+  }
+ },
+ "monta": {
+  "inicio": 515,
+  "quadros": 212,
+  "marcas": {
+   "carne": 0.773,
+   "queijo": 3.343,
+   "maionese": 4.273,
+   "tomate": 4.993,
+   "pao": 5.613
+  }
+ },
+ "dois": {
+  "inicio": 727,
+  "quadros": 44,
+  "marcas": {
+   "dois": 0.177,
+   "batata": 0.967
+  }
+ },
+ "preco": {
+  "inicio": 771,
+  "quadros": 124,
+  "marcas": {
+   "combo": 2.65
+  }
+ },
+ "moeda": {
+  "inicio": 895,
+  "quadros": 66,
+  "marcas": {
+   "sofreu": 0.547,
+   "outros": 1.407
+  }
+ },
+ "final": {
+  "inicio": 961,
+  "quadros": 30,
+  "marcas": {}
+ },
+ "fecho": {
+  "inicio": 991,
+  "quadros": 96,
+  "marcas": {
+   "refri": 1.677
+  }
+ }
+}
