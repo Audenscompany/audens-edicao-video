@@ -54,7 +54,7 @@ porquê de cada uma estão em `diretrizes/`; aqui ficam só os passos e os ponto
 - `loudnorm=I=-14:TP=-1.5:LRA=11` → `exports/<cliente>/<cliente>_<peca>_vN.mp4`.
 - Faça o checklist de `diretrizes/08_conferencia_e_entrega.md` **no MP4 exportado**: transcrição, fim da voz,
   quadros de cada grafismo, sem congelamento, -14 LUFS.
-- Guarde só as duas últimas versões de cada peça (as antigas para a lixeira).
+- Guarde só a última versão de cada peça (as antigas para a lixeira).
 
 ## 7. Feedback
 - Mude só o que foi reprovado e mantenha o resto aprovado (emende a frase nova no take bom com

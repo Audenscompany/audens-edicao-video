@@ -70,7 +70,7 @@ Nada de confete, glitch, emoji animado, seta piscando ou transição chamativa e
 - **Imagem original: nenhum filtro, LUT, contraste ou saturação.** O Arthur testou e tirou o Aprimorar do CapCut na v2 da
   aula 3.0 ("tire todo o filtro, deixe original"). Só fica a conversão técnica acima, porque o bruto é HDR.
 - Voz em −14 LUFS, pico −1 dBTP, passa-alta em 80 Hz. Sem trilha por padrão.
-- Exportação: H.264 High, CRF 18, AAC 192 kbps, `exports/<cliente>/<peça>_vN.mp4` (só as 2 últimas versões).
+- Exportação: H.264 High, CRF 18, AAC 192 kbps, `exports/<cliente>/<peça>_vN.mp4` (só a última versão).
 
 ## Capa
 

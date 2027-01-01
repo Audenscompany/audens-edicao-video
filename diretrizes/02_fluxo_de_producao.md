@@ -55,7 +55,7 @@ ffmpeg -i renders/<peca>_vN.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 
 - Registre no `copy.md` o que mudou na versão e por quê.
 
 ## 8. Depois da aprovação
-- Mantenha só as duas últimas versões de cada peça em `exports/<cliente>/` e em `renders/`.
+- Mantenha só a última versão de cada peça em `exports/<cliente>/` e em `renders/`.
 - Apague os takes baixados para a peça (o cliente costuma limitar o que sai do Drive) e deixe o `mezz.sh` +
   a lista de IDs no projeto para puxar de novo se vier revisão.
 - Se nasceu um grafismo bom, proponha guardar na [biblioteca](../biblioteca/README.md).

@@ -21,9 +21,9 @@ Tudo **no arquivo exportado**, não na prévia do HyperFrames: o render já perd
 ## Nomes e pastas
 - Export: `exports/<cliente>/<cliente>_<peca>_vN.mp4` (ex.: `exports/betao/betao_story_ugc_v4.mp4`).
 - Render bruto (antes do loudnorm): `projetos/<projeto>/renders/`.
-- **Guarde só as duas últimas versões de cada peça**, em `exports/` e em `renders/`. As antigas vão para a
+- **Guarde só a última versão de cada peça**, em `exports/` e em `renders/`. As antigas vão para a
   lixeira (não apague direto: tem que dar para desfazer). Peças diferentes do mesmo cliente guardam cada uma
-  as suas duas.
+  a sua.
 - Não mexa em arquivo que não segue o padrão de nome (pode ser do Arthur) nem em peça que outra pessoa está editando.
 
 ## Registrar

@@ -60,4 +60,4 @@ As reprovações que mais se repetiram. Cheque esta lista antes de mandar qualqu
     Palavras espalhadas pela tela parecem amadoras. Contraste sempre legível (texto vermelho sobre carne não passa).
 21. **Confira o arquivo exportado, não a prévia.** O render pode perder elemento que aparecia no preview.
     Veja os quadros, ouça o fim da voz e meça o volume (-14 LUFS).
-22. **Exports em `exports/<cliente>/`, só as duas últimas versões de cada peça.** As antigas vão para a lixeira.
+22. **Exports em `exports/<cliente>/`, só a última versão de cada peça.** As antigas vão para a lixeira.
